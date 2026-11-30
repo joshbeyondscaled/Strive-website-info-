@@ -410,7 +410,7 @@
   var qs=new URLSearchParams(location.search);
 
   var state={
-    mode: qs.get('mode')==='retest' ? 'retest' : (store.get('mode')||'baseline'),
+    mode: qs.get('mode')==='retest' ? 'retest' : qs.get('mode')==='baseline' ? 'baseline' : (store.get('mode')||'baseline'),
     picks:{ baseline:store.get('baseline')||{}, retest:store.get('retest')||{} },
     results:{ baseline:store.get('res-baseline')||{}, retest:store.get('res-retest')||{} },
     div: (function(v){ if(!v||!CONFIG.divisions) return v; var d=CONFIG.divisions.filter(function(x){return x.id===v||x.name.toLowerCase()===String(v).toLowerCase()})[0]; return d?d.id:null; })(qs.get('div')) || store.get('div') || (CONFIG.divisions?CONFIG.divisions[0].id:null)
