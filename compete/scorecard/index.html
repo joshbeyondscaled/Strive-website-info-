@@ -157,6 +157,38 @@
 #bs .legend{display:flex;gap:16px;justify-content:center;margin-top:6px;font-size:.8rem;color:var(--muted)}
 #bs .legend span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--blue-text)}
 #bs .legend span.g::before{background:var(--prev)}
+/* PDF results sheet: built into #bs-print (a direct child of body) and printed on its own. */
+#bs-print{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#fff!important}
+  body.bs-printing > *:not(#bs-print){display:none!important}
+  body.bs-printing #bs-print{display:block!important}
+}
+#bs-print .ps{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#14171C;background:#fff;font-size:12.5px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#bs-print .ps-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:10px;border-bottom:3px solid var(--ps-accent,#1F5BFF)}
+#bs-print .ps-kick{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ps-accent,#1F5BFF)}
+#bs-print h1{margin:2px 0 0;font-size:22px;line-height:1.15;font-weight:800}
+#bs-print .ps-meta{text-align:right;font-size:11.5px;color:#4A5563}
+#bs-print .ps-meta b{color:#14171C}
+#bs-print .ps-score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:14px 0 6px}
+#bs-print .ps-big{font-size:46px;font-weight:800;line-height:1;letter-spacing:-.03em}
+#bs-print .ps-big small{font-size:20px;color:#6B7480;font-weight:700}
+#bs-print .ps-prev{font-weight:700;color:var(--ps-prev,#C26A00)}
+#bs-print .ps-verdict{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--ps-accent,#1F5BFF);color:#fff;font-weight:700;font-size:11.5px}
+#bs-print .ps-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start;margin-top:8px}
+#bs-print table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#bs-print th{text-align:left;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#6B7480;padding:4px 6px 4px 0;border-bottom:1.5px solid #14171C}
+#bs-print td{padding:5px 6px 5px 0;border-bottom:1px solid #E2E6EC;vertical-align:top}
+#bs-print td.n{white-space:nowrap;font-weight:800}
+#bs-print td.n i{font-style:normal;font-weight:700;color:var(--ps-prev,#C26A00)}
+#bs-print td small{display:block;color:#6B7480}
+#bs-print .ps-dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+#bs-print svg{width:100%;height:auto}
+#bs-print .ps-legend{display:flex;justify-content:center;gap:14px;font-size:11px;color:#4A5563}
+#bs-print .ps-legend span::before{content:"";display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle;background:var(--ps-accent,#1F5BFF)}
+#bs-print .ps-legend span.g::before{background:var(--ps-prev,#C26A00)}
+#bs-print .ps-foot{margin-top:14px;padding-top:8px;border-top:1px solid #E2E6EC;font-size:10.5px;color:#6B7480;display:flex;justify-content:space-between;gap:12px}
 #bs .stamp{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
 #bs .gap{grid-column:1/-1;padding:16px 18px;border-radius:12px;background:var(--sel,#0F1C3D);border:1px solid color-mix(in srgb,var(--blue-text) 35%,transparent)}
 #bs .res{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.85rem;font-weight:600;color:var(--muted)}
@@ -299,6 +331,7 @@
         <div class="stamp"><span id="bs-stamp-name">Your name</span><span id="bs-stamp-date"></span></div>
       </div>
       <p class="note" style="margin-top:12px" id="bs-shot-note"></p>
+      <button type="button" class="btn ghost" id="bs-pdf" hidden style="margin-top:12px">Download PDF</button>
       <!-- Feedback read-out (strengths, biggest gaps, focus): shows when every test is done, if CONFIG.feedback is set. -->
       <div class="fb" id="bs-fb" hidden></div>
       <!-- Next-step offer: shows once the retest is complete. Set CONFIG.next.url, or leave it empty to hide this. -->
@@ -398,6 +431,7 @@
     noForm: !FORM,
     askEmail: !!FORM,
     breakdown: true,
+    pdf: true,
     install: { name:'Compete Scorecard', shortName:'Compete', bg:'#0E1114', accent:'#E8692C', iconText:'CP' },
     extraParams: function(p, retest){ return { compete_division: state.div==='w'?'Women':'Men', compete_test: retest?'Re-test':'Original test',
       // Original levels go in compete_levels (used for the re-test link); re-test levels in their own field so they don't overwrite them.
@@ -414,7 +448,7 @@
       retestLede:"Same tests, same standards. Type what you hit this time and see it on the chart against your original test.",
       prevHelp:'Type your re-test result and the level in orange is picked for you. Your original level is in blue underneath: it fills in by itself if you did the original test on this phone.',
       baselineTotalLabel:"Don't know your original levels? Type your original total instead",
-      testsLabel:'The tests', testsHeading:'Type your result',
+      pdfKicker:'The Compete Programme', pdfFoot:'CrossFit Cottam', testsLabel:'The tests', testsHeading:'Type your result',
       screenshot:'Screenshot this card and the read-out below, then upload them to CoachRx.',
       doneHint:'Done. Screenshot your score card and read-out, then upload them to CoachRx with your test videos.',
       openLabel:'Save to my coach', updateLabel:'Update the form with my scores',
@@ -598,6 +632,34 @@
     var l=autoLevel(t,r); return l===null ? (/e\.g\./.test(t.unit||'') ? 'Type it like '+t.unit.replace(/^.*e\.g\.\s*/,'') : 'Type a number') : 'Level '+l+' picked'; }
   function applyAuto(t){ var l=autoLevel(t,state.results[state.mode][t.id]); if(l===null) return false;
     state.picks[state.mode][t.id]=l; store.set(state.mode,state.picks[state.mode]); return true; }
+  // ---- PDF results sheet (print to PDF) ----
+  function fmtDate(iso){var d=new Date(iso+'T12:00:00');return isNaN(d)?iso:d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+  function testDate(mode){var q=qs.get('date');if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q)&&(mode==='baseline'||qs.get('mode')===mode))return q;return store.get('date-'+mode)}
+  function printSheet(){
+    var retest=state.mode==='retest', p=state.picks[state.mode], bp=state.picks.baseline, total=score(p), base=baselineTotal();
+    var cs=getComputedStyle($('card')), acc=cs.getPropertyValue('--blue').trim()||'#1F5BFF', prv=cs.getPropertyValue('--prev').trim()||'#C26A00';
+    var div=CONFIG.divisions?(CONFIG.divisions.filter(function(d){return d.id===state.div})[0]||{}).name:'';
+    var who=$('name').value.trim(), d=testDate(state.mode);
+    var verdict='';
+    if(retest&&base!==null){var x=total-base;verdict=x>0?'Beat '+T.baselineShort+' by '+x+' point'+(x===1?'':'s'):x===0?'Level with '+T.baselineShort:(-x)+' below '+T.baselineShort;}
+    var rows=TESTS.map(function(t){var l=p[t.id],L=levelsOf(t),r=state.results[state.mode][t.id],c=(typeof PILLARS!=='undefined'&&PILLARS[t.pillar])?PILLARS[t.pillar].color:acc;
+      return '<tr><td><span class="ps-dot" style="background:'+c+'"></span>'+esc(t.row||t.name)+(r?'<small>Result: '+esc(r)+'</small>':'')+'</td>'+
+        '<td>'+(isLvl(l)?esc(L[l]):'–')+'</td><td class="n">'+(isLvl(l)?l:'–')+' / '+MAXL+(retest&&isLvl(bp[t.id])?' <i>(was '+bp[t.id]+')</i>':'')+'</td></tr>';}).join('');
+    var ghost=retest&&complete(bp)?bp:null;
+    return '<div class="ps" style="--ps-accent:'+acc+';--ps-prev:'+prv+'">'+
+      '<div class="ps-top"><div><div class="ps-kick">'+esc(T.pdfKicker||document.title)+'</div><h1>'+esc(retest?T.retestMode:T.baselineMode)+' results</h1></div>'+
+      '<div class="ps-meta">'+(who?'<b>'+esc(who)+'</b><br>':'')+(div?esc(div)+'<br>':'')+(d?'Test date: '+fmtDate(d):'')+'</div></div>'+
+      '<div class="ps-score"><span class="ps-big">'+total+'<small> / '+MAX+'</small></span>'+
+      (retest&&base!==null?'<span class="ps-prev">'+esc(T.baselineShort)+': '+base+' / '+MAX+'</span>':'')+(verdict?'<span class="ps-verdict">'+esc(verdict)+'</span>':'')+'</div>'+
+      '<div class="ps-grid"><table><thead><tr><th>Test</th><th>Your level</th><th>Score</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+      '<div><svg viewBox="-175 -140 350 285" role="img" aria-label="Level chart">'+radar(p,ghost,true)+'</svg>'+
+      (ghost?'<div class="ps-legend"><span>'+esc(T.retestShort)+'</span><span class="g">'+esc(T.baselineShort)+'</span></div>':'')+'</div></div>'+
+      '<div class="ps-foot"><span>'+esc(T.pdfFoot||'')+'</span><span>'+esc(location.host+location.pathname)+'</span></div></div>';
+  }
+  function buildPrint(){var el=document.getElementById('bs-print');if(!el){el=document.createElement('div');el.id='bs-print';document.body.appendChild(el);}
+    el.innerHTML=printSheet(); document.body.classList.add('bs-printing');}
+  window.addEventListener('beforeprint',function(){if(CONFIG.pdf&&complete(state.picks[state.mode])) buildPrint();});
+  window.addEventListener('afterprint',function(){document.body.classList.remove('bs-printing');});
   function renderTests(){
     var picks=state.picks[state.mode], base=state.picks.baseline, retest=state.mode==='retest';
     $('tests').innerHTML = TESTS.map(function(t){
@@ -618,15 +680,16 @@
     }).join('');
   }
 
-  function radar(p,ghost){
+  function radar(p,ghost,light){
     var cs=getComputedStyle($('card')),R=100,n=TESTS.length,blue=cs.getPropertyValue('--blue-text').trim()||'#6EA8FF',prev=cs.getPropertyValue('--prev').trim()||'#FFB35C',fill=cs.getPropertyValue('--blue').trim()||'#1F5BFF';
+    var grid=light?'#D5DAE2':'rgba(160,180,220,.18)', lab=light?'#4A5563':'#A3B0C8'; if(light){blue=fill;}
     function pt(i,v){var a=-Math.PI/2+i*2*Math.PI/n;return [(Math.cos(a)*R*v/MAXL).toFixed(1),(Math.sin(a)*R*v/MAXL).toFixed(1)]}
     function poly(pick){return TESTS.map(function(t,i){return pt(i,pick[t.id]||0).join(',')}).join(' ')}
     var s='';
-    for(var r=1;r<=MAXL;r++) s+='<polygon points="'+TESTS.map(function(t,i){return pt(i,r).join(',')}).join(' ')+'" fill="none" stroke="rgba(160,180,220,.18)"/>';
+    for(var r=1;r<=MAXL;r++) s+='<polygon points="'+TESTS.map(function(t,i){return pt(i,r).join(',')}).join(' ')+'" fill="none" stroke="'+grid+'"/>';
     TESTS.forEach(function(t,i){var e=pt(i,MAXL),l=pt(i,MAXL*1.27),x=+l[0];
-      s+='<line x1="0" y1="0" x2="'+e[0]+'" y2="'+e[1]+'" stroke="rgba(160,180,220,.18)"/>';
-      s+='<text x="'+l[0]+'" y="'+(+l[1]+4)+'" text-anchor="'+(Math.abs(x)<5?'middle':x>0?'start':'end')+'" font-size="12" font-weight="600" fill="#A3B0C8" font-family="Inter,sans-serif">'+esc(t.short)+'</text>';});
+      s+='<line x1="0" y1="0" x2="'+e[0]+'" y2="'+e[1]+'" stroke="'+grid+'"/>';
+      s+='<text x="'+l[0]+'" y="'+(+l[1]+4)+'" text-anchor="'+(Math.abs(x)<5?'middle':x>0?'start':'end')+'" font-size="12" font-weight="600" fill="'+lab+'" font-family="Inter,sans-serif">'+esc(t.short)+'</text>';});
     // Earlier test first (underneath), in its own colour
     if(ghost){
       s+='<polygon points="'+poly(ghost)+'" fill="'+prev+'" fill-opacity=".16" stroke="'+prev+'" stroke-width="2.5" stroke-dasharray="6 4" stroke-linejoin="round"/>';
@@ -678,7 +741,9 @@
     $('radar').innerHTML=radar(p,ghost);
     $('legend').innerHTML = ghost?'<span>'+esc(T.retestShort)+'</span><span class="g">'+esc(T.baselineShort)+'</span>':'';
     $('stamp-name').textContent = $('name').value.trim()||'Your name';
-    $('stamp-date').textContent = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+    if(done&&!store.get('date-'+state.mode)) store.set('date-'+state.mode,new Date().toISOString().slice(0,10));
+    $('stamp-date').textContent = fmtDate(testDate(state.mode)||new Date().toISOString().slice(0,10));
+    $('pdf').hidden=!(CONFIG.pdf&&done);
 
     // Where's the gap? (optional, per page)
     var g=$('gap'), gap=done&&CONFIG.gap?CONFIG.gap(p):null;
@@ -770,6 +835,7 @@
   ['name','email','baseline'].forEach(function(id){$(id).addEventListener('input',function(){
     store.set('name',$('name').value); store.set('email',$('email').value); render();});});
   $('open').addEventListener('click',function(){if(this.getAttribute('aria-disabled')!=='true') openForm();});
+  $('pdf').addEventListener('click',function(){buildPrint(); window.print();});
   $('copy').addEventListener('click',function(){
     var txt=resultsText(), b=this;
     function done(ok){b.textContent=ok?'Copied':'Select and copy';setTimeout(function(){b.textContent='Copy my results'},1800);}

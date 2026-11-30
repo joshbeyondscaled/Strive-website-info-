@@ -21,6 +21,7 @@
     noForm: !FORM,
     askEmail: !!FORM,
     breakdown: true,
+    pdf: true,
     install: { name:'Compete Scorecard', shortName:'Compete', bg:'#0E1114', accent:'#E8692C', iconText:'CP' },
     extraParams: function(p, retest){ return { compete_division: state.div==='w'?'Women':'Men', compete_test: retest?'Re-test':'Original test',
       // Original levels go in compete_levels (used for the re-test link); re-test levels in their own field so they don't overwrite them.
@@ -37,7 +38,7 @@
       retestLede:"Same tests, same standards. Type what you hit this time and see it on the chart against your original test.",
       prevHelp:'Type your re-test result and the level in orange is picked for you. Your original level is in blue underneath: it fills in by itself if you did the original test on this phone.',
       baselineTotalLabel:"Don't know your original levels? Type your original total instead",
-      testsLabel:'The tests', testsHeading:'Type your result',
+      pdfKicker:'The Compete Programme', pdfFoot:'CrossFit Cottam', testsLabel:'The tests', testsHeading:'Type your result',
       screenshot:'Screenshot this card and the read-out below, then upload them to CoachRx.',
       doneHint:'Done. Screenshot your score card and read-out, then upload them to CoachRx with your test videos.',
       openLabel:'Save to my coach', updateLabel:'Update the form with my scores',
