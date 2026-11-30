@@ -135,6 +135,26 @@
 #bs .res{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.85rem;font-weight:600;color:var(--muted)}
 #bs .res input{max-width:200px;min-height:44px}
 #bs .fb{display:grid;gap:12px;margin-top:20px}
+/* Breakdown: where each test sits against its scoring bands */
+#bs .bd{display:grid;gap:14px;margin-top:20px}
+#bs .bd-row{padding:18px 18px 16px}
+#bs .bd-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#bs .bd-head h3{display:flex;align-items:center;gap:8px}
+#bs .bd-head h3 i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c)}
+#bs .bd-lv{flex:none;font-size:.85rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+#bs .bd-lv b{font-size:1.25rem;color:#fff}
+#bs .bd-bar{position:relative;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:3px;margin-top:22px}
+#bs .bd-seg{height:14px;border-radius:3px;background:rgba(255,255,255,.08)}
+#bs .bd-seg.on{background:var(--blue);opacity:.45}
+#bs .bd-seg.me{background:var(--blue);opacity:1;box-shadow:0 0 0 2px #fff}
+#bs .bd-was{position:absolute;top:-16px;transform:translateX(-50%);font-size:.65rem;font-weight:800;color:var(--prev);white-space:nowrap}
+#bs .bd-was::after{content:'';display:block;width:0;height:0;margin:1px auto 0;border:5px solid transparent;border-top-color:var(--prev);border-bottom:0}
+#bs .bd-ticks{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:3px;margin-top:4px;font-size:.7rem;font-weight:700;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+#bs .bd-txt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:10px;font-size:.88rem;color:var(--muted)}
+#bs .bd-txt b{color:#fff}
+/* Install to home screen */
+#bs .install{display:grid;gap:10px;margin-top:20px}
+#bs .install ol{display:grid;gap:4px;font-size:.92rem;color:var(--muted);list-style:decimal;padding-left:1.2em}
 #bs .fb h3{margin-bottom:2px}
 #bs .fb .card{border-left:4px solid var(--c,var(--blue))}
 #bs .fb ul{display:grid;gap:6px;margin-top:8px;font-size:.95rem;color:var(--muted)}
@@ -258,6 +278,16 @@
     </div>
   </section>
 
+  <!-- ============ 5b. BREAKDOWN (optional: CONFIG.breakdown) ============ -->
+  <section aria-labelledby="bs-bd-h" id="bs-bd-sec" hidden>
+    <div class="wrap">
+      <span class="label">Test by test</span>
+      <h2 id="bs-bd-h">Where you <span class="blue">sit</span></h2>
+      <p class="sub">Each bar is the scoring bands for that test, 0 on the left to the top level on the right. The white outline is you.</p>
+      <div class="bd" id="bs-bd"></div>
+    </div>
+  </section>
+
   <!-- ============ 6. SEND IT TO JOSH ============ -->
   <section aria-labelledby="bs-send-h">
     <div class="wrap">
@@ -289,6 +319,14 @@
       </div>
 
       <p class="wa">Videos too big to upload? Send them to Josh on WhatsApp: <b>+44 7793 458864</b>. Keep your pull-up videos, you need them for the guarantee. <!-- [CHECK] guarantee wording --></p>
+      <!-- Install card (optional: CONFIG.install). Lets athletes keep the page on their home screen or desktop like an app. -->
+      <div class="card install" id="bs-install" hidden>
+        <h3>Keep it on your home screen</h3>
+        <p class="note" id="bs-install-p">Open it like an app, and your scores are still here for the re-test.</p>
+        <button type="button" class="btn" id="bs-install-btn" hidden>Install the scorecard</button>
+        <ol id="bs-install-ios" hidden><li>Tap the Share button in Safari.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>
+        <p class="note" id="bs-install-other" hidden>In your browser menu, choose <b>Install app</b> or <b>Add to Home screen</b>.</p>
+      </div>
     </div>
   </section>
   </main>
@@ -389,13 +427,35 @@
   $('baseline-lab').textContent=T.baselineTotalLabel; $('shot-note').textContent=T.screenshot;
   $('tests-label').textContent=T.testsLabel;
   if(CONFIG.askEmail===false) $('email-wrap').hidden=true;
+  // Install to home screen / desktop (optional, per page)
+  if(CONFIG.install){(function(I){
+    var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+    var icon=(function(){try{var c=document.createElement('canvas');c.width=c.height=512;var x=c.getContext('2d');
+      x.fillStyle=I.bg;x.fillRect(0,0,512,512);x.fillStyle=I.accent;x.fillRect(0,0,512,40);
+      x.fillStyle='#F2F2F2';x.textAlign='center';x.textBaseline='middle';x.font='900 150px "Archivo","Arial Black",sans-serif';x.fillText(I.iconText,256,270);
+      return c.toDataURL('image/png');}catch(e){return ''}})();
+    var head=document.head, add=function(tag,attrs){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);head.appendChild(e);};
+    add('meta',{name:'theme-color',content:I.bg}); add('meta',{name:'apple-mobile-web-app-capable',content:'yes'});
+    add('meta',{name:'mobile-web-app-capable',content:'yes'}); add('meta',{name:'apple-mobile-web-app-title',content:I.shortName});
+    if(icon) add('link',{rel:'apple-touch-icon',href:icon});
+    if(!document.querySelector('link[rel=manifest]')){
+      var start=location.href.split('#')[0];
+      var m={name:I.name,short_name:I.shortName,start_url:start,scope:location.origin+'/',display:'standalone',background_color:I.bg,theme_color:I.bg,
+             icons:icon?[{src:icon,sizes:'512x512',type:'image/png',purpose:'any'}]:[]};
+      add('link',{rel:'manifest',href:'data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m))});}
+    if(standalone) return;
+    var box=$('install'), ios=/iphone|ipad|ipod/i.test(navigator.userAgent), deferred=null;
+    box.hidden=false; $(ios?'install-ios':'install-other').hidden=false;
+    window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;$('install-btn').hidden=false;$('install-other').hidden=true;});
+    $('install-btn').addEventListener('click',function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(){deferred=null;$('install-btn').hidden=true;});});
+  })(CONFIG.install);}
   // Divisions (e.g. men / women): each test can have its own bands per division in t.levelsBy
   if(CONFIG.divisions){ $('div-wrap').hidden=false;
     $('div').innerHTML=CONFIG.divisions.map(function(d){return '<button type="button" data-div="'+d.id+'" aria-pressed="'+(state.div===d.id)+'">'+esc(d.name)+'</button>'}).join('');
     $('div').addEventListener('click',function(e){var b=e.target.closest('[data-div]');if(!b)return;state.div=b.dataset.div;store.set('div',state.div);
       [].forEach.call($('div').children,function(x){x.setAttribute('aria-pressed',String(x===b))});renderTests();render();});}
   $('send-steps').innerHTML=(T.sendSteps||[]).map(function(s){return '<li><span><b>'+esc(s[0])+'</b> '+esc(s[1])+'</span></li>'}).join('');
-  if(CONFIG.noForm){$('open').hidden=true;}
+  if(CONFIG.noForm){$('open').hidden=true;} else if(T.openLabel){$('open').firstChild.nodeValue=T.openLabel+' ';}
   if(!CONFIG.whatsapp){$('wa').hidden=true;}
   if(CONFIG.noForm&&!CONFIG.whatsapp){$('copy').style.marginTop='24px';}
 
@@ -453,7 +513,8 @@
     var p=state.picks[state.mode], total=score(p), base=baselineTotal(), k=CONFIG.keys, q=new URLSearchParams();
     q.set(k.name,$('name').value.trim()); q.set(k.email,$('email').value.trim());
     q.set(k.detail,resultsText());
-    if(retest){q.set(k.baseline,base);q.set(k.retest,total);q.set(k.beat,total>base?'Yes':'No');} else q.set(k.baseline,total);
+    if(retest){q.set(k.baseline,base);q.set(k.retest,total);if(k.beat)q.set(k.beat,total>base?'Yes':'No');} else q.set(k.baseline,total);
+    if(CONFIG.extraParams){var x=CONFIG.extraParams(p,retest);Object.keys(x).forEach(function(key){q.set(key,x[key])});}
     qs.forEach(function(v,key){if(/^utm_|^fbclid$|^gclid$/.test(key)) q.set(key,v)});
     return url+(url.indexOf('?')>-1?'&':'?')+q.toString();
   }
@@ -498,6 +559,16 @@
     if(fb) fbox.innerHTML=fb.map(function(c){return '<div class="card" style="--c:'+c.color+'"><span class="label" style="color:'+c.color+'">'+esc(c.label)+'</span><h3>'+esc(c.title)+'</h3>'+
       (c.pills?'<div style="margin-top:8px">'+c.pills.map(function(x){return '<span class="pill" style="--c:'+x.color+'">'+esc(x.name)+'</span>'}).join('')+'</div>':'')+
       '<ul>'+c.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('');
+    // Breakdown bars (optional, per page)
+    if(CONFIG.breakdown){ var any=TESTS.some(function(t){return isLvl(p[t.id])}); $('bd-sec').hidden=!any;
+      if(any) $('bd').innerHTML=TESTS.map(function(t){var l=p[t.id], L=levelsOf(t), w=retest&&isLvl(bp[t.id])?bp[t.id]:null, r=state.results[state.mode][t.id];
+        var c=(typeof PILLARS!=='undefined'&&PILLARS[t.pillar])?PILLARS[t.pillar].color:'var(--blue)';
+        var segs=L.map(function(_,i){return '<span class="bd-seg'+(isLvl(l)&&i<l?' on':'')+(l===i?' me':'')+'" title="'+esc(L[i])+'"></span>'}).join('');
+        var was=w===null?'':'<span class="bd-was" style="left:'+((w+.5)/L.length*100).toFixed(2)+'%">'+esc(T.baselineShort)+'</span>';
+        var nxt=!isLvl(l)?'Not done yet':l>=MAXL?'<b>Top level.</b>':'Next level: <b>'+esc(L[l+1])+'</b>';
+        return '<div class="card bd-row" style="--cols:'+L.length+';--c:'+c+'"><div class="bd-head"><h3><i></i>'+esc(t.row||t.name)+'</h3><span class="bd-lv">'+(isLvl(l)?'<b>'+l+'</b>':'–')+' / '+MAXL+'</span></div>'+
+          '<div class="bd-bar">'+was+segs+'</div><div class="bd-ticks">'+L.map(function(_,i){return '<span>'+i+'</span>'}).join('')+'</div>'+
+          '<div class="bd-txt"><span>'+(isLvl(l)?'You: <b>'+esc(L[l])+'</b>'+(r?' ('+esc(r)+')':''):'')+'</span><span>'+nxt+'</span></div></div>';}).join('');}
     // Next-step offer after the retest (optional, per page)
     var nx=$('next'), showNext=!!(CONFIG.next&&CONFIG.next.url&&retest&&done);
     nx.hidden=!showNext;
@@ -520,8 +591,8 @@
       : !validEmail() ? 'Add your email so Josh can match your results to you.'
       : retest&&base===null ? 'Add your '+T.baselineShort+' levels (or total) so we can compare.'
       : !url ? "The form isn't live yet. Use Send on WhatsApp instead."
-      : 'Ready. Tap Send my results, add videos if you have them, then press Submit.';
-    if(!$('formbox').hidden) $('open').firstChild.nodeValue='Update the form with my scores ';
+      : T.readyHint||'Ready. Tap Send my results, add videos if you have them, then press Submit.';
+    if(!$('formbox').hidden) $('open').firstChild.nodeValue=(T.updateLabel||'Update the form with my scores')+' ';
   }
 
   var embedLoaded=false;
@@ -535,7 +606,7 @@
       fr.src=url; nt.href=url;
       if(!embedLoaded){embedLoaded=true;var s=document.createElement('script');s.src='https://link.msgsndr.com/js/form_embed.js';s.async=true;document.body.appendChild(s);}
     }
-    $('open').firstChild.nodeValue='Update the form with my scores ';
+    $('open').firstChild.nodeValue=(T.updateLabel||'Update the form with my scores')+' ';
     box.scrollIntoView({behavior:'smooth',block:'start'});
   }
 
@@ -554,7 +625,7 @@
   });
   ['m-baseline','m-retest'].forEach(function(id){$(id).addEventListener('click',function(){
     state.mode=id==='m-retest'?'retest':'baseline'; store.set('mode',state.mode);
-    $('formbox').hidden=true; $('open').firstChild.nodeValue='Send my results ';
+    $('formbox').hidden=true; $('open').firstChild.nodeValue=(T.openLabel||'Send my results')+' ';
     renderTests(); render();});});
   $('tests').addEventListener('input',function(e){var r=e.target.closest('[data-r]');if(!r)return;
     state.results[state.mode][r.dataset.r]=r.value.trim(); store.set('res-'+state.mode,state.results[state.mode]);});

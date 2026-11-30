@@ -18,9 +18,18 @@ Built from `beyond-scaled/scorecard-template/` (page settings: `pages.py` → `C
   Scores are saved in the browser on their phone, so the re-test can draw the original test. Different phone or cleared browser?
   They tap their original levels in by hand (or you send `?mode=retest&d1=3,4,2,5,3,4`).
 
+- **Test by test** section under the read-out: a bar per test showing the 0–6 bands, where they sit (white outline),
+  their original level on the re-test, and the next band to aim for.
+- **Install card:** athletes can add the page to their home screen or desktop and open it like an app
+  (iPhone: Share → Add to Home Screen; Chrome/Edge/Android: Install button or browser menu).
+- **Save to my coach** (once `FORM` in `compete-config.js` is set): opens the GHL "Compete Scorecard" form pre-filled with
+  name, email, division, test, score, the six levels (`compete_levels`) and the detail. Send the re-test link as
+  `?mode=retest&div=w&d1={{contact.compete_levels}}` and the original test shows on the chart on any phone.
+
 ## Before launch
 - [ ] `[CHECK]` level bands for row, 25.1, DT, chest to bar and toes to bar (first guesses). Men and women have separate bands (Division switch).
 - [x] Burpee bands confirmed (level 3 = 8:30–9:30)
 - [ ] `[CHECK]` women's bands (scaled per test, see `compete-config.js`)
 - [ ] `[CHECK]` read-out wording and focus advice
+- [ ] `FORM` = GHL Compete Scorecard form link
 - [ ] Privacy policy and terms links in the footer

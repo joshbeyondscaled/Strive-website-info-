@@ -13,13 +13,19 @@
     gymnastics:{ name:'Gymnastics',  color:'#D94A78', focus:'Use the gymnastics slot in both sessions: chest to bar and bar muscle ups in Session 1, toes to bar and finals skills in Session 2. Add 2–3 short EMOMs of your weakest movement each week.' },
     mixed:     { name:'Mixed modal', color:'#3F9A68', focus:'Your pieces need linking together. Prioritise the metcons, especially dumbbell work and barbell cycling, and keep moving when it gets uncomfortable (weeks 7–11 build this).' }
   };
+  // GHL "Compete Scorecard" form link. Empty = no saving (screenshot + CoachRx only).   [GHL FORM]
+  var FORM = '';
   var CONFIG = {
-    baselineFormUrl: '',
-    retestFormUrl:   '',
-    noForm: true,
-    askEmail: false,
+    baselineFormUrl: FORM,
+    retestFormUrl:   FORM,
+    noForm: !FORM,
+    askEmail: !!FORM,
+    breakdown: true,
+    install: { name:'Compete Scorecard', shortName:'Compete', bg:'#0E1114', accent:'#E8692C', iconText:'CP' },
+    extraParams: function(p, retest){ return { compete_division: state.div==='w'?'Women':'Men', compete_test: retest?'Re-test':'Original test',
+      compete_levels: TESTS.map(function(t){return p[t.id]}).join(',') }; },
     results: true,
-    keys: { name:'first_name', email:'email', baseline:'compete_original_score', retest:'compete_retest_score', beat:'compete_beat_score', detail:'compete_scorecard_detail' },
+    keys: { name:'first_name', email:'email', baseline:'compete_original_score', retest:'compete_retest_score', beat:null, detail:'compete_scorecard_detail' },
     whatsapp: '',
     storageKey: 'compete',
     divisions: [{id:'m',name:'Men'},{id:'w',name:'Women'}],
@@ -33,11 +39,13 @@
       testsLabel:'The six tests',
       screenshot:'Screenshot this card and the read-out below, then upload them to CoachRx.',
       doneHint:'Done. Screenshot your score card and read-out, then upload them to CoachRx with your test videos.',
-      sendSteps:[
+      openLabel:'Save to my coach', updateLabel:'Update the form with my scores',
+      readyHint:'Ready. Tap Save to my coach and press Submit on the form. Then screenshot your score card for CoachRx.',
+      sendSteps:(FORM?[['Save to your coach.','Tap Save to my coach, then press Submit on the form that opens. Your scores go straight to your coach.']]:[]).concat([
         ['Screenshot your score card.','It has your score, the chart and your read-out.'],
         ['Upload it to CoachRx.','Add the screenshot and all your test videos to the test session in CoachRx.'],
         ['Keep this page.','Your scores stay saved on this phone, so your re-test shows this one on the chart.']
-      ]
+      ])
     },
     protocol: [
       'Test fresh, after a proper warm-up, on the days set out in CoachRx.',
