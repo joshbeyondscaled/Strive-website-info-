@@ -37,7 +37,7 @@
       retestLede:"Same tests, same standards. Type what you hit this time and see it on the chart against your original test.",
       prevHelp:'Type your re-test result and the level in orange is picked for you. Your original level is in blue underneath: it fills in by itself if you did the original test on this phone.',
       baselineTotalLabel:"Don't know your original levels? Type your original total instead",
-      testsLabel:'The tests',
+      testsLabel:'The tests', testsHeading:'Type your result',
       screenshot:'Screenshot this card and the read-out below, then upload them to CoachRx.',
       doneHint:'Done. Screenshot your score card and read-out, then upload them to CoachRx with your test videos.',
       openLabel:'Save to my coach', updateLabel:'Update the form with my scores',

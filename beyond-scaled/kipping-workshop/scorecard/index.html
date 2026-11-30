@@ -458,7 +458,7 @@
   $('m-baseline').textContent=T.baselineMode; $('m-retest').textContent=T.retestMode;
   $('max').textContent=' / '+MAX; $('baseline').max=MAX; $('baseline').placeholder='0–'+MAX;
   $('baseline-lab').textContent=T.baselineTotalLabel; $('shot-note').textContent=T.screenshot;
-  $('tests-label').textContent=T.testsLabel;
+  $('tests-label').textContent=T.testsLabel; if(T.testsHeading) $('tests-h').textContent=T.testsHeading;
   if(CONFIG.askEmail===false) $('email-wrap').hidden=true;
   // Install to home screen / desktop (optional, per page)
   if(CONFIG.install){(function(I){
