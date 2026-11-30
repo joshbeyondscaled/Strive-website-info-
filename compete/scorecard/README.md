@@ -32,5 +32,5 @@ Built from `beyond-scaled/scorecard-template/` (page settings: `pages.py` → `C
 - [x] Burpee bands confirmed (level 3 = 8:30–9:30)
 - [ ] `[CHECK]` women's bands (scaled per test, see `compete-config.js`)
 - [ ] `[CHECK]` read-out wording and focus advice
-- [ ] `FORM` = GHL Compete Scorecard form link
+- [x] `FORM` = GHL Compete Scorecard form link (sfzHsT4TKR2OyQ0gABiT)
 - [ ] Privacy policy and terms links in the footer
