@@ -14,7 +14,7 @@ DETAILS = {
     "ADDRESS": "8 Brownedge Close, Walton-le-Dale, Preston, PR5 4UJ",
     "EMAIL": "info@joshreilly.co.uk",
     "ICO": "ZB771249",
-    "UPDATED": "11 November 2026",
+    "UPDATED": "30 November 2026",
     "SITE": "https://joshreilly.co.uk",
 }
 
