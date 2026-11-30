@@ -10,7 +10,7 @@ Built from `beyond-scaled/scorecard-template/` (page settings: `pages.py` → `C
 
 ## What it does
 - Nine scores, each 0–6, total out of 54: Row 250 m, 500 m, 1000 m and total time with rests (four scores), 25.1 AMRAP 15, DT for max load, chest to bar max reps,
-  toes to bar unbroken set, burpee test. Each test has a box for the actual result (time, rounds, kg, reps).
+  toes to bar unbroken set, burpee test. Each test has a box for the actual result (time, rounds, kg, reps): typing it picks the level automatically (cuts in `auto` per test in compete-config.js; C2B and T2B ask for the version first).
 - Radar chart; on the re-test the original test shows in blue (dashed) under the re-test in orange, with per-test "was" scores.
 - **Read-out** under the score card: strengths, biggest gaps and where to focus over the coming weeks, by pillar
   (engine, strength, gymnastics, mixed modal). It's worked out on the phone from the scores, so it's instant, free and private.

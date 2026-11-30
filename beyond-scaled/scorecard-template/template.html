@@ -145,6 +145,11 @@
 #bs .gap{grid-column:1/-1;padding:16px 18px;border-radius:12px;background:var(--sel,#0F1C3D);border:1px solid color-mix(in srgb,var(--blue-text) 35%,transparent)}
 #bs .res{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.85rem;font-weight:600;color:var(--muted)}
 #bs .res input{max-width:200px;min-height:44px}
+#bs .res-auto{font-size:.8rem;font-weight:700;color:var(--muted)}
+#bs .res-auto.ok{color:var(--blue-text)}
+#bs .vars{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:.8rem;font-weight:600;color:var(--muted)}
+#bs .vars button{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#bs .vars button[aria-checked="true"]{background:var(--blue);border-color:var(--blue);color:var(--on-blue,#fff)}
 #bs .fb{display:grid;gap:12px;margin-top:20px}
 /* Breakdown: where each test sits against its scoring bands */
 #bs .bd{display:grid;gap:14px;margin-top:20px}
@@ -370,6 +375,7 @@
     mode: qs.get('mode')==='retest' ? 'retest' : qs.get('mode')==='baseline' ? 'baseline' : (store.get('mode')||'baseline'),
     picks:{ baseline:store.get('baseline')||{}, retest:store.get('retest')||{} },
     results:{ baseline:store.get('res-baseline')||{}, retest:store.get('res-retest')||{} },
+    variant:{ baseline:store.get('var-baseline')||{}, retest:store.get('var-retest')||{} },
     div: (function(v){ if(!v||!CONFIG.divisions) return v; var d=CONFIG.divisions.filter(function(x){return x.id===v||x.name.toLowerCase()===String(v).toLowerCase()})[0]; return d?d.id:null; })(qs.get('div')) || store.get('div') || (CONFIG.divisions?CONFIG.divisions[0].id:null)
   };
   // ?d1=2,1,3,2,1 pre-fills the earlier levels (one per test, in order)
@@ -410,7 +416,7 @@
   if(CONFIG.divisions){ $('div-wrap').hidden=false;
     $('div').innerHTML=CONFIG.divisions.map(function(d){return '<button type="button" data-div="'+d.id+'" aria-pressed="'+(state.div===d.id)+'">'+esc(d.name)+'</button>'}).join('');
     $('div').addEventListener('click',function(e){var b=e.target.closest('[data-div]');if(!b)return;state.div=b.dataset.div;store.set('div',state.div);
-      [].forEach.call($('div').children,function(x){x.setAttribute('aria-pressed',String(x===b))});renderTests();render();});}
+      [].forEach.call($('div').children,function(x){x.setAttribute('aria-pressed',String(x===b))});TESTS.forEach(function(t){if(t.auto)applyAuto(t)});renderTests();render();});}
   $('send-steps').innerHTML=(T.sendSteps||[]).map(function(s){return '<li><span><b>'+esc(s[0])+'</b> '+esc(s[1])+'</span></li>'}).join('');
   if(CONFIG.noForm){$('open').hidden=true;} else if(T.openLabel){$('open').firstChild.nodeValue=T.openLabel+' ';}
   if(!CONFIG.whatsapp){$('wa').hidden=true;}
@@ -426,11 +432,30 @@
   }
   function validEmail(){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim())}
 
+  // Auto level: parse the typed result and pick the level from t.auto (cuts per division).
+  function parseRes(t,txt){ if(!txt) return null; var a=t.auto, x=String(txt).trim().replace(',','.');
+    if(a.type==='time'){ var m=x.match(/^(\d+)\s*[:.]\s*(\d{1,2}(?:\.\d+)?)$/);
+      if(m && !(x.indexOf(':')<0 && m[2].length!==2)) return +m[1]*60 + +m[2];
+      var n=parseFloat(x); if(isNaN(n)) return null; return n<=30 ? n*60 : n; }
+    var k=x.match(/\d+(?:\.\d+)?/); return k?parseFloat(k[0]):null; }
+  function autoVariant(t){ var a=t.auto; if(!a||!a.variants) return null; var v=state.variant[state.mode][t.id];
+    for(var i=0;i<a.variants.length;i++) if(a.variants[i].id===v) return a.variants[i]; return null; }
+  function autoLevel(t,txt){ var a=t.auto; if(!a) return null; var v=parseRes(t,txt); if(v===null) return null;
+    var src=a.variants?autoVariant(t):a; if(!src) return null;
+    var cuts=src.cuts[state.div]||src.cuts.m||src.cuts, base=src.base||0, n=0;
+    cuts.forEach(function(c){ if(a.lower ? v<c : v>=c) n++; });
+    return Math.min(MAXL, base+n); }
+  function autoNote(t){ var r=state.results[state.mode][t.id]; if(!t.auto||!r) return '';
+    if(t.auto.variants&&!autoVariant(t)) return 'Pick which version you did';
+    var l=autoLevel(t,r); return l===null ? (/e\.g\./.test(t.unit||'') ? 'Type it like '+t.unit.replace(/^.*e\.g\.\s*/,'') : 'Type a number') : 'Level '+l+' picked'; }
+  function applyAuto(t){ var l=autoLevel(t,state.results[state.mode][t.id]); if(l===null) return false;
+    state.picks[state.mode][t.id]=l; store.set(state.mode,state.picks[state.mode]); return true; }
   function renderTests(){
     var picks=state.picks[state.mode], base=state.picks.baseline, retest=state.mode==='retest';
     $('tests').innerHTML = TESTS.map(function(t){
       return '<article class="test"><div class="test-head"><h3>'+esc(t.name)+'</h3><span class="weight">Counts <b>×'+t.weight+'</b></span></div>'+
         '<p class="how">'+esc(t.how)+'</p>'+
+        (t.auto?(t.auto&&t.auto.variants?'<div class="vars" role="radiogroup" aria-label="'+esc(t.name)+' version"><span>Version</span>'+t.auto.variants.map(function(v){return '<button type="button" role="radio" data-v="'+t.id+'" data-vid="'+v.id+'" aria-checked="'+(state.variant[state.mode][t.id]===v.id)+'">'+esc(v.label)+'</button>'}).join('')+'</div>':'')+(CONFIG.results?'<label class="res">Your result<input type="text" data-r="'+t.id+'" placeholder="'+esc(t.unit||'')+'" value="'+esc(state.results[state.mode][t.id]||'')+'">'+(t.auto?'<span class="res-auto'+(/picked$/.test(autoNote(t))?' ok':'')+'" data-a="'+t.id+'">'+esc(autoNote(t))+'</span>':'')+'</label>':''):'')+
         (retest?'<p class="rowlab">'+esc(T.retestShort)+'</p>':'')+
         '<div class="levels" style="--cols:'+(MAXL+1)+'" role="radiogroup" aria-label="'+esc(t.name)+' level">'+
         levelsOf(t).map(function(l,i){
@@ -439,7 +464,7 @@
         }).join('')+'</div>'+
         (retest?'<div class="prev" role="radiogroup" aria-label="'+esc(t.name)+': '+esc(T.baselineShort)+' level"><span>'+esc(T.baselineShort)+' level</span>'+
           t.levels.map(function(_,i){return '<button type="button" role="radio" data-p="'+t.id+'" data-l="'+i+'" aria-checked="'+(base[t.id]===i)+'">'+i+'</button>'}).join('')+'</div>':'')+
-        (CONFIG.results?'<label class="res">Your result<input type="text" data-r="'+t.id+'" placeholder="'+esc(t.unit||'')+'" value="'+esc(state.results[state.mode][t.id]||'')+'"></label>':'')+
+        (t.auto?'':(CONFIG.results?'<label class="res">Your result<input type="text" data-r="'+t.id+'" placeholder="'+esc(t.unit||'')+'" value="'+esc(state.results[state.mode][t.id]||'')+'">'+(t.auto?'<span class="res-auto'+(/picked$/.test(autoNote(t))?' ok':'')+'" data-a="'+t.id+'">'+esc(autoNote(t))+'</span>':'')+'</label>':''))+
         (t.warnAt0&&picks[t.id]===0?'<p class="warn">'+esc(t.warnAt0)+'</p>':'')+
         '</article>';
     }).join('');
@@ -576,6 +601,10 @@
     var b=e.target.closest('.lvl');
     if(b){state.picks[state.mode][b.dataset.t]=+b.dataset.l; store.set(state.mode,state.picks[state.mode]);
       return keepPlace(b,'#bs .lvl[data-t="'+b.dataset.t+'"][data-l="'+b.dataset.l+'"]');}
+    var v=e.target.closest('[data-v]');
+    if(v){state.variant[state.mode][v.dataset.v]=v.dataset.vid; store.set('var-'+state.mode,state.variant[state.mode]);
+      var tv=TESTS.filter(function(x){return x.id===v.dataset.v})[0]; applyAuto(tv);
+      return keepPlace(v,'#bs [data-v="'+v.dataset.v+'"][data-vid="'+v.dataset.vid+'"]');}
     var c=e.target.closest('[data-p]');
     if(c){state.picks.baseline[c.dataset.p]=+c.dataset.l; store.set('baseline',state.picks.baseline);
       keepPlace(c,'#bs [data-p="'+c.dataset.p+'"][data-l="'+c.dataset.l+'"]');}
@@ -585,7 +614,11 @@
     $('formbox').hidden=true; $('open').firstChild.nodeValue=(T.openLabel||'Send my results')+' ';
     renderTests(); render();});});
   $('tests').addEventListener('input',function(e){var r=e.target.closest('[data-r]');if(!r)return;
-    state.results[state.mode][r.dataset.r]=r.value.trim(); store.set('res-'+state.mode,state.results[state.mode]);});
+    state.results[state.mode][r.dataset.r]=r.value.trim(); store.set('res-'+state.mode,state.results[state.mode]);
+    var t=TESTS.filter(function(x){return x.id===r.dataset.r})[0]; if(!t||!t.auto) return;
+    var note=document.querySelector('#bs [data-a="'+t.id+'"]'), msg=autoNote(t); if(note){note.textContent=msg; note.classList.toggle('ok',/picked$/.test(msg));}
+    if(applyAuto(t)){ var l=state.picks[state.mode][t.id];
+      document.querySelectorAll('#bs .lvl[data-t="'+t.id+'"]').forEach(function(b){b.setAttribute('aria-checked',String(+b.dataset.l===l))}); render(); }});
   ['name','email','baseline'].forEach(function(id){$(id).addEventListener('input',function(){
     store.set('name',$('name').value); store.set('email',$('email').value); render();});});
   $('open').addEventListener('click',function(){if(this.getAttribute('aria-disabled')!=='true') openForm();});

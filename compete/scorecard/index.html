@@ -161,6 +161,11 @@
 #bs .gap{grid-column:1/-1;padding:16px 18px;border-radius:12px;background:var(--sel,#0F1C3D);border:1px solid color-mix(in srgb,var(--blue-text) 35%,transparent)}
 #bs .res{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.85rem;font-weight:600;color:var(--muted)}
 #bs .res input{max-width:200px;min-height:44px}
+#bs .res-auto{font-size:.8rem;font-weight:700;color:var(--muted)}
+#bs .res-auto.ok{color:var(--blue-text)}
+#bs .vars{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-size:.8rem;font-weight:600;color:var(--muted)}
+#bs .vars button{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#bs .vars button[aria-checked="true"]{background:var(--blue);border-color:var(--blue);color:var(--on-blue,#fff)}
 #bs .fb{display:grid;gap:12px;margin-top:20px}
 /* Breakdown: where each test sits against its scoring bands */
 #bs .bd{display:grid;gap:14px;margin-top:20px}
@@ -406,9 +411,9 @@
     text: {
       baselineMode:'Original test', retestMode:'Re-test', baselineShort:'Original', retestShort:'Re-test',
       baselineTitle:'Your <span class="blue">test</span> scorecard', retestTitle:'Your <span class="blue">re-test</span>',
-      baselineLede:"Six tests across engine, strength, gymnastics and mixed modal, with the row scored four ways. Log your result, tap the level it falls in, and you get your score and where to focus.",
-      retestLede:"Same tests, same standards. Tap what you hit this time and see it on the chart against your original test.",
-      prevHelp:'Tap your re-test level in orange. Your original level is in blue underneath: it fills in by itself if you did the original test on this phone.',
+      baselineLede:"Six tests across engine, strength, gymnastics and mixed modal, with the row scored four ways. Type each result and your level is picked for you, then you get your score and where to focus.",
+      retestLede:"Same tests, same standards. Type what you hit this time and see it on the chart against your original test.",
+      prevHelp:'Type your re-test result and the level in orange is picked for you. Your original level is in blue underneath: it fills in by itself if you did the original test on this phone.',
       baselineTotalLabel:"Don't know your original levels? Type your original total instead",
       testsLabel:'The tests',
       screenshot:'Screenshot this card and the read-out below, then upload them to CoachRx.',
@@ -424,8 +429,9 @@
     protocol: [
       'Test fresh, after a proper warm-up, on the days set out in CoachRx.',
       'Film every test with your whole body in shot, so your coach can check the standards.',
-      'Write your actual result in the box (time, rounds, kg or reps), then tap the level it falls in.',
-      'Between two levels? Pick the lower one.',
+      'Type your result in the box (a time like 7:12, rounds + reps like 8 + 12, kg or reps) and your level is picked for you.',
+      'For chest to bar and toes to bar, tap the version you did first.',
+      'You can still tap a level yourself to change it.',
       'At the end, screenshot your score card and upload it to CoachRx with your videos.'
     ],
     gap: null,
@@ -459,38 +465,47 @@
   var TESTS = [
     { id:'r250', pillar:'engine', name:'Row: 250 m', row:'Row 250 m', short:'250 m', weight:1, unit:'Time, e.g. 0:52',
       how:'Part 1 of the row: 250 m, all out. Target: under 1:00. Rest as needed before the 500 m.',
+      auto:{type:'time',lower:true,cuts:{m:[60,57,54,51,48,45],w:[67,64,60,57,54,50]}},
       levels:['Over 1:00','0:57–1:00','0:54–0:57','0:51–0:54','0:48–0:51','0:45–0:48','Under 0:45'],
       levelsBy:{ w:['Over 1:07','1:04–1:07','1:00–1:04','0:57–1:00','0:54–0:57','0:50–0:54','Under 0:50'] } },
     { id:'r500', pillar:'engine', name:'Row: 500 m', row:'Row 500 m', short:'500 m', weight:1, unit:'Time, e.g. 1:45',
       how:'Part 2: 500 m. Target: under 2:00. Rest as needed before the 1000 m.',
+      auto:{type:'time',lower:true,cuts:{m:[120,114,108,103,98,93],w:[134,128,121,115,110,104]}},
       levels:['Over 2:00','1:54–2:00','1:48–1:54','1:43–1:48','1:38–1:43','1:33–1:38','Under 1:33'],
       levelsBy:{ w:['Over 2:14','2:08–2:14','2:01–2:08','1:55–2:01','1:50–1:55','1:44–1:50','Under 1:44'] } },
     { id:'r1000', pillar:'engine', name:'Row: 1000 m', row:'Row 1000 m', short:'1000 m', weight:1, unit:'Time, e.g. 3:38',
       how:'Part 3: 1000 m. Target: under 4:00.',
+      auto:{type:'time',lower:true,cuts:{m:[240,230,220,210,202,195],w:[269,258,246,235,226,218]}},
       levels:['Over 4:00','3:50–4:00','3:40–3:50','3:30–3:40','3:22–3:30','3:15–3:22','Under 3:15'],
       levelsBy:{ w:['Over 4:29','4:18–4:29','4:06–4:18','3:55–4:06','3:46–3:55','3:38–3:46','Under 3:38'] } },
     { id:'rtotal', pillar:'engine', name:'Row: total time with rests', row:'Row total', short:'Row total', weight:1, unit:'Total time, e.g. 7:12',
       how:'From the start of the 250 m to the end of the 1000 m, rests included. About 8 minutes all in.',
+      auto:{type:'time',lower:true,cuts:{m:[480,460,440,420,400,380],w:[540,515,490,470,450,425]}},
       levels:['Over 8:00','7:40–8:00','7:20–7:40','7:00–7:20','6:40–7:00','6:20–6:40','Under 6:20'],
       levelsBy:{ w:['Over 9:00','8:35–9:00','8:10–8:35','7:50–8:10','7:30–7:50','7:05–7:30','Under 7:05'] } },
     { id:'amrap', pillar:'mixed', name:'25.1: AMRAP 15', row:'25.1 AMRAP', short:'25.1', weight:1, unit:'Rounds + reps, e.g. 8 + 12',
       how:'1 dual DB thruster, 3 DB hang clean and jerks, 15 m bodyweight walking lunges. Add 1 thruster and 3 clean and jerks every round.',
+      auto:{type:'num',cuts:{m:[5,7,8,9,10,11],w:[4,6,7,8,9,10]}},
       levels:['Under 5 rounds','5–6 rounds','7 rounds','8 rounds','9 rounds','10 rounds','11+ rounds'],
       levelsBy:{ w:['Under 4 rounds','4–5 rounds','6 rounds','7 rounds','8 rounds','9 rounds','10+ rounds'] } },
     { id:'dt', pillar:'strength', name:'DT for max load', row:'DT max load', short:'DT', weight:1, unit:'kg',
       how:'Heaviest bar you complete one round of DT with: 12 deadlifts, 9 hang power cleans, 6 push jerks.',
+      auto:{type:'num',cuts:{m:[40,50,60,70,80,90],w:[27.5,35,42.5,50,55,62.5]}},
       levels:['Under 40 kg','40–49 kg','50–59 kg','60–69 kg','70–79 kg','80–89 kg','90 kg+'],
       levelsBy:{ w:['Under 27.5 kg','27.5–34 kg','35–42 kg','42.5–49 kg','50–54 kg','55–62 kg','62.5 kg+'] } },
     { id:'c2b', pillar:'gymnastics', name:'Chest to bar: max reps', row:'Chest to bar', short:'C2B', weight:1, unit:'Reps',
       how:'Intermediate: pull-ups for 3:00. Rx: chest to bar for 3:00. Elite: chest to bar for 5:00.',
+      auto:{type:'num',variants:[{id:'int',label:'Intermediate: pull-ups 3:00',base:0,cuts:{m:[20,35],w:[16,28]}},{id:'rx',label:'Rx: C2B 3:00',base:3,cuts:{m:[30,45],w:[24,36]}},{id:'elite',label:'Elite: C2B 5:00',base:5,cuts:{m:[70],w:[56]}}]},
       levels:['Intermediate: under 20 pull-ups','Intermediate: 20–34 pull-ups','Intermediate: 35+ pull-ups','Rx: under 30 C2B','Rx: 30–44 C2B','Rx: 45+ C2B','Elite: 70+ C2B in 5:00'],
       levelsBy:{ w:['Intermediate: under 16 pull-ups','Intermediate: 16–27 pull-ups','Intermediate: 28+ pull-ups','Rx: under 24 C2B','Rx: 24–35 C2B','Rx: 36+ C2B','Elite: 56+ C2B in 5:00'] } },
     { id:'t2b', pillar:'gymnastics', name:'Toes to bar: one unbroken set', row:'Toes to bar', short:'T2B', weight:1, unit:'Reps',
       how:'Max reps in a single unbroken set. Scaled: half toes to bar (feet to bar height, not touching).',
+      auto:{type:'num',variants:[{id:'half',label:'Half T2B',base:0,cuts:{m:[5,15],w:[4,13]}},{id:'full',label:'Full T2B',base:2,cuts:{m:[1,10,20,30],w:[1,8,17,25]}}]},
       levels:['Under 5 half T2B','5–14 half T2B','15+ half T2B','1–9 T2B','10–19 T2B','20–29 T2B','30+ T2B'],
       levelsBy:{ w:['Under 4 half T2B','4–12 half T2B','13+ half T2B','1–7 T2B','8–16 T2B','17–24 T2B','25+ T2B'] } },
     { id:'burpee', pillar:'engine', name:'Burpee test: for time', row:'Burpee test', short:'Burpees', weight:1, unit:'Time, e.g. 8:45',
       how:'50 burpee to bar, rest 3:00, then 50 bar-facing burpees. Score is your total time.',
+      auto:{type:'time',lower:true,cuts:{m:[660,600,570,510,480,440],w:[710,650,615,550,520,475]}},
       levels:['Over 11:00','10:00–11:00','9:30–10:00','8:30–9:30','8:00–8:30','7:20–8:00','Under 7:20'],
       levelsBy:{ w:['Over 11:50','10:50–11:50','10:15–10:50','9:10–10:15','8:40–9:10','7:55–8:40','Under 7:55'] } }
   ];
@@ -509,6 +524,7 @@
     mode: qs.get('mode')==='retest' ? 'retest' : qs.get('mode')==='baseline' ? 'baseline' : (store.get('mode')||'baseline'),
     picks:{ baseline:store.get('baseline')||{}, retest:store.get('retest')||{} },
     results:{ baseline:store.get('res-baseline')||{}, retest:store.get('res-retest')||{} },
+    variant:{ baseline:store.get('var-baseline')||{}, retest:store.get('var-retest')||{} },
     div: (function(v){ if(!v||!CONFIG.divisions) return v; var d=CONFIG.divisions.filter(function(x){return x.id===v||x.name.toLowerCase()===String(v).toLowerCase()})[0]; return d?d.id:null; })(qs.get('div')) || store.get('div') || (CONFIG.divisions?CONFIG.divisions[0].id:null)
   };
   // ?d1=2,1,3,2,1 pre-fills the earlier levels (one per test, in order)
@@ -549,7 +565,7 @@
   if(CONFIG.divisions){ $('div-wrap').hidden=false;
     $('div').innerHTML=CONFIG.divisions.map(function(d){return '<button type="button" data-div="'+d.id+'" aria-pressed="'+(state.div===d.id)+'">'+esc(d.name)+'</button>'}).join('');
     $('div').addEventListener('click',function(e){var b=e.target.closest('[data-div]');if(!b)return;state.div=b.dataset.div;store.set('div',state.div);
-      [].forEach.call($('div').children,function(x){x.setAttribute('aria-pressed',String(x===b))});renderTests();render();});}
+      [].forEach.call($('div').children,function(x){x.setAttribute('aria-pressed',String(x===b))});TESTS.forEach(function(t){if(t.auto)applyAuto(t)});renderTests();render();});}
   $('send-steps').innerHTML=(T.sendSteps||[]).map(function(s){return '<li><span><b>'+esc(s[0])+'</b> '+esc(s[1])+'</span></li>'}).join('');
   if(CONFIG.noForm){$('open').hidden=true;} else if(T.openLabel){$('open').firstChild.nodeValue=T.openLabel+' ';}
   if(!CONFIG.whatsapp){$('wa').hidden=true;}
@@ -565,11 +581,30 @@
   }
   function validEmail(){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim())}
 
+  // Auto level: parse the typed result and pick the level from t.auto (cuts per division).
+  function parseRes(t,txt){ if(!txt) return null; var a=t.auto, x=String(txt).trim().replace(',','.');
+    if(a.type==='time'){ var m=x.match(/^(\d+)\s*[:.]\s*(\d{1,2}(?:\.\d+)?)$/);
+      if(m && !(x.indexOf(':')<0 && m[2].length!==2)) return +m[1]*60 + +m[2];
+      var n=parseFloat(x); if(isNaN(n)) return null; return n<=30 ? n*60 : n; }
+    var k=x.match(/\d+(?:\.\d+)?/); return k?parseFloat(k[0]):null; }
+  function autoVariant(t){ var a=t.auto; if(!a||!a.variants) return null; var v=state.variant[state.mode][t.id];
+    for(var i=0;i<a.variants.length;i++) if(a.variants[i].id===v) return a.variants[i]; return null; }
+  function autoLevel(t,txt){ var a=t.auto; if(!a) return null; var v=parseRes(t,txt); if(v===null) return null;
+    var src=a.variants?autoVariant(t):a; if(!src) return null;
+    var cuts=src.cuts[state.div]||src.cuts.m||src.cuts, base=src.base||0, n=0;
+    cuts.forEach(function(c){ if(a.lower ? v<c : v>=c) n++; });
+    return Math.min(MAXL, base+n); }
+  function autoNote(t){ var r=state.results[state.mode][t.id]; if(!t.auto||!r) return '';
+    if(t.auto.variants&&!autoVariant(t)) return 'Pick which version you did';
+    var l=autoLevel(t,r); return l===null ? (/e\.g\./.test(t.unit||'') ? 'Type it like '+t.unit.replace(/^.*e\.g\.\s*/,'') : 'Type a number') : 'Level '+l+' picked'; }
+  function applyAuto(t){ var l=autoLevel(t,state.results[state.mode][t.id]); if(l===null) return false;
+    state.picks[state.mode][t.id]=l; store.set(state.mode,state.picks[state.mode]); return true; }
   function renderTests(){
     var picks=state.picks[state.mode], base=state.picks.baseline, retest=state.mode==='retest';
     $('tests').innerHTML = TESTS.map(function(t){
       return '<article class="test"><div class="test-head"><h3>'+esc(t.name)+'</h3><span class="weight">Counts <b>×'+t.weight+'</b></span></div>'+
         '<p class="how">'+esc(t.how)+'</p>'+
+        (t.auto?(t.auto&&t.auto.variants?'<div class="vars" role="radiogroup" aria-label="'+esc(t.name)+' version"><span>Version</span>'+t.auto.variants.map(function(v){return '<button type="button" role="radio" data-v="'+t.id+'" data-vid="'+v.id+'" aria-checked="'+(state.variant[state.mode][t.id]===v.id)+'">'+esc(v.label)+'</button>'}).join('')+'</div>':'')+(CONFIG.results?'<label class="res">Your result<input type="text" data-r="'+t.id+'" placeholder="'+esc(t.unit||'')+'" value="'+esc(state.results[state.mode][t.id]||'')+'">'+(t.auto?'<span class="res-auto'+(/picked$/.test(autoNote(t))?' ok':'')+'" data-a="'+t.id+'">'+esc(autoNote(t))+'</span>':'')+'</label>':''):'')+
         (retest?'<p class="rowlab">'+esc(T.retestShort)+'</p>':'')+
         '<div class="levels" style="--cols:'+(MAXL+1)+'" role="radiogroup" aria-label="'+esc(t.name)+' level">'+
         levelsOf(t).map(function(l,i){
@@ -578,7 +613,7 @@
         }).join('')+'</div>'+
         (retest?'<div class="prev" role="radiogroup" aria-label="'+esc(t.name)+': '+esc(T.baselineShort)+' level"><span>'+esc(T.baselineShort)+' level</span>'+
           t.levels.map(function(_,i){return '<button type="button" role="radio" data-p="'+t.id+'" data-l="'+i+'" aria-checked="'+(base[t.id]===i)+'">'+i+'</button>'}).join('')+'</div>':'')+
-        (CONFIG.results?'<label class="res">Your result<input type="text" data-r="'+t.id+'" placeholder="'+esc(t.unit||'')+'" value="'+esc(state.results[state.mode][t.id]||'')+'"></label>':'')+
+        (t.auto?'':(CONFIG.results?'<label class="res">Your result<input type="text" data-r="'+t.id+'" placeholder="'+esc(t.unit||'')+'" value="'+esc(state.results[state.mode][t.id]||'')+'">'+(t.auto?'<span class="res-auto'+(/picked$/.test(autoNote(t))?' ok':'')+'" data-a="'+t.id+'">'+esc(autoNote(t))+'</span>':'')+'</label>':''))+
         (t.warnAt0&&picks[t.id]===0?'<p class="warn">'+esc(t.warnAt0)+'</p>':'')+
         '</article>';
     }).join('');
@@ -715,6 +750,10 @@
     var b=e.target.closest('.lvl');
     if(b){state.picks[state.mode][b.dataset.t]=+b.dataset.l; store.set(state.mode,state.picks[state.mode]);
       return keepPlace(b,'#bs .lvl[data-t="'+b.dataset.t+'"][data-l="'+b.dataset.l+'"]');}
+    var v=e.target.closest('[data-v]');
+    if(v){state.variant[state.mode][v.dataset.v]=v.dataset.vid; store.set('var-'+state.mode,state.variant[state.mode]);
+      var tv=TESTS.filter(function(x){return x.id===v.dataset.v})[0]; applyAuto(tv);
+      return keepPlace(v,'#bs [data-v="'+v.dataset.v+'"][data-vid="'+v.dataset.vid+'"]');}
     var c=e.target.closest('[data-p]');
     if(c){state.picks.baseline[c.dataset.p]=+c.dataset.l; store.set('baseline',state.picks.baseline);
       keepPlace(c,'#bs [data-p="'+c.dataset.p+'"][data-l="'+c.dataset.l+'"]');}
@@ -724,7 +763,11 @@
     $('formbox').hidden=true; $('open').firstChild.nodeValue=(T.openLabel||'Send my results')+' ';
     renderTests(); render();});});
   $('tests').addEventListener('input',function(e){var r=e.target.closest('[data-r]');if(!r)return;
-    state.results[state.mode][r.dataset.r]=r.value.trim(); store.set('res-'+state.mode,state.results[state.mode]);});
+    state.results[state.mode][r.dataset.r]=r.value.trim(); store.set('res-'+state.mode,state.results[state.mode]);
+    var t=TESTS.filter(function(x){return x.id===r.dataset.r})[0]; if(!t||!t.auto) return;
+    var note=document.querySelector('#bs [data-a="'+t.id+'"]'), msg=autoNote(t); if(note){note.textContent=msg; note.classList.toggle('ok',/picked$/.test(msg));}
+    if(applyAuto(t)){ var l=state.picks[state.mode][t.id];
+      document.querySelectorAll('#bs .lvl[data-t="'+t.id+'"]').forEach(function(b){b.setAttribute('aria-checked',String(+b.dataset.l===l))}); render(); }});
   ['name','email','baseline'].forEach(function(id){$(id).addEventListener('input',function(){
     store.set('name',$('name').value); store.set('email',$('email').value); render();});});
   $('open').addEventListener('click',function(){if(this.getAttribute('aria-disabled')!=='true') openForm();});
