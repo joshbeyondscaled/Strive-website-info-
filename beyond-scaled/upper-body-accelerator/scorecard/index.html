@@ -88,6 +88,7 @@
 #bs .modes{display:inline-flex;margin-top:24px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 #bs .modes button{all:unset;box-sizing:border-box;min-height:44px;padding:0 16px;border-radius:8px;font-weight:700;font-size:.92rem;color:var(--muted);cursor:pointer}
 #bs .modes button[aria-pressed="true"]{background:var(--blue);color:var(--on-blue,#fff)}
+#bs #bs-div{width:max-content;margin-top:0}
 
 /* Details */
 #bs .who{display:grid;gap:14px}
@@ -210,6 +211,7 @@
     <div class="wrap">
       <div class="who">
         <label class="f" for="bs-name">First name<input type="text" id="bs-name" autocomplete="given-name" placeholder="e.g. Sam"></label>
+        <div class="f" id="bs-div-wrap" hidden>Division<div class="modes" id="bs-div" role="group" aria-label="Division" style="margin-top:0"></div></div>
         <label class="f" for="bs-email" id="bs-email-wrap">Email (the one you bought with)<input type="email" id="bs-email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
       </div>
     </div>
@@ -383,7 +385,8 @@
   var state={
     mode: qs.get('mode')==='retest' ? 'retest' : (store.get('mode')||'baseline'),
     picks:{ baseline:store.get('baseline')||{}, retest:store.get('retest')||{} },
-    results:{ baseline:store.get('res-baseline')||{}, retest:store.get('res-retest')||{} }
+    results:{ baseline:store.get('res-baseline')||{}, retest:store.get('res-retest')||{} },
+    div: qs.get('div') || store.get('div') || (CONFIG.divisions?CONFIG.divisions[0].id:null)
   };
   // ?d1=2,1,3,2,1 pre-fills the earlier levels (one per test, in order)
   if(qs.get('d1')) qs.get('d1').split(',').forEach(function(v,i){var n=parseInt(v,10);if(TESTS[i]&&n>=0&&n<=MAXL) state.picks.baseline[TESTS[i].id]=n;});
@@ -397,11 +400,17 @@
   $('baseline-lab').textContent=T.baselineTotalLabel; $('shot-note').textContent=T.screenshot;
   $('tests-label').textContent=T.testsLabel;
   if(CONFIG.askEmail===false) $('email-wrap').hidden=true;
+  // Divisions (e.g. men / women): each test can have its own bands per division in t.levelsBy
+  if(CONFIG.divisions){ $('div-wrap').hidden=false;
+    $('div').innerHTML=CONFIG.divisions.map(function(d){return '<button type="button" data-div="'+d.id+'" aria-pressed="'+(state.div===d.id)+'">'+esc(d.name)+'</button>'}).join('');
+    $('div').addEventListener('click',function(e){var b=e.target.closest('[data-div]');if(!b)return;state.div=b.dataset.div;store.set('div',state.div);
+      [].forEach.call($('div').children,function(x){x.setAttribute('aria-pressed',String(x===b))});renderTests();render();});}
   $('send-steps').innerHTML=(T.sendSteps||[]).map(function(s){return '<li><span><b>'+esc(s[0])+'</b> '+esc(s[1])+'</span></li>'}).join('');
   if(CONFIG.noForm){$('open').hidden=true;}
   if(!CONFIG.whatsapp){$('wa').hidden=true;}
   if(CONFIG.noForm&&!CONFIG.whatsapp){$('copy').style.marginTop='24px';}
 
+  function levelsOf(t){return (t.levelsBy&&t.levelsBy[state.div])||t.levels}
   function score(p){return TESTS.reduce(function(s,t){return s+(p[t.id]||0)*t.weight},0)}
   function complete(p){return TESTS.every(function(t){return isLvl(p[t.id])})}
   function baselineTotal(){
@@ -418,7 +427,7 @@
         '<p class="how">'+esc(t.how)+'</p>'+
         (retest?'<p class="rowlab">'+esc(T.retestShort)+'</p>':'')+
         '<div class="levels" style="--cols:'+(MAXL+1)+'" role="radiogroup" aria-label="'+esc(t.name)+' level">'+
-        t.levels.map(function(l,i){
+        levelsOf(t).map(function(l,i){
           return '<button type="button" class="lvl" role="radio" data-t="'+t.id+'" data-l="'+i+'" aria-checked="'+(picks[t.id]===i)+'">'+
             '<span class="n">'+i+'</span><span>'+esc(l)+'</span></button>';
         }).join('')+'</div>'+
@@ -463,7 +472,7 @@
   function resultsText(){
     var p=state.picks[state.mode], b=state.picks.baseline, retest=state.mode==='retest', base=baselineTotal();
     return (retest?T.retestMode:T.baselineMode)+': '+score(p)+'/'+MAX+(retest&&base!==null?' ('+T.baselineShort+': '+base+')':'')+'\n'+
-      TESTS.map(function(t){var l=p[t.id],r=state.results[state.mode][t.id];return t.name+': level '+(isLvl(l)?l+' ('+t.levels[l]+')':'not done')+(r?', result '+r:'')+(retest&&isLvl(b[t.id])?', was '+b[t.id]:'')}).join('\n');
+      TESTS.map(function(t){var l=p[t.id],r=state.results[state.mode][t.id];return t.name+': level '+(isLvl(l)?l+' ('+levelsOf(t)[l]+')':'not done')+(r?', result '+r:'')+(retest&&isLvl(b[t.id])?', was '+b[t.id]:'')}).join('\n');
   }
 
   function render(){

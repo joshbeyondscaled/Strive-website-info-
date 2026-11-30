@@ -22,6 +22,7 @@
     keys: { name:'first_name', email:'email', baseline:'compete_original_score', retest:'compete_retest_score', beat:'compete_beat_score', detail:'compete_scorecard_detail' },
     whatsapp: '',
     storageKey: 'compete',
+    divisions: [{id:'m',name:'Men'},{id:'w',name:'Women'}],
     text: {
       baselineMode:'Original test', retestMode:'Re-test', baselineShort:'Original', retestShort:'Re-test',
       baselineTitle:'Your <span class="blue">test</span> scorecard', retestTitle:'Your <span class="blue">re-test</span>',
@@ -53,7 +54,7 @@
       var ps=Object.keys(by).map(function(k){var a=by[k],v=a.reduce(function(s,t){return s+p[t.id]},0)/a.length;return {k:k,v:v,info:PILLARS[k]}}).sort(function(a,b){return b.v-a.v});
       var ts=TESTS.slice().sort(function(a,b){return p[b.id]-p[a.id]});
       var top=ps[0], low=ps[ps.length-1], best=ts[0], worst=ts[ts.length-1];
-      function lv(t){return '<b>'+t.name+'</b>: level '+p[t.id]+' ('+t.levels[p[t.id]]+')'}
+      function lv(t){return '<b>'+t.name+'</b>: level '+p[t.id]+' ('+levelsOf(t)[p[t.id]]+')'}
       var even = top.v-low.v<1;
       var s=[even?"You're well balanced: no pillar is more than a level behind the others.":'<b>'+top.info.name+'</b> is your strongest pillar. Keep it ticking over, it will carry you in the workouts that test it.', lv(best)+'. Your best test.'];
       var g=['<b>'+low.info.name+'</b> is your biggest gap'+(even?', but only just.':'. This is where the most points are waiting.'), lv(worst)+'. Your lowest test.'];
@@ -70,25 +71,33 @@
       ];
     }
   };
-  // [CHECK] Every level band except the burpee test is a first guess. Burpee bands are Josh's
-  // (9:00–9:30 was missing, so it is in level 3).
+  // Men's bands in levels; women's in levelsBy.w. Burpee bands are Josh's (9:00–9:30 confirmed as level 3).
+  // [CHECK] The other men's bands are first guesses. Women's bands scale each test by how CrossFit
+  // scales the standards, not one flat %: loads x0.70 (e.g. DT 70/47.5 kg), times +12% row / +8% burpees,
+  // max reps x0.80 (C2B) and x0.85 (T2B), 25.1 about one round fewer (women use lighter DBs).
   var TESTS = [
     { id:'row', pillar:'engine', name:'Row: 250 m, 500 m, 1000 m', row:'Row', short:'Row', weight:1, unit:'Total time, e.g. 7:12',
       how:'Three pieces with rest as needed, about 8 minutes all in. Targets: 250 m under 1:00, 500 m under 2:00, 1000 m under 4:00. Score is your three times added together.',
-      levels:['Over 8:00','7:40–8:00','7:20–7:40','7:00–7:20','6:40–7:00','6:20–6:40','Under 6:20'] },
+      levels:['Over 8:00','7:40–8:00','7:20–7:40','7:00–7:20','6:40–7:00','6:20–6:40','Under 6:20'],
+      levelsBy:{ w:['Over 9:00','8:35–9:00','8:10–8:35','7:50–8:10','7:30–7:50','7:05–7:30','Under 7:05'] } },
     { id:'amrap', pillar:'mixed', name:'25.1: AMRAP 15', row:'25.1 AMRAP', short:'25.1', weight:1, unit:'Rounds + reps, e.g. 8 + 12',
       how:'1 dual DB thruster, 3 DB hang clean and jerks, 15 m bodyweight walking lunges. Add 1 thruster and 3 clean and jerks every round.',
-      levels:['Under 5 rounds','5–6 rounds','7 rounds','8 rounds','9 rounds','10 rounds','11+ rounds'] },
+      levels:['Under 5 rounds','5–6 rounds','7 rounds','8 rounds','9 rounds','10 rounds','11+ rounds'],
+      levelsBy:{ w:['Under 4 rounds','4–5 rounds','6 rounds','7 rounds','8 rounds','9 rounds','10+ rounds'] } },
     { id:'dt', pillar:'strength', name:'DT for max load', row:'DT max load', short:'DT', weight:1, unit:'kg',
       how:'Heaviest bar you complete one round of DT with: 12 deadlifts, 9 hang power cleans, 6 push jerks.',
-      levels:['Under 40 kg','40–49 kg','50–59 kg','60–69 kg','70–79 kg','80–89 kg','90 kg+'] },
+      levels:['Under 40 kg','40–49 kg','50–59 kg','60–69 kg','70–79 kg','80–89 kg','90 kg+'],
+      levelsBy:{ w:['Under 27.5 kg','27.5–34 kg','35–42 kg','42.5–49 kg','50–54 kg','55–62 kg','62.5 kg+'] } },
     { id:'c2b', pillar:'gymnastics', name:'Chest to bar: max reps', row:'Chest to bar', short:'C2B', weight:1, unit:'Reps',
       how:'Intermediate: pull-ups for 3:00. Rx: chest to bar for 3:00. Elite: chest to bar for 5:00.',
-      levels:['Intermediate: under 20 pull-ups','Intermediate: 20–34 pull-ups','Intermediate: 35+ pull-ups','Rx: under 30 C2B','Rx: 30–44 C2B','Rx: 45+ C2B','Elite: 70+ C2B in 5:00'] },
+      levels:['Intermediate: under 20 pull-ups','Intermediate: 20–34 pull-ups','Intermediate: 35+ pull-ups','Rx: under 30 C2B','Rx: 30–44 C2B','Rx: 45+ C2B','Elite: 70+ C2B in 5:00'],
+      levelsBy:{ w:['Intermediate: under 16 pull-ups','Intermediate: 16–27 pull-ups','Intermediate: 28+ pull-ups','Rx: under 24 C2B','Rx: 24–35 C2B','Rx: 36+ C2B','Elite: 56+ C2B in 5:00'] } },
     { id:'t2b', pillar:'gymnastics', name:'Toes to bar: one unbroken set', row:'Toes to bar', short:'T2B', weight:1, unit:'Reps',
       how:'Max reps in a single unbroken set. Scaled: half toes to bar (feet to bar height, not touching).',
-      levels:['Under 5 half T2B','5–14 half T2B','15+ half T2B','1–9 T2B','10–19 T2B','20–29 T2B','30+ T2B'] },
+      levels:['Under 5 half T2B','5–14 half T2B','15+ half T2B','1–9 T2B','10–19 T2B','20–29 T2B','30+ T2B'],
+      levelsBy:{ w:['Under 4 half T2B','4–12 half T2B','13+ half T2B','1–7 T2B','8–16 T2B','17–24 T2B','25+ T2B'] } },
     { id:'burpee', pillar:'engine', name:'Burpee test: for time', row:'Burpee test', short:'Burpees', weight:1, unit:'Time, e.g. 8:45',
       how:'50 burpee to bar, rest 3:00, then 50 bar-facing burpees. Score is your total time.',
-      levels:['Over 11:00','10:00–11:00','9:30–10:00','8:30–9:30','8:00–8:30','7:20–8:00','Under 7:20'] }
+      levels:['Over 11:00','10:00–11:00','9:30–10:00','8:30–9:30','8:00–8:30','7:20–8:00','Under 7:20'],
+      levelsBy:{ w:['Over 11:50','10:50–11:50','10:15–10:50','9:10–10:15','8:40–9:10','7:55–8:40','Under 7:55'] } }
   ];

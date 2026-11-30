@@ -19,7 +19,8 @@ Built from `beyond-scaled/scorecard-template/` (page settings: `pages.py` → `C
   They tap their original levels in by hand (or you send `?mode=retest&d1=3,4,2,5,3,4`).
 
 ## Before launch
-- [ ] `[CHECK]` level bands for row, 25.1, DT, chest to bar and toes to bar (first guesses). Men's and women's bands may need to differ.
-- [ ] `[CHECK]` burpee bands: 9:00–9:30 was missing, so level 3 is 8:30–9:30
+- [ ] `[CHECK]` level bands for row, 25.1, DT, chest to bar and toes to bar (first guesses). Men and women have separate bands (Division switch).
+- [x] Burpee bands confirmed (level 3 = 8:30–9:30)
+- [ ] `[CHECK]` women's bands (scaled per test, see `compete-config.js`)
 - [ ] `[CHECK]` read-out wording and focus advice
 - [ ] Privacy policy and terms links in the footer
