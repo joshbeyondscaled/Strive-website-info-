@@ -35,6 +35,11 @@ UBG = dict(
       prevHelp:'Tap your week 6 level in blue. Your Day 1 level is in orange underneath: it fills in by itself if you did Day 1 on this phone.',
       baselineTotalLabel:"Don't know your Day 1 levels? Type your Day 1 total instead",
       testsLabel:'The five tests',
+      sendSteps:[
+        ['Send your results.',"Tap the button and Josh's form opens below with your scores already filled in."],
+        ['Add your videos if you have them.','On the form, tap Upload videos and pick your clips straight from your camera roll. You can pick more than one. No link needed.'],
+        ['No videos? Just press Submit.','Your scores still go through.']
+      ],
       screenshot:"Screenshot this card and upload it to CoachRx too."
     },
     protocol: [
@@ -98,6 +103,11 @@ KPU = dict(
       prevHelp:'Tap your Thursday level in blue. Your Day 1 level is in orange underneath: it fills in by itself if you did Day 1 on this phone.',
       baselineTotalLabel:"Don't know your Day 1 levels? Type your Day 1 total instead",
       testsLabel:'The five tests',
+      sendSteps:[
+        ['Send your results.',"Tap the button and Josh's form opens below with your scores already filled in."],
+        ['Add your videos if you have them.','On the form, tap Upload videos and pick your clips straight from your camera roll. You can pick more than one. No link needed.'],
+        ['No videos? Just press Submit.','Your scores still go through.']
+      ],
       screenshot:"Screenshot this card and post it in the Beyond Scaled community."
     },
     // Tests confirmed by Josh 25 Nov 2026 (kip swing kept as a bonus test).
@@ -138,4 +148,19 @@ KPU = dict(
   ];
 ''')
 
-PAGES = [UBG, KPU]
+
+COMPETE = dict(
+  out='../../compete/scorecard',
+  TITLE='Compete Scorecard | CrossFit Cottam',
+  DESCRIPTION='The Compete Programme test and re-test scorecard. Six tests across engine, strength, gymnastics and mixed modal, with a read-out of where to focus.',
+  BRAND_NAME='CrossFit Cottam Compete',
+  PROGRAMME='The Compete Programme',
+  EMAIL_LABEL='Email',
+  SEND_H='Save it and <span class="blue">upload it</span>',
+  WA_NOTE='Videos go in CoachRx with your screenshot, not on this page. Your scores are only saved on this phone.',
+  LOGO='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&display=swap">\n        <span class="wm"><b>COMPETE</b><b>PROGRAM</b></span>',
+  BRAND_CSS=open(__file__.replace('pages.py','compete-brand.css')).read(),
+  CONFIG=open(__file__.replace('pages.py','compete-config.js')).read(),
+)
+
+PAGES = [UBG, KPU, COMPETE]

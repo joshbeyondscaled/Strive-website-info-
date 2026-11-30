@@ -10,8 +10,11 @@ logo = open(os.path.join(HERE, 'logo-img.html')).read().strip()
 START = '<!-- =====================================================================\n     START GHL PASTE'
 END = '<!-- ===================== END GHL PASTE ===================== -->'
 
+DEFAULTS = {'BRAND_CSS': '', 'BRAND_NAME': 'Beyond Scaled', 'SEND_H': 'Send it to <span class="blue">Josh</span>'}
+
 for page in PAGES:
-    html = tpl.replace('{{LOGO}}', logo)
+    page = {**DEFAULTS, **page}
+    html = tpl.replace('{{LOGO}}', page.pop('LOGO', logo))
     for k, v in page.items():
         if k != 'out':
             html = html.replace('{{' + k + '}}', v.strip('\n') if k == 'CONFIG' else v)

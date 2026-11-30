@@ -1,0 +1,25 @@
+# Compete Programme Scorecard
+
+Original test and re-test for The Compete Programme (CrossFit Cottam Compete), in the Compete slide branding.
+Built from `beyond-scaled/scorecard-template/` (page settings: `pages.py` → `COMPETE`, `compete-config.js`, `compete-brand.css`; then `python3 build.py`).
+
+| File | What it is |
+|---|---|
+| `index.html` | Preview (open in a browser) |
+| `ghl-paste.html` | The same page, ready for a GHL Custom Code element or a jsDelivr loader |
+
+## What it does
+- Six tests, each scored 0–6, total out of 36: Row (250/500/1000 m), 25.1 AMRAP 15, DT for max load, chest to bar max reps,
+  toes to bar unbroken set, burpee test. Each test has a box for the actual result (time, rounds, kg, reps).
+- Radar chart; on the re-test the original test shows in blue (dashed) under the re-test in orange, with per-test "was" scores.
+- **Read-out** under the score card: strengths, biggest gaps and where to focus over the coming weeks, by pillar
+  (engine, strength, gymnastics, mixed modal). It's worked out on the phone from the scores, so it's instant, free and private.
+- **No form:** athletes screenshot the card and read-out and upload them, with their videos, to the test session in CoachRx.
+  Scores are saved in the browser on their phone, so the re-test can draw the original test. Different phone or cleared browser?
+  They tap their original levels in by hand (or you send `?mode=retest&d1=3,4,2,5,3,4`).
+
+## Before launch
+- [ ] `[CHECK]` level bands for row, 25.1, DT, chest to bar and toes to bar (first guesses). Men's and women's bands may need to differ.
+- [ ] `[CHECK]` burpee bands: 9:00–9:30 was missing, so level 3 is 8:30–9:30
+- [ ] `[CHECK]` read-out wording and focus advice
+- [ ] Privacy policy and terms links in the footer

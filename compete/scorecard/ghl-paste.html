@@ -1,0 +1,619 @@
+<!-- =====================================================================
+     START GHL PASTE — copy everything from here to "END GHL PASTE"
+     into a GoHighLevel Custom Code / Custom HTML block.
+     (Full-width section, no padding, page background #05070D.)
+
+     Built from beyond-scaled/scorecard-template/ (run build.py there after editing it).
+     Small edits straight in this file are fine too.
+
+     HOW TO EDIT
+       • GHL form, WhatsApp number, tests, wording: the CONFIG block in the <script> at the bottom
+       • Colours / font: the variables in the BRAND block below
+       • Placeholders: everything in [SQUARE BRACKETS]
+       • Copy to confirm: search  [CHECK]
+     ===================================================================== -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+<style>
+/* ======================= BRAND ======================= */
+#bs{
+  --blue:#1F5BFF;        /* buttons + ticks (white text on it = 5.3:1) */
+  --blue-text:#6EA8FF;   /* blue text on dark (6.8:1+); also "this test" on the chart */
+  --prev:#FFB35C;        /* the earlier test on the chart and score rows */
+  --navy:#0B1D48;        /* top of page gradient */
+  --black:#05070D;       /* page background */
+  --card:#0C1324;        /* cards + alternate sections */
+  --muted:#A3B0C8;       /* secondary text (7.4:1+) */
+  --line:rgba(160,180,220,.14);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+/* ===================================================== */
+/* ============ COMPETE BRAND (CrossFit Cottam Compete slides) ============ */
+#bs{
+  --blue:#E8692C;        /* accent orange: buttons, this test on the chart (dark text on it) */
+  --on-blue:#0E1114;
+  --blue-text:#F08A4E;   /* orange text on dark */
+  --prev:#5B9BE8;        /* the original test on the chart */
+  --on-prev:#0E1114;
+  --navy:#15191E; --black:#0E1114; --card:#1A1E23; --sel:#2A1C14;
+  --muted:#9EA7B1; --line:rgba(255,255,255,.1);
+  border-top:8px solid #E8692C;
+}
+#bs .wm{display:grid;justify-items:center;line-height:.8;font-family:'Archivo','Arial Black',sans-serif;font-stretch:125%;font-weight:900;color:#F2F2F2;letter-spacing:-.01em}
+#bs .wm b:first-child{font-size:clamp(2.2rem,11vw,3.4rem)}
+#bs .wm b:last-child{font-size:clamp(1.35rem,6.8vw,2.1rem)}
+#bs .top{padding:28px 0 4px}
+#bs .lvl:hover{border-color:rgba(232,105,44,.5)}
+
+#bs,#bs *{box-sizing:border-box}
+#bs [hidden]{display:none!important}
+#bs{background:var(--black) linear-gradient(180deg,var(--navy) 0,var(--black) 900px) no-repeat;color:#fff;font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;color-scheme:dark}
+#bs img,#bs svg,#bs iframe{display:block;max-width:100%}
+#bs h1,#bs h2,#bs h3,#bs p,#bs ul,#bs ol{margin:0;padding:0}
+#bs ul,#bs ol{list-style:none}
+#bs a{color:inherit}
+#bs .wrap{max-width:760px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left)) 0 max(20px,env(safe-area-inset-right))}
+#bs section{padding:36px 0}
+#bs .muted{color:var(--muted)}
+#bs .blue{color:var(--blue-text)}
+
+/* Type */
+#bs h1,#bs h2{font-weight:800;letter-spacing:-.035em;line-height:1.05}
+#bs h1{font-size:clamp(2.6rem,10vw,4.75rem)}
+#bs h2{font-size:clamp(2rem,6.5vw,3rem)}
+#bs h3{font-size:1.15rem;font-weight:700;line-height:1.35}
+#bs .label{display:block;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-text);margin-bottom:14px}
+#bs .sub{font-size:1.1rem;color:var(--muted);max-width:46ch;margin-top:16px}
+#bs .note{font-size:.88rem;color:var(--muted)}
+
+/* Buttons */
+#bs .btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;background:var(--blue);color:var(--on-blue,#fff);font-family:var(--font);font-weight:700;font-size:1rem;line-height:1.2;text-align:center;text-decoration:none;border-radius:10px;cursor:pointer;transition:transform .15s ease,filter .15s ease}
+#bs .btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+#bs .btn svg{width:18px;height:18px;flex:none}
+#bs .btn.ghost{background:transparent;border:1px solid rgba(160,180,220,.35);color:#fff}
+#bs .btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+#bs a:focus-visible,#bs button:focus-visible,#bs input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* Card — one style used everywhere */
+#bs .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+#bs .card.hl{border-color:var(--blue)}
+
+/* Header */
+#bs .top{padding:20px 0 8px}
+#bs .top .wrap{display:flex;justify-content:center}
+#bs .logo{display:inline-flex;text-decoration:none}
+#bs .logo img{height:28px;width:auto;max-width:100%}
+@media (min-width:640px){#bs .logo img{height:32px}}
+
+/* Hero */
+#bs .hero{padding:32px 0 8px}
+#bs .modes{display:inline-flex;margin-top:24px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+#bs .modes button{all:unset;box-sizing:border-box;min-height:44px;padding:0 16px;border-radius:8px;font-weight:700;font-size:.92rem;color:var(--muted);cursor:pointer}
+#bs .modes button[aria-pressed="true"]{background:var(--blue);color:var(--on-blue,#fff)}
+
+/* Details */
+#bs .who{display:grid;gap:14px}
+@media (min-width:640px){#bs .who{grid-template-columns:1fr 1fr}}
+#bs .f{display:grid;gap:6px;font-size:.85rem;font-weight:600;color:var(--muted)}
+#bs input[type=text],#bs input[type=email],#bs input[type=number]{width:100%;min-height:52px;padding:0 14px;font:500 1rem var(--font);color:#fff;background:var(--black);border:1px solid rgba(160,180,220,.3);border-radius:10px;-webkit-appearance:none;appearance:none}
+#bs input::placeholder{color:#6E7B94}
+
+/* Protocol */
+#bs .steps{display:grid;gap:12px;counter-reset:s;margin-top:16px}
+#bs .steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.45}
+#bs .steps li::before{counter-increment:s;content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:var(--on-blue,#fff);font-size:.75rem;font-weight:800;display:grid;place-items:center;margin-top:1px}
+
+/* Tests */
+#bs .test{padding:28px 0;border-top:1px solid var(--line)}
+#bs .test:first-child{border-top:0;padding-top:8px}
+#bs .test-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#bs .weight{flex:none;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#bs .weight b{color:var(--blue-text)}
+#bs .how{margin-top:6px;font-size:.95rem;color:var(--muted)}
+#bs .rowlab{margin-top:16px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-text)}
+#bs .levels{display:grid;gap:8px;margin-top:8px}
+@media (min-width:700px){#bs .levels{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))}}
+#bs .lvl{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;min-height:56px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-family:var(--font);font-size:.92rem;font-weight:500;line-height:1.3;color:#fff;cursor:pointer;transition:border-color .15s ease}
+@media (min-width:700px){#bs .lvl{flex-direction:column;align-items:flex-start;gap:6px;font-size:.84rem}}
+#bs .lvl .n{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid rgba(160,180,220,.4);display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--muted)}
+#bs .lvl:hover{border-color:rgba(110,168,255,.5)}
+#bs .lvl[aria-checked="true"]{border-color:var(--blue);background:var(--sel,#0F1C3D)}
+#bs .lvl[aria-checked="true"] .n{background:var(--blue);border-color:var(--blue);color:var(--on-blue,#fff)}
+/* Earlier-test picker (retest only): small chips in the "previous" colour */
+#bs .prev{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:.82rem;font-weight:600;color:var(--prev)}
+#bs .prev button{all:unset;box-sizing:border-box;width:40px;height:40px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--prev) 50%,transparent);display:grid;place-items:center;font-family:var(--font);font-weight:800;font-size:.9rem;color:var(--prev);cursor:pointer}
+#bs .prev button[aria-checked="true"]{background:var(--prev);border-color:var(--prev);color:var(--on-prev,#1A1205)}
+#bs .warn{margin-top:14px;padding:14px 16px;border:1px solid rgba(255,190,120,.35);border-radius:12px;background:rgba(255,170,80,.08);font-size:.92rem;color:#FFD3A8}
+
+/* Result card */
+#bs .result{display:grid;gap:20px;align-items:center}
+@media (min-width:640px){#bs .result{grid-template-columns:1fr 1fr}}
+#bs .big{font-size:clamp(4rem,18vw,5.5rem);font-weight:800;letter-spacing:-.04em;line-height:.95;font-variant-numeric:tabular-nums}
+#bs .big small{font-size:.36em;color:var(--muted);font-weight:700;letter-spacing:0}
+#bs .prevtotal{margin-top:8px;font-size:.95rem;font-weight:700;color:var(--prev)}
+#bs .verdict{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:999px;background:var(--blue);color:var(--on-blue,#fff);font-size:.85rem;font-weight:700}
+#bs .verdict.no{background:rgba(255,255,255,.1);color:#fff}
+#bs .rows{display:grid;margin-top:16px;font-size:.9rem;font-variant-numeric:tabular-nums}
+#bs .rows div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+#bs .rows span:first-child{color:var(--muted)}
+#bs .rows b{font-weight:700}
+#bs .rows i{font-style:normal;color:var(--prev);font-weight:600}
+#bs svg.radar{width:100%;max-width:340px;height:auto;margin:0 auto;overflow:visible}
+#bs .legend{display:flex;gap:16px;justify-content:center;margin-top:6px;font-size:.8rem;color:var(--muted)}
+#bs .legend span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--blue-text)}
+#bs .legend span.g::before{background:var(--prev)}
+#bs .stamp{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+#bs .gap{grid-column:1/-1;padding:16px 18px;border-radius:12px;background:var(--sel,#0F1C3D);border:1px solid color-mix(in srgb,var(--blue-text) 35%,transparent)}
+#bs .res{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.85rem;font-weight:600;color:var(--muted)}
+#bs .res input{max-width:200px;min-height:44px}
+#bs .fb{display:grid;gap:12px;margin-top:20px}
+#bs .fb h3{margin-bottom:2px}
+#bs .fb .card{border-left:4px solid var(--c,var(--blue))}
+#bs .fb ul{display:grid;gap:6px;margin-top:8px;font-size:.95rem;color:var(--muted)}
+#bs .fb li b{color:#fff}
+#bs .pill{display:inline-block;margin:0 6px 6px 0;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700;color:#fff;background:var(--c)}
+#bs .gap b{display:block;margin-bottom:4px}
+#bs .gap p{font-size:.95rem;color:var(--muted)}
+#bs .next{margin-top:20px}
+#bs .next .btn{width:100%;margin-top:16px}
+
+/* Send */
+#bs .send-steps{display:grid;gap:12px;margin-top:20px}
+#bs .send-steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.5}
+#bs .send-steps li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--blue);color:var(--on-blue,#fff);font-size:.72rem;font-weight:800;display:grid;place-items:center;margin-top:2px}
+#bs .actions{display:grid;gap:10px;margin-top:24px}
+@media (min-width:640px){#bs .actions{grid-template-columns:1fr 1fr}}
+#bs .hint{margin-top:14px;font-size:.92rem;color:var(--muted)}
+#bs .hint.ok{color:#fff}
+#bs .formbox{margin-top:20px;padding:0;overflow:hidden}
+#bs .formbox iframe{width:100%;min-height:720px;border:0;background:#fff}
+#bs .formbox .ph{display:grid;gap:8px;place-items:center;min-height:240px;padding:24px;text-align:center;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#111A30}
+#bs .formbox .ph p{max-width:44ch;text-transform:none;letter-spacing:0;font-weight:500;font-size:.88rem}
+#bs .formbox .newtab{display:block;padding:12px 16px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
+#bs .wa{margin-top:20px;font-size:.92rem;color:var(--muted)}
+#bs .wa b{color:#fff;white-space:nowrap;user-select:all}
+
+/* Footer */
+#bs footer{margin-top:36px;padding:24px 0 calc(24px + env(safe-area-inset-bottom));font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);background:var(--navy)}
+#bs footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+#bs footer nav{display:flex;flex-wrap:wrap;gap:18px}
+
+@media (prefers-reduced-motion:reduce){#bs *{transition:none!important}}
+</style>
+
+<div id="bs">
+
+  <!-- ===== HEADER ===== -->
+  <header class="top">
+    <div class="wrap">
+      <!-- [LOGO] embedded so GHL needs no hosting. -->
+      <a class="logo" aria-label="CrossFit Cottam Compete">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&display=swap">
+        <span class="wm"><b>COMPETE</b><b>PROGRAM</b></span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+  <!-- ============ 1. HERO + MODE SWITCH ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="label">The Compete Programme</span>
+      <h1 id="bs-title">Your scorecard</h1>
+      <p class="sub" id="bs-lede"></p>
+      <div class="modes" role="group" aria-label="Which test is this?">
+        <button type="button" id="bs-m-baseline" aria-pressed="true"></button>
+        <button type="button" id="bs-m-retest" aria-pressed="false"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. YOUR DETAILS ============ -->
+  <section aria-label="Your details">
+    <div class="wrap">
+      <div class="who">
+        <label class="f" for="bs-name">First name<input type="text" id="bs-name" autocomplete="given-name" placeholder="e.g. Sam"></label>
+        <label class="f" for="bs-email" id="bs-email-wrap">Email<input type="email" id="bs-email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. HOW TO TEST ============ -->
+  <section aria-labelledby="bs-proto-h">
+    <div class="wrap">
+      <div class="card">
+        <h3 id="bs-proto-h">Before you start</h3>
+        <ol class="steps" id="bs-protocol"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. THE TESTS ============ -->
+  <section aria-labelledby="bs-tests-h">
+    <div class="wrap">
+      <span class="label" id="bs-tests-label">The tests</span>
+      <h2 id="bs-tests-h">Tap the level you hit</h2>
+      <p class="sub" id="bs-prev-help" hidden></p>
+      <div id="bs-tests" style="margin-top:24px"></div>
+      <label class="f" for="bs-baseline" id="bs-baseline-wrap" style="margin-top:8px" hidden><span id="bs-baseline-lab"></span><input type="number" id="bs-baseline" min="0" inputmode="numeric"></label>
+    </div>
+  </section>
+
+  <!-- ============ 5. SCORE CARD ============ -->
+  <section aria-label="Your score">
+    <div class="wrap">
+      <div class="card hl result" id="bs-card" aria-live="polite">
+        <div>
+          <span class="label" id="bs-card-label"></span>
+          <div class="big"><span id="bs-total">0</span><small id="bs-max"></small></div>
+          <div class="prevtotal" id="bs-prevtotal" hidden></div>
+          <span class="verdict" id="bs-verdict" hidden></span>
+          <div class="rows" id="bs-rows"></div>
+        </div>
+        <div>
+          <svg class="radar" id="bs-radar" viewBox="-175 -140 350 285" role="img" aria-label="Radar chart of your levels"></svg>
+          <div class="legend" id="bs-legend"></div>
+        </div>
+        <div class="gap" id="bs-gap" hidden></div>
+        <div class="stamp"><span id="bs-stamp-name">Your name</span><span id="bs-stamp-date"></span></div>
+      </div>
+      <p class="note" style="margin-top:12px" id="bs-shot-note"></p>
+      <!-- Feedback read-out (strengths, biggest gaps, focus): shows when every test is done, if CONFIG.feedback is set. -->
+      <div class="fb" id="bs-fb" hidden></div>
+      <!-- Next-step offer: shows once the retest is complete. Set CONFIG.next.url, or leave it empty to hide this. -->
+      <div class="card next" id="bs-next" hidden>
+        <span class="label" id="bs-next-label"></span>
+        <h3 id="bs-next-h"></h3>
+        <p class="note" id="bs-next-p" style="margin-top:6px"></p>
+        <a class="btn" id="bs-next-btn" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. SEND IT TO JOSH ============ -->
+  <section aria-labelledby="bs-send-h">
+    <div class="wrap">
+      <span class="label">Last step</span>
+      <h2 id="bs-send-h">Save it and <span class="blue">upload it</span></h2>
+      <ul class="send-steps" id="bs-send-steps"></ul>
+
+      <div class="actions">
+        <button type="button" class="btn" id="bs-open" aria-disabled="true">Send my results
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a class="btn ghost" id="bs-wa" target="_blank" rel="noopener" aria-disabled="true">Send on WhatsApp instead</a>
+      </div>
+      <button type="button" class="btn ghost" id="bs-copy" style="width:100%;margin-top:10px">Copy my results</button>
+      <p class="hint" id="bs-hint"></p>
+
+      <!-- ============ GHL FORM EMBED ============
+           [GHL FORM] The form loads here when someone taps "Send my results".
+           Nothing to paste here: put the form's link in CONFIG.baselineFormUrl / CONFIG.retestFormUrl
+           at the bottom. Until then this shows a placeholder and WhatsApp still works.
+           Form fields and query keys: see README.md next to this file.
+           ========================================= -->
+      <div class="card formbox" id="bs-formbox" hidden>
+        <div class="ph" id="bs-form-ph">
+          [GHL FORM EMBED]
+          <p>The form isn't connected yet. Use <b>Send on WhatsApp instead</b> for now.</p>
+        </div>
+        <iframe title="Send your results to Josh" hidden></iframe>
+        <a class="newtab" id="bs-newtab" target="_blank" rel="noopener" hidden>Form not loading? Open it in a new tab</a>
+      </div>
+
+      <p class="wa">Videos go in CoachRx with your screenshot, not on this page. Your scores are only saved on this phone.</p>
+    </div>
+  </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="wrap">
+      <span>© <span id="bs-year">2026</span> CrossFit Cottam Compete</span>
+      <!-- [CHECK] Link your privacy policy and terms. -->
+      <nav aria-label="Legal"><a href="https://YOUR-PRIVACY-URL">Privacy policy</a><a href="https://YOUR-TERMS-URL">Terms</a></nav>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  /* ============================ CONFIG ============================
+     Results are not sent from this page: athletes screenshot the score card and upload it,
+     with their videos, to the test session in CoachRx. Scores are saved on their phone
+     (browser storage), so the re-test can show the original test on the chart.
+     baselineFormUrl / retestFormUrl  Optional GHL form, if you ever want scores in GHL too
+                                      (then set noForm to false).
+     Links can pre-fill the page: ?name=Sam&mode=retest&d1=3,4,2,5,3,4
+     (d1 = original levels in test order)
+     ================================================================ */
+  var PILLARS = {
+    engine:    { name:'Engine',      color:'#4F8FE0', focus:'Add one extra aerobic piece a week (20–30 minutes steady on the rower or bike) and push the pace on burpees and the rower in metcons.' },
+    strength:  { name:'Strength',    color:'#E8692C', focus:'Treat the strength block as non-negotiable: clean and jerk in Session 1, snatch in Session 2. Log your DT load and add 2.5 kg when every rep is clean.' },
+    gymnastics:{ name:'Gymnastics',  color:'#D94A78', focus:'Use the gymnastics slot in both sessions: chest to bar and bar muscle ups in Session 1, toes to bar and finals skills in Session 2. Add 2–3 short EMOMs of your weakest movement each week.' },
+    mixed:     { name:'Mixed modal', color:'#3F9A68', focus:'Your pieces need linking together. Prioritise the metcons, especially dumbbell work and barbell cycling, and keep moving when it gets uncomfortable (weeks 7–11 build this).' }
+  };
+  var CONFIG = {
+    baselineFormUrl: '',
+    retestFormUrl:   '',
+    noForm: true,
+    askEmail: false,
+    results: true,
+    keys: { name:'first_name', email:'email', baseline:'compete_original_score', retest:'compete_retest_score', beat:'compete_beat_score', detail:'compete_scorecard_detail' },
+    whatsapp: '',
+    storageKey: 'compete',
+    text: {
+      baselineMode:'Original test', retestMode:'Re-test', baselineShort:'Original', retestShort:'Re-test',
+      baselineTitle:'Your <span class="blue">test</span> scorecard', retestTitle:'Your <span class="blue">re-test</span>',
+      baselineLede:"Six tests across engine, strength, gymnastics and mixed modal. Log your result, tap the level it falls in, and you get your score and where to focus.",
+      retestLede:"Same six tests, same standards. Tap what you hit this time and see it on the chart against your original test.",
+      prevHelp:'Tap your re-test level in orange. Your original level is in blue underneath: it fills in by itself if you did the original test on this phone.',
+      baselineTotalLabel:"Don't know your original levels? Type your original total instead",
+      testsLabel:'The six tests',
+      screenshot:'Screenshot this card and the read-out below, then upload them to CoachRx.',
+      doneHint:'Done. Screenshot your score card and read-out, then upload them to CoachRx with your test videos.',
+      sendSteps:[
+        ['Screenshot your score card.','It has your score, the chart and your read-out.'],
+        ['Upload it to CoachRx.','Add the screenshot and all your test videos to the test session in CoachRx.'],
+        ['Keep this page.','Your scores stay saved on this phone, so your re-test shows this one on the chart.']
+      ]
+    },
+    protocol: [
+      'Test fresh, after a proper warm-up, on the days set out in CoachRx.',
+      'Film every test with your whole body in shot, so your coach can check the standards.',
+      'Write your actual result in the box (time, rounds, kg or reps), then tap the level it falls in.',
+      'Between two levels? Pick the lower one.',
+      'At the end, screenshot your score card and upload it to CoachRx with your videos.'
+    ],
+    gap: null,
+    next: null,
+    // Read-out: strengths, biggest gaps and where to focus, worked out on the phone from the scores (no AI service).  [CHECK wording]
+    feedback: function(p, before){
+      var by={}; TESTS.forEach(function(t){(by[t.pillar]=by[t.pillar]||[]).push(t)});
+      var ps=Object.keys(by).map(function(k){var a=by[k],v=a.reduce(function(s,t){return s+p[t.id]},0)/a.length;return {k:k,v:v,info:PILLARS[k]}}).sort(function(a,b){return b.v-a.v});
+      var ts=TESTS.slice().sort(function(a,b){return p[b.id]-p[a.id]});
+      var top=ps[0], low=ps[ps.length-1], best=ts[0], worst=ts[ts.length-1];
+      function lv(t){return '<b>'+t.name+'</b>: level '+p[t.id]+' ('+t.levels[p[t.id]]+')'}
+      var even = top.v-low.v<1;
+      var s=[even?"You're well balanced: no pillar is more than a level behind the others.":'<b>'+top.info.name+'</b> is your strongest pillar. Keep it ticking over, it will carry you in the workouts that test it.', lv(best)+'. Your best test.'];
+      var g=['<b>'+low.info.name+'</b> is your biggest gap'+(even?', but only just.':'. This is where the most points are waiting.'), lv(worst)+'. Your lowest test.'];
+      if(before){var d=TESTS.map(function(t){return {t:t,d:p[t.id]-(before[t.id]||0)}}).sort(function(a,b){return b.d-a.d});
+        if(d[0].d>0) s.push('<b>'+d[0].t.name+'</b> moved up '+d[0].d+' level'+(d[0].d===1?'':'s')+' since your original test.');
+        var w=d[d.length-1]; if(w.d<=0) g.push('<b>'+w.t.name+'</b> '+(w.d===0?"hasn't moved":'dropped '+(-w.d)+' level'+(w.d===-1?'':'s'))+' since your original test.');}
+      var f=[low.info.focus];
+      if(ps.length>2&&ps[ps.length-2].v-low.v<0.5) f.push(ps[ps.length-2].info.focus);
+      f.push('Re-test the same way at the end of the block, so the chart shows the change.');
+      return [
+        {label:'Strengths', title:'What you do well', color:'#3F9A68', pills:[top.info], items:s},
+        {label:'Biggest gaps', title:'Where the points are', color:'#D94A78', pills:[low.info], items:g},
+        {label:'Opportunities', title:'Where to focus over the coming weeks', color:'#E8692C', items:f}
+      ];
+    }
+  };
+  // [CHECK] Every level band except the burpee test is a first guess. Burpee bands are Josh's
+  // (9:00–9:30 was missing, so it is in level 3).
+  var TESTS = [
+    { id:'row', pillar:'engine', name:'Row: 250 m, 500 m, 1000 m', row:'Row', short:'Row', weight:1, unit:'Total time, e.g. 7:12',
+      how:'Three pieces with rest as needed, about 8 minutes all in. Targets: 250 m under 1:00, 500 m under 2:00, 1000 m under 4:00. Score is your three times added together.',
+      levels:['Over 8:00','7:40–8:00','7:20–7:40','7:00–7:20','6:40–7:00','6:20–6:40','Under 6:20'] },
+    { id:'amrap', pillar:'mixed', name:'25.1: AMRAP 15', row:'25.1 AMRAP', short:'25.1', weight:1, unit:'Rounds + reps, e.g. 8 + 12',
+      how:'1 dual DB thruster, 3 DB hang clean and jerks, 15 m bodyweight walking lunges. Add 1 thruster and 3 clean and jerks every round.',
+      levels:['Under 5 rounds','5–6 rounds','7 rounds','8 rounds','9 rounds','10 rounds','11+ rounds'] },
+    { id:'dt', pillar:'strength', name:'DT for max load', row:'DT max load', short:'DT', weight:1, unit:'kg',
+      how:'Heaviest bar you complete one round of DT with: 12 deadlifts, 9 hang power cleans, 6 push jerks.',
+      levels:['Under 40 kg','40–49 kg','50–59 kg','60–69 kg','70–79 kg','80–89 kg','90 kg+'] },
+    { id:'c2b', pillar:'gymnastics', name:'Chest to bar: max reps', row:'Chest to bar', short:'C2B', weight:1, unit:'Reps',
+      how:'Intermediate: pull-ups for 3:00. Rx: chest to bar for 3:00. Elite: chest to bar for 5:00.',
+      levels:['Intermediate: under 20 pull-ups','Intermediate: 20–34 pull-ups','Intermediate: 35+ pull-ups','Rx: under 30 C2B','Rx: 30–44 C2B','Rx: 45+ C2B','Elite: 70+ C2B in 5:00'] },
+    { id:'t2b', pillar:'gymnastics', name:'Toes to bar: one unbroken set', row:'Toes to bar', short:'T2B', weight:1, unit:'Reps',
+      how:'Max reps in a single unbroken set. Scaled: half toes to bar (feet to bar height, not touching).',
+      levels:['Under 5 half T2B','5–14 half T2B','15+ half T2B','1–9 T2B','10–19 T2B','20–29 T2B','30+ T2B'] },
+    { id:'burpee', pillar:'engine', name:'Burpee test: for time', row:'Burpee test', short:'Burpees', weight:1, unit:'Time, e.g. 8:45',
+      how:'50 burpee to bar, rest 3:00, then 50 bar-facing burpees. Score is your total time.',
+      levels:['Over 11:00','10:00–11:00','9:30–10:00','8:30–9:30','8:00–8:30','7:20–8:00','Under 7:20'] }
+  ];
+  /* ================================================================ */
+
+  var T=CONFIG.text, MAXL=TESTS[0].levels.length-1, MAX=TESTS.reduce(function(s,t){return s+MAXL*t.weight},0);
+  function $(id){return document.getElementById('bs-'+id)}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function isLvl(v){return typeof v==='number'&&v>=0&&v<=MAXL}
+  var NS=CONFIG.storageKey;
+  var store={get:function(k){try{return JSON.parse(localStorage.getItem(NS+'-'+k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(NS+'-'+k,JSON.stringify(v))}catch(e){}}};
+  var qs=new URLSearchParams(location.search);
+
+  var state={
+    mode: qs.get('mode')==='retest' ? 'retest' : (store.get('mode')||'baseline'),
+    picks:{ baseline:store.get('baseline')||{}, retest:store.get('retest')||{} },
+    results:{ baseline:store.get('res-baseline')||{}, retest:store.get('res-retest')||{} }
+  };
+  // ?d1=2,1,3,2,1 pre-fills the earlier levels (one per test, in order)
+  if(qs.get('d1')) qs.get('d1').split(',').forEach(function(v,i){var n=parseInt(v,10);if(TESTS[i]&&n>=0&&n<=MAXL) state.picks.baseline[TESTS[i].id]=n;});
+  $('name').value = qs.get('name') || store.get('name') || '';
+  $('email').value = qs.get('email') || store.get('email') || '';
+  if(qs.get('baseline')) $('baseline').value=qs.get('baseline');
+  $('year').textContent = new Date().getFullYear();
+  $('protocol').innerHTML = CONFIG.protocol.map(function(p){return '<li><span>'+esc(p)+'</span></li>'}).join('');
+  $('m-baseline').textContent=T.baselineMode; $('m-retest').textContent=T.retestMode;
+  $('max').textContent=' / '+MAX; $('baseline').max=MAX; $('baseline').placeholder='0–'+MAX;
+  $('baseline-lab').textContent=T.baselineTotalLabel; $('shot-note').textContent=T.screenshot;
+  $('tests-label').textContent=T.testsLabel;
+  if(CONFIG.askEmail===false) $('email-wrap').hidden=true;
+  $('send-steps').innerHTML=(T.sendSteps||[]).map(function(s){return '<li><span><b>'+esc(s[0])+'</b> '+esc(s[1])+'</span></li>'}).join('');
+  if(CONFIG.noForm){$('open').hidden=true;}
+  if(!CONFIG.whatsapp){$('wa').hidden=true;}
+  if(CONFIG.noForm&&!CONFIG.whatsapp){$('copy').style.marginTop='24px';}
+
+  function score(p){return TESTS.reduce(function(s,t){return s+(p[t.id]||0)*t.weight},0)}
+  function complete(p){return TESTS.every(function(t){return isLvl(p[t.id])})}
+  function baselineTotal(){
+    if(complete(state.picks.baseline)) return score(state.picks.baseline);
+    var v=parseInt($('baseline').value,10);
+    return isNaN(v)?null:v;
+  }
+  function validEmail(){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim())}
+
+  function renderTests(){
+    var picks=state.picks[state.mode], base=state.picks.baseline, retest=state.mode==='retest';
+    $('tests').innerHTML = TESTS.map(function(t){
+      return '<article class="test"><div class="test-head"><h3>'+esc(t.name)+'</h3><span class="weight">Counts <b>×'+t.weight+'</b></span></div>'+
+        '<p class="how">'+esc(t.how)+'</p>'+
+        (retest?'<p class="rowlab">'+esc(T.retestShort)+'</p>':'')+
+        '<div class="levels" style="--cols:'+(MAXL+1)+'" role="radiogroup" aria-label="'+esc(t.name)+' level">'+
+        t.levels.map(function(l,i){
+          return '<button type="button" class="lvl" role="radio" data-t="'+t.id+'" data-l="'+i+'" aria-checked="'+(picks[t.id]===i)+'">'+
+            '<span class="n">'+i+'</span><span>'+esc(l)+'</span></button>';
+        }).join('')+'</div>'+
+        (retest?'<div class="prev" role="radiogroup" aria-label="'+esc(t.name)+': '+esc(T.baselineShort)+' level"><span>'+esc(T.baselineShort)+' level</span>'+
+          t.levels.map(function(_,i){return '<button type="button" role="radio" data-p="'+t.id+'" data-l="'+i+'" aria-checked="'+(base[t.id]===i)+'">'+i+'</button>'}).join('')+'</div>':'')+
+        (CONFIG.results?'<label class="res">Your result<input type="text" data-r="'+t.id+'" placeholder="'+esc(t.unit||'')+'" value="'+esc(state.results[state.mode][t.id]||'')+'"></label>':'')+
+        (t.warnAt0&&picks[t.id]===0?'<p class="warn">'+esc(t.warnAt0)+'</p>':'')+
+        '</article>';
+    }).join('');
+  }
+
+  function radar(p,ghost){
+    var cs=getComputedStyle($('card')),R=100,n=TESTS.length,blue=cs.getPropertyValue('--blue-text').trim()||'#6EA8FF',prev=cs.getPropertyValue('--prev').trim()||'#FFB35C',fill=cs.getPropertyValue('--blue').trim()||'#1F5BFF';
+    function pt(i,v){var a=-Math.PI/2+i*2*Math.PI/n;return [(Math.cos(a)*R*v/MAXL).toFixed(1),(Math.sin(a)*R*v/MAXL).toFixed(1)]}
+    function poly(pick){return TESTS.map(function(t,i){return pt(i,pick[t.id]||0).join(',')}).join(' ')}
+    var s='';
+    for(var r=1;r<=MAXL;r++) s+='<polygon points="'+TESTS.map(function(t,i){return pt(i,r).join(',')}).join(' ')+'" fill="none" stroke="rgba(160,180,220,.18)"/>';
+    TESTS.forEach(function(t,i){var e=pt(i,MAXL),l=pt(i,MAXL*1.27),x=+l[0];
+      s+='<line x1="0" y1="0" x2="'+e[0]+'" y2="'+e[1]+'" stroke="rgba(160,180,220,.18)"/>';
+      s+='<text x="'+l[0]+'" y="'+(+l[1]+4)+'" text-anchor="'+(Math.abs(x)<5?'middle':x>0?'start':'end')+'" font-size="12" font-weight="600" fill="#A3B0C8" font-family="Inter,sans-serif">'+esc(t.short)+'</text>';});
+    // Earlier test first (underneath), in its own colour
+    if(ghost){
+      s+='<polygon points="'+poly(ghost)+'" fill="'+prev+'" fill-opacity=".16" stroke="'+prev+'" stroke-width="2.5" stroke-dasharray="6 4" stroke-linejoin="round"/>';
+      TESTS.forEach(function(t,i){if(isLvl(ghost[t.id])){var c=pt(i,ghost[t.id]);s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="3.5" fill="'+prev+'"/>';}});
+    }
+    s+='<polygon points="'+poly(p)+'" fill="'+fill+'" fill-opacity=".3" stroke="'+blue+'" stroke-width="2.5" stroke-linejoin="round"/>';
+    TESTS.forEach(function(t,i){if(isLvl(p[t.id])){var c=pt(i,p[t.id]);s+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="4" fill="'+blue+'"/>';}});
+    return s;
+  }
+
+  function formUrl(){
+    var retest=state.mode==='retest', url=(retest?CONFIG.retestFormUrl:CONFIG.baselineFormUrl)||'';
+    if(!url) return '';
+    var p=state.picks[state.mode], total=score(p), base=baselineTotal(), k=CONFIG.keys, q=new URLSearchParams();
+    q.set(k.name,$('name').value.trim()); q.set(k.email,$('email').value.trim());
+    q.set(k.detail,resultsText());
+    if(retest){q.set(k.baseline,base);q.set(k.retest,total);q.set(k.beat,total>base?'Yes':'No');} else q.set(k.baseline,total);
+    qs.forEach(function(v,key){if(/^utm_|^fbclid$|^gclid$/.test(key)) q.set(key,v)});
+    return url+(url.indexOf('?')>-1?'&':'?')+q.toString();
+  }
+
+  function resultsText(){
+    var p=state.picks[state.mode], b=state.picks.baseline, retest=state.mode==='retest', base=baselineTotal();
+    return (retest?T.retestMode:T.baselineMode)+': '+score(p)+'/'+MAX+(retest&&base!==null?' ('+T.baselineShort+': '+base+')':'')+'\n'+
+      TESTS.map(function(t){var l=p[t.id],r=state.results[state.mode][t.id];return t.name+': level '+(isLvl(l)?l+' ('+t.levels[l]+')':'not done')+(r?', result '+r:'')+(retest&&isLvl(b[t.id])?', was '+b[t.id]:'')}).join('\n');
+  }
+
+  function render(){
+    var retest=state.mode==='retest', p=state.picks[state.mode], total=score(p), done=complete(p), bp=state.picks.baseline, bDone=complete(bp);
+    $('m-baseline').setAttribute('aria-pressed',!retest); $('m-retest').setAttribute('aria-pressed',retest);
+    $('title').innerHTML = retest ? T.retestTitle : T.baselineTitle;
+    $('lede').textContent = retest ? T.retestLede : T.baselineLede;
+    $('prev-help').hidden=!retest; $('prev-help').textContent=T.prevHelp;
+    $('baseline-wrap').hidden=!retest||bDone;
+    $('card-label').textContent = (retest?T.retestShort:T.baselineShort)+' score';
+    $('total').textContent = total;
+
+    var base=baselineTotal(), v=$('verdict'), pt=$('prevtotal');
+    pt.hidden=!(retest&&base!==null); pt.textContent=T.baselineShort+': '+base+' / '+MAX;
+    if(retest&&done&&base!==null){var d=total-base;v.hidden=false;v.className='verdict'+(d>0?'':' no');
+      v.textContent = d>0?'Beat '+T.baselineShort+' by '+d+' point'+(d===1?'':'s'):d===0?'Level with '+T.baselineShort:(-d)+' below '+T.baselineShort;}
+    else v.hidden=true;
+
+    $('rows').innerHTML = TESTS.map(function(t){var l=p[t.id];
+      var prev=retest&&isLvl(bp[t.id])?' <i>(was '+bp[t.id]*t.weight+')</i>':'';
+      return '<div><span>'+esc(t.row||t.name)+'</span><span><b>'+(isLvl(l)?l*t.weight:'–')+'</b> / '+MAXL*t.weight+prev+'</span></div>';}).join('');
+    var ghost=retest&&bDone?bp:null;
+    $('radar').innerHTML=radar(p,ghost);
+    $('legend').innerHTML = ghost?'<span>'+esc(T.retestShort)+'</span><span class="g">'+esc(T.baselineShort)+'</span>':'';
+    $('stamp-name').textContent = $('name').value.trim()||'Your name';
+    $('stamp-date').textContent = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+
+    // Where's the gap? (optional, per page)
+    var g=$('gap'), gap=done&&CONFIG.gap?CONFIG.gap(p):null;
+    g.hidden=!gap; if(gap) g.innerHTML='<b>'+esc(gap.title)+'</b><p>'+esc(gap.text)+'</p>';
+    // Feedback read-out (optional, per page)
+    var fbox=$('fb'), fb=done&&CONFIG.feedback?CONFIG.feedback(p,retest?bp:null):null;
+    fbox.hidden=!fb;
+    if(fb) fbox.innerHTML=fb.map(function(c){return '<div class="card" style="--c:'+c.color+'"><span class="label" style="color:'+c.color+'">'+esc(c.label)+'</span><h3>'+esc(c.title)+'</h3>'+
+      (c.pills?'<div style="margin-top:8px">'+c.pills.map(function(x){return '<span class="pill" style="--c:'+x.color+'">'+esc(x.name)+'</span>'}).join('')+'</div>':'')+
+      '<ul>'+c.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('');
+    // Next-step offer after the retest (optional, per page)
+    var nx=$('next'), showNext=!!(CONFIG.next&&CONFIG.next.url&&retest&&done);
+    nx.hidden=!showNext;
+    if(showNext){$('next-label').textContent=CONFIG.next.label;$('next-h').textContent=CONFIG.next.title;$('next-p').textContent=CONFIG.next.text;
+      var nb=$('next-btn'), nq=new URLSearchParams(); qs.forEach(function(val,key){if(/^utm_|^fbclid$|^gclid$/.test(key)) nq.set(key,val)});
+      nb.textContent=CONFIG.next.button; nb.href=CONFIG.next.url+(nq.toString()?(CONFIG.next.url.indexOf('?')>-1?'&':'?')+nq.toString():'');}
+
+    var ready=done&&(CONFIG.askEmail===false||validEmail())&&(!retest||base!==null);
+    $('open').setAttribute('aria-disabled',String(!ready));
+    var wa=$('wa');
+    if(done){
+      var who=$('name').value.trim()||'me', em=$('email').value.trim();
+      wa.href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent("Hi Josh, it's "+who+(em?' ('+em+')':'')+". Here's my "+resultsText()+"\n\nI'll send my videos next.");
+      wa.setAttribute('aria-disabled','false');
+    } else { wa.removeAttribute('href'); wa.setAttribute('aria-disabled','true'); }
+    var h=$('hint'), url=(retest?CONFIG.retestFormUrl:CONFIG.baselineFormUrl);
+    h.className='hint'+(ready?' ok':'');
+    h.textContent = CONFIG.noForm ? (!done ? 'Pick a level for every test to finish your score card.' : T.doneHint||'Done.')
+      : !done ? 'Pick a level for every test to send your results.'
+      : !validEmail() ? 'Add your email so Josh can match your results to you.'
+      : retest&&base===null ? 'Add your '+T.baselineShort+' levels (or total) so we can compare.'
+      : !url ? "The form isn't live yet. Use Send on WhatsApp instead."
+      : 'Ready. Tap Send my results, add videos if you have them, then press Submit.';
+    if(!$('formbox').hidden) $('open').firstChild.nodeValue='Update the form with my scores ';
+  }
+
+  var embedLoaded=false;
+  function openForm(){
+    var box=$('formbox'), url=formUrl(), fr=box.querySelector('iframe'), nt=$('newtab');
+    box.hidden=false;
+    if(url){
+      $('form-ph').hidden=true; fr.hidden=false; nt.hidden=false;
+      var id=(url.split('?')[0].split('/').pop()||'form');
+      fr.id='inline-'+id; fr.setAttribute('data-form-id',id);
+      fr.src=url; nt.href=url;
+      if(!embedLoaded){embedLoaded=true;var s=document.createElement('script');s.src='https://link.msgsndr.com/js/form_embed.js';s.async=true;document.body.appendChild(s);}
+    }
+    $('open').firstChild.nodeValue='Update the form with my scores ';
+    box.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  function keepPlace(btn,sel){
+    var y=btn.getBoundingClientRect().top; renderTests(); render();
+    var nb=document.querySelector(sel);
+    if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y);nb.focus({preventScroll:true});}
+  }
+  $('tests').addEventListener('click',function(e){
+    var b=e.target.closest('.lvl');
+    if(b){state.picks[state.mode][b.dataset.t]=+b.dataset.l; store.set(state.mode,state.picks[state.mode]);
+      return keepPlace(b,'#bs .lvl[data-t="'+b.dataset.t+'"][data-l="'+b.dataset.l+'"]');}
+    var c=e.target.closest('[data-p]');
+    if(c){state.picks.baseline[c.dataset.p]=+c.dataset.l; store.set('baseline',state.picks.baseline);
+      keepPlace(c,'#bs [data-p="'+c.dataset.p+'"][data-l="'+c.dataset.l+'"]');}
+  });
+  ['m-baseline','m-retest'].forEach(function(id){$(id).addEventListener('click',function(){
+    state.mode=id==='m-retest'?'retest':'baseline'; store.set('mode',state.mode);
+    $('formbox').hidden=true; $('open').firstChild.nodeValue='Send my results ';
+    renderTests(); render();});});
+  $('tests').addEventListener('input',function(e){var r=e.target.closest('[data-r]');if(!r)return;
+    state.results[state.mode][r.dataset.r]=r.value.trim(); store.set('res-'+state.mode,state.results[state.mode]);});
+  ['name','email','baseline'].forEach(function(id){$(id).addEventListener('input',function(){
+    store.set('name',$('name').value); store.set('email',$('email').value); render();});});
+  $('open').addEventListener('click',function(){if(this.getAttribute('aria-disabled')!=='true') openForm();});
+  $('copy').addEventListener('click',function(){
+    var txt=resultsText(), b=this;
+    function done(ok){b.textContent=ok?'Copied':'Select and copy';setTimeout(function(){b.textContent='Copy my results'},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done(true)},fallback);} else fallback();
+    function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();done(ok);}
+  });
+  renderTests(); render();
+})();
+</script>
+<!-- ===================== END GHL PASTE ===================== -->
