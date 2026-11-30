@@ -27,6 +27,13 @@ Built from `beyond-scaled/scorecard-template/` (page settings: `pages.py` → `C
   `https://www.joshreilly.co.uk/competescores?mode=retest&div={{contact.compete_division}}&d1={{contact.compete_levels}}&name={{contact.first_name}}&email={{contact.email}}`
   and the original test shows on the chart on any phone. Re-test levels save to `compete_retest_levels`, so they never overwrite the original.
 
+## Results email (GHL)
+After the original test form is submitted, GHL emails the athlete their scores (total, division and the per-test detail) with two buttons:
+- **View my results** (fixed, opens the score card and chart from their saved levels):
+  `https://www.joshreilly.co.uk/competescores?mode=baseline&div={{contact.compete_division}}&d1={{contact.compete_levels}}&name={{contact.first_name}}`
+- **My re-test link**:
+  `https://www.joshreilly.co.uk/competescores?mode=retest&div={{contact.compete_division}}&d1={{contact.compete_levels}}&name={{contact.first_name}}&email={{contact.email}}`
+
 ## Before launch
 - [ ] `[CHECK]` level bands for row, 25.1, DT, chest to bar and toes to bar (first guesses). Men and women have separate bands (Division switch).
 - [x] Burpee bands confirmed (level 3 = 8:30–9:30)
