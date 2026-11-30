@@ -366,14 +366,14 @@
      (browser storage), so the re-test can show the original test on the chart.
      baselineFormUrl / retestFormUrl  Optional GHL form, if you ever want scores in GHL too
                                       (then set noForm to false).
-     Links can pre-fill the page: ?name=Sam&mode=retest&d1=3,4,2,5,3,4
+     Links can pre-fill the page: ?name=Sam&mode=retest&d1=3,4,2,5,3,4,2,5,3
      (d1 = original levels in test order)
      ================================================================ */
   var PILLARS = {
-    engine:    { name:'Engine',      color:'#4F8FE0', focus:'Add one extra aerobic piece a week (20–30 minutes steady on the rower or bike) and push the pace on burpees and the rower in metcons.' },
-    strength:  { name:'Strength',    color:'#E8692C', focus:'Treat the strength block as non-negotiable: clean and jerk in Session 1, snatch in Session 2. Log your DT load and add 2.5 kg when every rep is clean.' },
-    gymnastics:{ name:'Gymnastics',  color:'#D94A78', focus:'Use the gymnastics slot in both sessions: chest to bar and bar muscle ups in Session 1, toes to bar and finals skills in Session 2. Add 2–3 short EMOMs of your weakest movement each week.' },
-    mixed:     { name:'Mixed modal', color:'#3F9A68', focus:'Your pieces need linking together. Prioritise the metcons, especially dumbbell work and barbell cycling, and keep moving when it gets uncomfortable (weeks 7–11 build this).' }
+    engine:    { name:'Engine',      color:'#4F8FE0', focus:'Make engine your focus: go after every conditioning piece at a pace you can hold to the end, and top up with one or two steady aerobic sessions a week (20–40 minutes, easy enough to talk).' },
+    strength:  { name:'Strength',    color:'#E8692C', focus:'Make strength your biggest focus: get all your strength work done every session as your main priority, and don\'t let it be the part you skip when time is short.' },
+    gymnastics:{ name:'Gymnastics',  color:'#D94A78', focus:'Prioritise gymnastics: do your gymnastics work fresh, before you\'re tired, and practise it little and often so the skill holds up under fatigue.' },
+    mixed:     { name:'Mixed modal', color:'#3F9A68', focus:'Make linking movements your focus: in mixed workouts, break sets early and keep moving instead of stopping for long rests, and get quick at moving between stations.' }
   };
   // GHL "Compete Scorecard" form link. Empty = no saving (screenshot + CoachRx only).   [GHL FORM]
   var FORM = 'https://api.leadconnectorhq.com/widget/form/sfzHsT4TKR2OyQ0gABiT';
@@ -395,11 +395,11 @@
     text: {
       baselineMode:'Original test', retestMode:'Re-test', baselineShort:'Original', retestShort:'Re-test',
       baselineTitle:'Your <span class="blue">test</span> scorecard', retestTitle:'Your <span class="blue">re-test</span>',
-      baselineLede:"Six tests across engine, strength, gymnastics and mixed modal. Log your result, tap the level it falls in, and you get your score and where to focus.",
-      retestLede:"Same six tests, same standards. Tap what you hit this time and see it on the chart against your original test.",
+      baselineLede:"Six tests across engine, strength, gymnastics and mixed modal, with the row scored four ways. Log your result, tap the level it falls in, and you get your score and where to focus.",
+      retestLede:"Same tests, same standards. Tap what you hit this time and see it on the chart against your original test.",
       prevHelp:'Tap your re-test level in orange. Your original level is in blue underneath: it fills in by itself if you did the original test on this phone.',
       baselineTotalLabel:"Don't know your original levels? Type your original total instead",
-      testsLabel:'The six tests',
+      testsLabel:'The tests',
       screenshot:'Screenshot this card and the read-out below, then upload them to CoachRx.',
       doneHint:'Done. Screenshot your score card and read-out, then upload them to CoachRx with your test videos.',
       openLabel:'Save to my coach', updateLabel:'Update the form with my scores',
@@ -434,7 +434,6 @@
         var w=d[d.length-1]; if(w.d<=0) g.push('<b>'+w.t.name+'</b> '+(w.d===0?"hasn't moved":'dropped '+(-w.d)+' level'+(w.d===-1?'':'s'))+' since your original test.');}
       var f=[low.info.focus];
       if(ps.length>2&&ps[ps.length-2].v-low.v<0.5) f.push(ps[ps.length-2].info.focus);
-      f.push('Re-test the same way at the end of the block, so the chart shows the change.');
       return [
         {label:'Strengths', title:'What you do well', color:'#3F9A68', pills:[top.info], items:s},
         {label:'Biggest gaps', title:'Where the points are', color:'#D94A78', pills:[low.info], items:g},
@@ -447,8 +446,20 @@
   // scales the standards, not one flat %: loads x0.70 (e.g. DT 70/47.5 kg), times +12% row / +8% burpees,
   // max reps x0.80 (C2B) and x0.85 (T2B), 25.1 about one round fewer (women use lighter DBs).
   var TESTS = [
-    { id:'row', pillar:'engine', name:'Row: 250 m, 500 m, 1000 m', row:'Row', short:'Row', weight:1, unit:'Total time, e.g. 7:12',
-      how:'Three pieces with rest as needed, about 8 minutes all in. Targets: 250 m under 1:00, 500 m under 2:00, 1000 m under 4:00. Score is your three times added together.',
+    { id:'r250', pillar:'engine', name:'Row: 250 m', row:'Row 250 m', short:'250 m', weight:1, unit:'Time, e.g. 0:52',
+      how:'Part 1 of the row: 250 m, all out. Target: under 1:00. Rest as needed before the 500 m.',
+      levels:['Over 1:00','0:57–1:00','0:54–0:57','0:51–0:54','0:48–0:51','0:45–0:48','Under 0:45'],
+      levelsBy:{ w:['Over 1:07','1:04–1:07','1:00–1:04','0:57–1:00','0:54–0:57','0:50–0:54','Under 0:50'] } },
+    { id:'r500', pillar:'engine', name:'Row: 500 m', row:'Row 500 m', short:'500 m', weight:1, unit:'Time, e.g. 1:45',
+      how:'Part 2: 500 m. Target: under 2:00. Rest as needed before the 1000 m.',
+      levels:['Over 2:00','1:54–2:00','1:48–1:54','1:43–1:48','1:38–1:43','1:33–1:38','Under 1:33'],
+      levelsBy:{ w:['Over 2:14','2:08–2:14','2:01–2:08','1:55–2:01','1:50–1:55','1:44–1:50','Under 1:44'] } },
+    { id:'r1000', pillar:'engine', name:'Row: 1000 m', row:'Row 1000 m', short:'1000 m', weight:1, unit:'Time, e.g. 3:38',
+      how:'Part 3: 1000 m. Target: under 4:00.',
+      levels:['Over 4:00','3:50–4:00','3:40–3:50','3:30–3:40','3:22–3:30','3:15–3:22','Under 3:15'],
+      levelsBy:{ w:['Over 4:29','4:18–4:29','4:06–4:18','3:55–4:06','3:46–3:55','3:38–3:46','Under 3:38'] } },
+    { id:'rtotal', pillar:'engine', name:'Row: total time with rests', row:'Row total', short:'Row total', weight:1, unit:'Total time, e.g. 7:12',
+      how:'From the start of the 250 m to the end of the 1000 m, rests included. About 8 minutes all in.',
       levels:['Over 8:00','7:40–8:00','7:20–7:40','7:00–7:20','6:40–7:00','6:20–6:40','Under 6:20'],
       levelsBy:{ w:['Over 9:00','8:35–9:00','8:10–8:35','7:50–8:10','7:30–7:50','7:05–7:30','Under 7:05'] } },
     { id:'amrap', pillar:'mixed', name:'25.1: AMRAP 15', row:'25.1 AMRAP', short:'25.1', weight:1, unit:'Rounds + reps, e.g. 8 + 12',
