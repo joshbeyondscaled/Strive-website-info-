@@ -23,7 +23,8 @@
     breakdown: true,
     install: { name:'Compete Scorecard', shortName:'Compete', bg:'#0E1114', accent:'#E8692C', iconText:'CP' },
     extraParams: function(p, retest){ return { compete_division: state.div==='w'?'Women':'Men', compete_test: retest?'Re-test':'Original test',
-      compete_levels: TESTS.map(function(t){return p[t.id]}).join(',') }; },
+      // Original levels go in compete_levels (used for the re-test link); re-test levels in their own field so they don't overwrite them.
+      [retest?'compete_retest_levels':'compete_levels']: TESTS.map(function(t){return p[t.id]}).join(',') }; },
     results: true,
     keys: { name:'first_name', email:'email', baseline:'compete_original_score', retest:'compete_retest_score', beat:null, detail:'compete_scorecard_detail' },
     whatsapp: '',

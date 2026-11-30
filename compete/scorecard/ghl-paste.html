@@ -385,7 +385,8 @@
     breakdown: true,
     install: { name:'Compete Scorecard', shortName:'Compete', bg:'#0E1114', accent:'#E8692C', iconText:'CP' },
     extraParams: function(p, retest){ return { compete_division: state.div==='w'?'Women':'Men', compete_test: retest?'Re-test':'Original test',
-      compete_levels: TESTS.map(function(t){return p[t.id]}).join(',') }; },
+      // Original levels go in compete_levels (used for the re-test link); re-test levels in their own field so they don't overwrite them.
+      [retest?'compete_retest_levels':'compete_levels']: TESTS.map(function(t){return p[t.id]}).join(',') }; },
     results: true,
     keys: { name:'first_name', email:'email', baseline:'compete_original_score', retest:'compete_retest_score', beat:null, detail:'compete_scorecard_detail' },
     whatsapp: '',
@@ -485,7 +486,7 @@
     mode: qs.get('mode')==='retest' ? 'retest' : (store.get('mode')||'baseline'),
     picks:{ baseline:store.get('baseline')||{}, retest:store.get('retest')||{} },
     results:{ baseline:store.get('res-baseline')||{}, retest:store.get('res-retest')||{} },
-    div: qs.get('div') || store.get('div') || (CONFIG.divisions?CONFIG.divisions[0].id:null)
+    div: (function(v){ if(!v||!CONFIG.divisions) return v; var d=CONFIG.divisions.filter(function(x){return x.id===v||x.name.toLowerCase()===String(v).toLowerCase()})[0]; return d?d.id:null; })(qs.get('div')) || store.get('div') || (CONFIG.divisions?CONFIG.divisions[0].id:null)
   };
   // ?d1=2,1,3,2,1 pre-fills the earlier levels (one per test, in order)
   if(qs.get('d1')) qs.get('d1').split(',').forEach(function(v,i){var n=parseInt(v,10);if(TESTS[i]&&n>=0&&n<=MAXL) state.picks.baseline[TESTS[i].id]=n;});
