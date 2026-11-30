@@ -24,7 +24,7 @@ Built from `beyond-scaled/scorecard-template/` (page settings: `pages.py` → `C
   (iPhone: Share → Add to Home Screen; Chrome/Edge/Android: Install button or browser menu).
 - **Save to my coach** (once `FORM` in `compete-config.js` is set): opens the GHL "Compete Scorecard" form pre-filled with
   name, email, division, test, score, the six levels (`compete_levels`) and the detail. Send the re-test link as
-  `?mode=retest&div={{contact.compete_division}}&d1={{contact.compete_levels}}&name={{contact.first_name}}&email={{contact.email}}`
+  `https://www.joshreilly.co.uk/competescores?mode=retest&div={{contact.compete_division}}&d1={{contact.compete_levels}}&name={{contact.first_name}}&email={{contact.email}}`
   and the original test shows on the chart on any phone. Re-test levels save to `compete_retest_levels`, so they never overwrite the original.
 
 ## Before launch
