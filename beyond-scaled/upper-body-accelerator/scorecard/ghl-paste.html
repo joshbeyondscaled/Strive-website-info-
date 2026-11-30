@@ -144,9 +144,9 @@
 #bs .bd-lv{flex:none;font-size:.85rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 #bs .bd-lv b{font-size:1.25rem;color:#fff}
 #bs .bd-bar{position:relative;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:3px;margin-top:22px}
-#bs .bd-seg{height:14px;border-radius:3px;background:rgba(255,255,255,.08)}
-#bs .bd-seg.on{background:var(--blue);opacity:.45}
-#bs .bd-seg.me{background:var(--blue);opacity:1;box-shadow:0 0 0 2px #fff}
+#bs .bd-seg{height:14px;border-radius:3px;background:var(--c,#fff);opacity:.16}
+#bs .bd-seg.on{opacity:.55}
+#bs .bd-seg.me{opacity:1;box-shadow:0 0 0 2px #fff}
 #bs .bd-was{position:absolute;top:-16px;transform:translateX(-50%);font-size:.65rem;font-weight:800;color:var(--prev);white-space:nowrap}
 #bs .bd-was::after{content:'';display:block;width:0;height:0;margin:1px auto 0;border:5px solid transparent;border-top-color:var(--prev);border-bottom:0}
 #bs .bd-ticks{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:3px;margin-top:4px;font-size:.7rem;font-weight:700;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
@@ -407,6 +407,7 @@
   function isLvl(v){return typeof v==='number'&&v>=0&&v<=MAXL}
   var NS=CONFIG.storageKey;
   var store={get:function(k){try{return JSON.parse(localStorage.getItem(NS+'-'+k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(NS+'-'+k,JSON.stringify(v))}catch(e){}}};
+  function bdCol(i,n){return 'hsl('+Math.round(4+i/(n-1)*128)+',72%,52%)'}
   var qs=new URLSearchParams(location.search);
 
   var state={
@@ -563,12 +564,12 @@
     if(CONFIG.breakdown){ var any=TESTS.some(function(t){return isLvl(p[t.id])}); $('bd-sec').hidden=!any;
       if(any) $('bd').innerHTML=TESTS.map(function(t){var l=p[t.id], L=levelsOf(t), w=retest&&isLvl(bp[t.id])?bp[t.id]:null, r=state.results[state.mode][t.id];
         var c=(typeof PILLARS!=='undefined'&&PILLARS[t.pillar])?PILLARS[t.pillar].color:'var(--blue)';
-        var segs=L.map(function(_,i){return '<span class="bd-seg'+(isLvl(l)&&i<l?' on':'')+(l===i?' me':'')+'" title="'+esc(L[i])+'"></span>'}).join('');
+        var segs=L.map(function(_,i){return '<span class="bd-seg'+(isLvl(l)&&i<l?' on':'')+(l===i?' me':'')+'" style="--c:'+bdCol(i,L.length)+'" title="'+esc(L[i])+'"></span>'}).join('');
         var was=w===null?'':'<span class="bd-was" style="left:'+((w+.5)/L.length*100).toFixed(2)+'%">'+esc(T.baselineShort)+'</span>';
         var nxt=!isLvl(l)?'Not done yet':l>=MAXL?'<b>Top level.</b>':'Next level: <b>'+esc(L[l+1])+'</b>';
         return '<div class="card bd-row" style="--cols:'+L.length+';--c:'+c+'"><div class="bd-head"><h3><i></i>'+esc(t.row||t.name)+'</h3><span class="bd-lv">'+(isLvl(l)?'<b>'+l+'</b>':'–')+' / '+MAXL+'</span></div>'+
           '<div class="bd-bar">'+was+segs+'</div><div class="bd-ticks">'+L.map(function(_,i){return '<span>'+i+'</span>'}).join('')+'</div>'+
-          '<div class="bd-txt"><span>'+(isLvl(l)?'You: <b>'+esc(L[l])+'</b>'+(r?' ('+esc(r)+')':''):'')+'</span><span>'+nxt+'</span></div></div>';}).join('');}
+          '<div class="bd-txt"><span>'+(isLvl(l)?'You: <b style="color:'+bdCol(l,L.length)+'">'+esc(L[l])+'</b>'+(r?' ('+esc(r)+')':''):'')+'</span><span>'+nxt+'</span></div></div>';}).join('');}
     // Next-step offer after the retest (optional, per page)
     var nx=$('next'), showNext=!!(CONFIG.next&&CONFIG.next.url&&retest&&done);
     nx.hidden=!showNext;
