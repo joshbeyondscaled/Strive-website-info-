@@ -40,4 +40,4 @@ After the original test form is submitted, GHL emails the athlete their scores (
 - [ ] `[CHECK]` women's bands (scaled per test, see `compete-config.js`)
 - [ ] `[CHECK]` read-out wording and focus advice
 - [x] `FORM` = GHL Compete Scorecard form link (sfzHsT4TKR2OyQ0gABiT)
-- [ ] Privacy policy and terms links in the footer
+- [x] Privacy policy and terms links in the footer

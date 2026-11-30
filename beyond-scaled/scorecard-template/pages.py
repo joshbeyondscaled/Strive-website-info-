@@ -150,6 +150,7 @@ KPU = dict(
 
 
 COMPETE = dict(
+  PRIVACY_URL='https://joshreilly.co.uk/privacy-policy', TERMS_URL='https://joshreilly.co.uk/terms', LEGAL_NOTE='',
   out='../../compete/scorecard',
   TITLE='Compete Scorecard | CrossFit Cottam',
   DESCRIPTION='The Compete Programme test and re-test scorecard. Six tests across engine, strength, gymnastics and mixed modal, with a read-out of where to focus.',

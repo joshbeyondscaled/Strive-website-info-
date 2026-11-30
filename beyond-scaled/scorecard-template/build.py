@@ -10,7 +10,9 @@ logo = open(os.path.join(HERE, 'logo-img.html')).read().strip()
 START = '<!-- =====================================================================\n     START GHL PASTE'
 END = '<!-- ===================== END GHL PASTE ===================== -->'
 
-DEFAULTS = {'BRAND_CSS': '', 'BRAND_NAME': 'Beyond Scaled', 'SEND_H': 'Send it to <span class="blue">Josh</span>'}
+DEFAULTS = {'BRAND_CSS': '', 'BRAND_NAME': 'Beyond Scaled', 'SEND_H': 'Send it to <span class="blue">Josh</span>',
+            'PRIVACY_URL': 'https://YOUR-PRIVACY-URL', 'TERMS_URL': 'https://YOUR-TERMS-URL',
+            'LEGAL_NOTE': '<!-- [CHECK] Link your privacy policy and terms. -->\n      '}
 
 for page in PAGES:
     page = {**DEFAULTS, **page}
