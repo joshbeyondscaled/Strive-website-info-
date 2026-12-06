@@ -103,7 +103,20 @@
 #bs .steps li::before{counter-increment:s;content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);color:var(--on-blue,#fff);font-size:.75rem;font-weight:800;display:grid;place-items:center;margin-top:1px}
 
 /* Tests */
-#bs .test{padding:28px 0;border-top:1px solid var(--line)}
+#bs .test{padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:84px}
+#bs .prog{position:sticky;top:0;z-index:5;margin-top:20px;padding:12px 0;background:var(--black);border-bottom:1px solid var(--line)}
+#bs .prog-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.92rem;font-weight:700}
+#bs .prog-row button{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;padding:0 16px;border-radius:999px;background:var(--blue);color:var(--on-blue,#fff);font-size:.85rem;font-weight:700;display:inline-flex;align-items:center;white-space:nowrap}
+#bs .prog-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:10px;overflow:hidden}
+#bs .prog-bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+#bs .sum{display:none}
+#bs .test.fold{padding:10px 0}
+#bs .test.fold>*:not(.sum){display:none}
+#bs .test.fold>.sum{all:unset;box-sizing:border-box;cursor:pointer;display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.95rem}
+#bs .sum .st{min-width:0;color:var(--muted)}
+#bs .sum .st b{color:#fff;font-weight:700}
+#bs .sum .lv{flex:none;font-weight:800;color:var(--blue-text);white-space:nowrap}
+#bs .sum .lv u{text-decoration:none;font-weight:600;color:var(--muted);margin-left:8px;font-size:.85em}
 #bs .test:first-child{border-top:0;padding-top:8px}
 #bs .test-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 #bs .weight{flex:none;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -174,6 +187,14 @@
 #bs-print .ps-legend{display:flex;justify-content:center;gap:14px;font-size:11px;color:#4A5563}
 #bs-print .ps-legend span::before{content:"";display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle;background:var(--ps-accent,#1F5BFF)}
 #bs-print .ps-legend span.g::before{background:var(--ps-prev,#C26A00)}
+#bs-print .ps-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+#bs-print .ps-cols.two{grid-template-columns:1fr 1fr}
+#bs-print .ps-card{border:1px solid #E2E6EC;border-top:3px solid var(--c,#14171C);border-radius:6px;padding:9px 11px;break-inside:avoid}
+#bs-print .ps-card h3{margin:0 0 5px;font-size:12px;font-weight:800;color:#14171C}
+#bs-print .ps-card ul{margin:0;padding-left:14px;font-size:11px;line-height:1.45;color:#2B323B}
+#bs-print .ps-card li{margin-bottom:3px}
+#bs-print .ps-card b{color:#14171C}
+#bs-print .ps-guide{background:#F6F7F9;border-color:#F6F7F9;border-top-color:#C9D0D8}
 #bs-print .ps-foot{margin-top:14px;padding-top:8px;border-top:1px solid #E2E6EC;font-size:10.5px;color:#6B7480;display:flex;justify-content:space-between;gap:12px}
 #bs .stamp{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
 #bs .gap{grid-column:1/-1;padding:16px 18px;border-radius:12px;background:var(--sel,#0F1C3D);border:1px solid color-mix(in srgb,var(--blue-text) 35%,transparent)}
@@ -292,6 +313,7 @@
       <span class="label" id="bs-tests-label">The tests</span>
       <h2 id="bs-tests-h">Tap the level you hit</h2>
       <p class="sub" id="bs-prev-help" hidden></p>
+      <div class="prog" id="bs-prog" hidden><div class="prog-row"><span id="bs-prog-txt"></span><button type="button" id="bs-prog-next">Next test</button></div><div class="prog-bar"><i id="bs-prog-fill"></i></div></div>
       <div id="bs-tests" style="margin-top:24px"></div>
       <label class="f" for="bs-baseline" id="bs-baseline-wrap" style="margin-top:8px" hidden><span id="bs-baseline-lab"></span><input type="number" id="bs-baseline" min="0" inputmode="numeric"></label>
     </div>
@@ -410,6 +432,7 @@
     picks:{ baseline:store.get('baseline')||{}, retest:store.get('retest')||{} },
     results:{ baseline:store.get('res-baseline')||{}, retest:store.get('res-retest')||{} },
     variant:{ baseline:store.get('var-baseline')||{}, retest:store.get('var-retest')||{} },
+    active:null,
     derived:{ baseline:store.get('drv-baseline')||{}, retest:store.get('drv-retest')||{} },
     div: (function(v){ if(!v||!CONFIG.divisions) return v; var d=CONFIG.divisions.filter(function(x){return x.id===v||x.name.toLowerCase()===String(v).toLowerCase()})[0]; return d?d.id:null; })(qs.get('div')) || store.get('div') || (CONFIG.divisions?CONFIG.divisions[0].id:null)
   };
@@ -510,7 +533,7 @@
     var verdict='';
     if(retest&&base!==null){var x=total-base;verdict=x>0?'Beat '+T.baselineShort+' by '+x+' point'+(x===1?'':'s'):x===0?'Level with '+T.baselineShort:(-x)+' below '+T.baselineShort;}
     var rows=TESTS.map(function(t){var l=p[t.id],L=levelsOf(t),r=state.results[state.mode][t.id],c=(typeof PILLARS!=='undefined'&&PILLARS[t.pillar])?PILLARS[t.pillar].color:acc;
-      return '<tr><td><span class="ps-dot" style="background:'+c+'"></span>'+esc(t.row||t.name)+(r?'<small>Result: '+esc(r)+'</small>':'')+'</td>'+
+      return '<tr><td><span class="ps-dot" style="background:'+c+'"></span>'+esc(t.row||t.name)+(r||!t.weight?'<small>'+(r?'Result: '+esc(r):'')+(r&&!t.weight?' · ':'')+(t.weight?'':'Split, not scored')+'</small>':'')+'</td>'+
         '<td>'+(isLvl(l)?esc(L[l]):'–')+'</td><td class="n">'+(isLvl(l)?l:'–')+' / '+MAXL+(retest&&isLvl(bp[t.id])?' <i>(was '+bp[t.id]+')</i>':'')+'</td></tr>';}).join('');
     var ghost=retest&&complete(bp)?bp:null;
     return '<div class="ps" style="--ps-accent:'+acc+';--ps-prev:'+prv+'">'+
@@ -521,6 +544,8 @@
       '<div class="ps-grid"><table><thead><tr><th>Test</th><th>Your level</th><th>Score</th></tr></thead><tbody>'+rows+'</tbody></table>'+
       '<div><svg viewBox="-175 -140 350 285" role="img" aria-label="Level chart">'+radar(p,ghost,true)+'</svg>'+
       (ghost?'<div class="ps-legend"><span>'+esc(T.retestShort)+'</span><span class="g">'+esc(T.baselineShort)+'</span></div>':'')+'</div></div>'+
+      (CONFIG.pdfNotes?'<div class="ps-cols">'+CONFIG.pdfNotes(p,retest&&complete(bp)?bp:null).map(function(c){return '<div class="ps-card" style="--c:'+c.color+'"><h3>'+esc(c.title)+'</h3><ul>'+c.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>':'')+
+      (T.pdfGuide?'<div class="ps-cols two">'+T.pdfGuide.map(function(c){return '<div class="ps-card ps-guide"><h3>'+esc(c[0])+'</h3><ul>'+c[1].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>':'')+
       '<div class="ps-foot"><span>'+esc(T.pdfFoot||'')+'</span><span>'+esc(location.host+location.pathname)+'</span></div></div>';
   }
   function buildPrint(){var el=document.getElementById('bs-print');if(!el){el=document.createElement('div');el.id='bs-print';document.body.appendChild(el);}
@@ -530,9 +555,9 @@
   function renderTests(){
     var picks=state.picks[state.mode], base=state.picks.baseline, retest=state.mode==='retest';
     $('tests').innerHTML = TESTS.map(function(t){
-      return '<article class="test"><div class="test-head"><h3>'+esc(t.name)+'</h3><span class="weight">'+(t.weight?'Counts <b>×'+t.weight+'</b>':(T.notCounted||'Not in total'))+'</span></div>'+
+      return '<article class="test" data-test="'+t.id+'"><button type="button" class="sum" data-open="'+t.id+'"></button><div class="test-head"><h3>'+esc(t.name)+'</h3><span class="weight">'+(t.weight?'Counts <b>×'+t.weight+'</b>':(T.notCounted||'Not in total'))+'</span></div>'+
         '<p class="how">'+esc(t.how)+'</p>'+
-        (t.auto?(t.auto&&t.auto.variants?'<div class="vars" role="radiogroup" aria-label="'+esc(t.name)+' version"><span>Version</span>'+t.auto.variants.map(function(v){return '<button type="button" role="radio" data-v="'+t.id+'" data-vid="'+v.id+'" aria-checked="'+(state.variant[state.mode][t.id]===v.id)+'">'+esc(v.label)+'</button>'}).join('')+'</div>':'')+(CONFIG.results?'<label class="res">Your result<input type="text" data-r="'+t.id+'" placeholder="'+esc(t.unit||'')+'" value="'+esc(state.results[state.mode][t.id]||'')+'">'+(t.auto?'<span class="res-auto'+(/picked$/.test(autoNote(t))?' ok':'')+'" data-a="'+t.id+'">'+esc(autoNote(t))+'</span>':'')+'</label>':''):'')+
+        (t.auto?(t.auto&&t.auto.variants?'<div class="vars" role="radiogroup" aria-label="'+esc(t.name)+' version"><span>Version</span>'+t.auto.variants.map(function(v){return '<button type="button" role="radio" data-v="'+t.id+'" data-vid="'+v.id+'" aria-checked="'+(state.variant[state.mode][t.id]===v.id)+'">'+esc(v.label)+'</button>'}).join('')+'</div>':'')+(CONFIG.results?'<label class="res">Your result<input type="text"'+(t.auto&&t.auto.type==='num'?' inputmode="decimal"':'')+' data-r="'+t.id+'" placeholder="'+esc(t.unit||'')+'" value="'+esc(state.results[state.mode][t.id]||'')+'">'+(t.auto?'<span class="res-auto'+(/picked$/.test(autoNote(t))?' ok':'')+'" data-a="'+t.id+'">'+esc(autoNote(t))+'</span>':'')+'</label>':''):'')+
         (retest?'<p class="rowlab">'+esc(T.retestShort)+'</p>':'')+
         '<div class="levels" style="--cols:'+(MAXL+1)+'" role="radiogroup" aria-label="'+esc(t.name)+' level">'+
         levelsOf(t).map(function(l,i){
@@ -541,11 +566,33 @@
         }).join('')+'</div>'+
         (retest?'<div class="prev" role="radiogroup" aria-label="'+esc(t.name)+': '+esc(T.baselineShort)+' level"><span>'+esc(T.baselineShort)+' level</span>'+
           t.levels.map(function(_,i){return '<button type="button" role="radio" data-p="'+t.id+'" data-l="'+i+'" aria-checked="'+(base[t.id]===i)+'">'+i+'</button>'}).join('')+'</div>':'')+
-        (t.auto?'':(CONFIG.results?'<label class="res">Your result<input type="text" data-r="'+t.id+'" placeholder="'+esc(t.unit||'')+'" value="'+esc(state.results[state.mode][t.id]||'')+'">'+(t.auto?'<span class="res-auto'+(/picked$/.test(autoNote(t))?' ok':'')+'" data-a="'+t.id+'">'+esc(autoNote(t))+'</span>':'')+'</label>':''))+
+        (t.auto?'':(CONFIG.results?'<label class="res">Your result<input type="text"'+(t.auto&&t.auto.type==='num'?' inputmode="decimal"':'')+' data-r="'+t.id+'" placeholder="'+esc(t.unit||'')+'" value="'+esc(state.results[state.mode][t.id]||'')+'">'+(t.auto?'<span class="res-auto'+(/picked$/.test(autoNote(t))?' ok':'')+'" data-a="'+t.id+'">'+esc(autoNote(t))+'</span>':'')+'</label>':''))+
         (t.warnAt0&&picks[t.id]===0?'<p class="warn">'+esc(t.warnAt0)+'</p>':'')+
         '</article>';
     }).join('');
+    applyFold();
   }
+  // Compact mode: fold finished tests into a one-line summary, and show progress with a "Next test" jump.
+  function isDone(t){return isLvl(state.picks[state.mode][t.id])}
+  function applyFold(anchor){
+    if(!CONFIG.compact) return;
+    var y=anchor?anchor.getBoundingClientRect().top:null;
+    TESTS.forEach(function(t){var a=document.querySelector('#bs [data-test="'+t.id+'"]'); if(!a) return;
+      var fold=isDone(t)&&state.active!==t.id, l=state.picks[state.mode][t.id], r=state.results[state.mode][t.id];
+      a.classList.toggle('fold',fold);
+      if(fold) a.querySelector('.sum').innerHTML='<span class="st"><b>'+esc(t.row||t.name)+'</b>'+(r?' · '+esc(r):'')+'</span><span class="lv">Level '+l+'<u>Edit</u></span>';});
+    if(anchor) window.scrollBy(0,anchor.getBoundingClientRect().top-y);
+    updateProg();
+  }
+  function updateProg(){
+    if(!CONFIG.compact) return; var n=TESTS.filter(isDone).length, all=n===TESTS.length;
+    $('prog').hidden=false; $('prog-txt').textContent=all?'All '+TESTS.length+' done':n+' of '+TESTS.length+' done';
+    $('prog-fill').style.width=(n/TESTS.length*100)+'%'; $('prog-next').textContent=all?'See my score':'Next test';
+  }
+  function openTest(id,focus){ state.active=id; applyFold();
+    var a=document.querySelector('#bs [data-test="'+id+'"]'); if(!a) return;
+    a.scrollIntoView({behavior:'smooth',block:'start'});
+    if(focus){var i=a.querySelector('[data-r],[data-v],.lvl'); if(i) i.focus({preventScroll:true});} }
 
   function radar(p,ghost,light){
     var cs=getComputedStyle($('card')),R=100,n=TESTS.length,blue=cs.getPropertyValue('--blue-text').trim()||'#6EA8FF',prev=cs.getPropertyValue('--prev').trim()||'#FFB35C',fill=cs.getPropertyValue('--blue').trim()||'#1F5BFF';
@@ -593,7 +640,7 @@
     $('prev-help').hidden=!retest; $('prev-help').textContent=T.prevHelp;
     $('baseline-wrap').hidden=!retest||bDone;
     $('card-label').textContent = (retest?T.retestShort:T.baselineShort)+' score';
-    $('total').textContent = total;
+    $('total').textContent = total; updateProg();
 
     var base=baselineTotal(), v=$('verdict'), pt=$('prevtotal');
     pt.hidden=!(retest&&base!==null); pt.textContent=T.baselineShort+': '+base+' / '+MAX;
@@ -677,7 +724,11 @@
     var nb=document.querySelector(sel);
     if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y);nb.focus({preventScroll:true});}
   }
+  $('tests').addEventListener('focusin',function(e){var a=e.target.closest('[data-test]'); if(!a||e.target.classList.contains('sum')||state.active===a.dataset.test) return; state.active=a.dataset.test; applyFold(a);});
+  $('prog-next').addEventListener('click',function(){var t=TESTS.filter(function(x){return !isDone(x)})[0];
+    if(t) openTest(t.id,true); else {state.active=null; applyFold(); $('card').scrollIntoView({behavior:'smooth',block:'start'});}});
   $('tests').addEventListener('click',function(e){
+    var o=e.target.closest('[data-open]'); if(o) return openTest(o.dataset.open,true);
     var b=e.target.closest('.lvl');
     if(b){state.picks[state.mode][b.dataset.t]=+b.dataset.l; store.set(state.mode,state.picks[state.mode]);
       return keepPlace(b,'#bs .lvl[data-t="'+b.dataset.t+'"][data-l="'+b.dataset.l+'"]');}

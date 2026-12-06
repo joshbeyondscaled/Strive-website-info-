@@ -20,7 +20,26 @@
     retestFormUrl:   FORM,
     noForm: !FORM,
     askEmail: !!FORM,
+    // PDF read-out: objective only (levels, gaps, next targets). No training or programming advice (Josh, 6 Dec 2026).
+    pdfNotes: function(p, before){
+      var sc=TESTS.filter(function(t){return t.weight});
+      var by={}; sc.forEach(function(t){(by[t.pillar]=by[t.pillar]||[]).push(t)});
+      var ps=Object.keys(by).map(function(k){var a=by[k];return {k:k,v:a.reduce(function(s,t){return s+p[t.id]},0)/a.length,tests:a,info:PILLARS[k]}}).sort(function(a,b){return b.v-a.v});
+      var ts=sc.slice().sort(function(a,b){return p[b.id]-p[a.id]});
+      function lv(t){return '<b>'+esc(t.row||t.name)+'</b>: level '+p[t.id]+' ('+esc(levelsOf(t)[p[t.id]])+')'}
+      function avg(x){return (Math.round(x.v*10)/10)}
+      var top=ps[0], low=ps[ps.length-1];
+      var s=['Strongest area: <b>'+top.info.name+'</b> (average level '+avg(top)+')'].concat(ts.slice(0,2).map(lv));
+      var g=['Lowest area: <b>'+low.info.name+'</b> (average level '+avg(low)+')'].concat(ts.slice(-2).reverse().map(lv));
+      if(before){var d=sc.map(function(t){return {t:t,d:p[t.id]-(before[t.id]||0)}}).sort(function(a,b){return b.d-a.d});
+        if(d[0].d>0) s.push('Most improved: <b>'+esc(d[0].t.row||d[0].t.name)+'</b>, up '+d[0].d+' level'+(d[0].d===1?'':'s'));
+        var w=d[d.length-1]; if(w.d<=0) g.push('<b>'+esc(w.t.row||w.t.name)+'</b> '+(w.d===0?'has not moved':'down '+(-w.d)+' level'+(w.d===-1?'':'s'))+' since the original test');}
+      var f=ts.slice().reverse().slice(0,3).map(function(t){var l=p[t.id];return l>=MAXL?'<b>'+esc(t.row||t.name)+'</b>: top level, hold it':'<b>'+esc(t.row||t.name)+'</b>: next level is '+esc(levelsOf(t)[l+1])});
+      f.unshift('The biggest points are in <b>'+low.info.name.toLowerCase()+'</b>.');
+      return [{title:'Strengths',color:'#3F9A68',items:s},{title:'Biggest gaps',color:'#D94A78',items:g},{title:'Focus areas',color:'#E8692C',items:f}];
+    },
     breakdown: true,
+    compact: true,
     derive: [{ to:'rtotal', from:['r250','r500','r1000'], add:360 }],
     pdf: true,
     install: { name:'Compete Scorecard', shortName:'Compete', bg:'#0E1114', accent:'#E8692C', iconText:'CP' },
@@ -39,6 +58,10 @@
       retestLede:"Same tests, same standards. Type what you hit this time and see it on the chart against your original test.",
       prevHelp:'Type your re-test result and the level in orange is picked for you. Your original level is in blue underneath: it fills in by itself if you did the original test on this phone.',
       baselineTotalLabel:"Don't know your original levels? Type your original total instead",
+      pdfGuide:[
+        ['How to read this sheet',["Each test is scored 0 to 6. Your score is out of 36.","The three row splits are shown for detail. Only the row total counts in your score.","On the chart, the further out each point, the higher the level. A lopsided shape shows your strong and weak areas at a glance.","On a re-test, the dashed shape is your original test, so you can see exactly what moved."]],
+        ['Why we test',["It gives you and your coach one clear starting point across engine, strength, gymnastics and mixed modal.","Re-testing on the same standards shows real change, not just how sessions felt.","Keep this page. Bring it to coach check-ins and compare it with your re-test."]]
+      ],
       pdfKicker:'The Compete Programme', pdfFoot:'CrossFit Cottam', testsLabel:'The tests', testsHeading:'Type your result', notCounted:'Shown, not scored',
       screenshot:'Screenshot this card and the read-out below, then upload them to CoachRx.',
       doneHint:'Done. Screenshot your score card and read-out, then upload them to CoachRx with your test videos.',

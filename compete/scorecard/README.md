@@ -26,7 +26,7 @@ Built from `beyond-scaled/scorecard-template/` (page settings: `pages.py` → `C
   `https://www.joshreilly.co.uk/competescores?mode=retest&div={{contact.compete_division}}&d1={{contact.compete_levels}}&name={{contact.first_name}}&email={{contact.email}}`
   and the original test shows on the chart on any phone. Re-test levels save to `compete_retest_levels`, so they never overwrite the original.
 
-- **Download PDF** (once every test has a level): prints a one-page, white results sheet (name, division, test date, total /54,
+- **Download PDF** (once every test has a level): prints a one-page, white results sheet (name, division, test date, total /36, objective strengths / gaps / focus areas, how-to-read and why-we-test notes,
   each test's level, the chart, and the original-test comparison on a re-test) via the phone's Print → Save as PDF.
   The test date is remembered on the phone; a link can set it with `&date=YYYY-MM-DD`.
 
