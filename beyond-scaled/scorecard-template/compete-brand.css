@@ -1,0 +1,16 @@
+/* ============ COMPETE BRAND (CrossFit Cottam Compete slides) ============ */
+#bs{
+  --blue:#E8692C;        /* accent orange: buttons, this test on the chart (dark text on it) */
+  --on-blue:#0E1114;
+  --blue-text:#F08A4E;   /* orange text on dark */
+  --prev:#5B9BE8;        /* the original test on the chart */
+  --on-prev:#0E1114;
+  --navy:#15191E; --black:#0E1114; --card:#1A1E23; --sel:#2A1C14;
+  --muted:#9EA7B1; --line:rgba(255,255,255,.1);
+  border-top:8px solid #E8692C;
+}
+#bs .wm{display:grid;justify-items:center;line-height:.8;font-family:'Archivo','Arial Black',sans-serif;font-stretch:125%;font-weight:900;color:#F2F2F2;letter-spacing:-.01em}
+#bs .wm b:first-child{font-size:clamp(2.2rem,11vw,3.4rem)}
+#bs .wm b:last-child{font-size:clamp(1.35rem,6.8vw,2.1rem)}
+#bs .top{padding:28px 0 4px}
+#bs .lvl:hover{border-color:rgba(232,105,44,.5)}
