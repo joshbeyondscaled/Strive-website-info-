@@ -171,7 +171,7 @@
 #bs-print td.n{white-space:nowrap;font-weight:800}
 #bs-print td.n i{font-style:normal;font-weight:700;color:var(--ps-prev,#C26A00)}
 #bs-print td small{display:block;color:#6B7480}
-#bs-print .ps-dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+#bs-print .ps-dot{display:inline-block;font-style:normal;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
 #bs-print svg{width:100%;height:auto}
 #bs-print .ps-legend{display:flex;justify-content:center;gap:14px;font-size:11px;color:#4A5563}
 #bs-print .ps-legend span::before{content:"";display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle;background:var(--ps-accent,#1F5BFF)}
@@ -184,6 +184,9 @@
 #bs-print .ps-card li{margin-bottom:3px}
 #bs-print .ps-card b{color:#14171C}
 #bs-print .ps-guide{background:#F6F7F9;border-color:#F6F7F9;border-top-color:#C9D0D8}
+#bs-print .ps-key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:#2B323B}
+#bs-print .ps-key b{color:#14171C}
+#bs-print .ps-key .ps-dot{margin-right:5px}
 #bs-print .ps-foot{margin-top:14px;padding-top:8px;border-top:1px solid #E2E6EC;font-size:10.5px;color:#6B7480;display:flex;justify-content:space-between;gap:12px}
 #bs .stamp{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
 #bs .gap{grid-column:1/-1;padding:16px 18px;border-radius:12px;background:var(--sel,#0F1C3D);border:1px solid color-mix(in srgb,var(--blue-text) 35%,transparent)}
@@ -591,7 +594,7 @@
       (ghost?'<div class="ps-legend"><span>'+esc(T.retestShort)+'</span><span class="g">'+esc(T.baselineShort)+'</span></div>':'')+'</div></div>'+
       (CONFIG.pdfNotes?'<div class="ps-cols">'+CONFIG.pdfNotes(p,retest&&complete(bp)?bp:null).map(function(c){return '<div class="ps-card" style="--c:'+c.color+'"><h3>'+esc(c.title)+'</h3><ul>'+c.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>':'')+
       (T.pdfGuide?'<div class="ps-cols two">'+T.pdfGuide.map(function(c){return '<div class="ps-card ps-guide"><h3>'+esc(c[0])+'</h3><ul>'+c[1].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>':'')+
-      '<div class="ps-foot"><span>'+esc(T.pdfFoot||'')+'</span><span>'+esc(location.host+location.pathname)+'</span></div></div>';
+      '<div class="ps-foot">'+(typeof PILLARS!=='undefined'?'<span class="ps-key"><b>Colour key:</b>'+Object.keys(PILLARS).map(function(k){return '<span><i class="ps-dot" style="background:'+PILLARS[k].color+'"></i>'+esc(PILLARS[k].name)+'</span>'}).join('')+'</span>':'<span></span>')+'<span>'+esc(T.pdfFoot||'')+'</span></div></div>';
   }
   function buildPrint(){var el=document.getElementById('bs-print');if(!el){el=document.createElement('div');el.id='bs-print';document.body.appendChild(el);}
     el.innerHTML=printSheet(); document.body.classList.add('bs-printing');}
