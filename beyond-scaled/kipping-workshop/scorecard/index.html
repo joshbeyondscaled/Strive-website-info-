@@ -136,6 +136,8 @@
 #bs .rows div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
 #bs .rows span:first-child{color:var(--muted)}
 #bs .rows b{font-weight:700}
+#bs .rows .nc span:first-child::after{content:' · split';font-size:.85em;opacity:.8}
+#bs .rows .nc b{font-weight:600}
 #bs .rows i{font-style:normal;color:var(--prev);font-weight:600}
 #bs svg.radar{width:100%;max-width:340px;height:auto;margin:0 auto;overflow:visible}
 #bs .legend{display:flex;gap:16px;justify-content:center;margin-top:6px;font-size:.8rem;color:var(--muted)}
@@ -479,6 +481,7 @@
     picks:{ baseline:store.get('baseline')||{}, retest:store.get('retest')||{} },
     results:{ baseline:store.get('res-baseline')||{}, retest:store.get('res-retest')||{} },
     variant:{ baseline:store.get('var-baseline')||{}, retest:store.get('var-retest')||{} },
+    derived:{ baseline:store.get('drv-baseline')||{}, retest:store.get('drv-retest')||{} },
     div: (function(v){ if(!v||!CONFIG.divisions) return v; var d=CONFIG.divisions.filter(function(x){return x.id===v||x.name.toLowerCase()===String(v).toLowerCase()})[0]; return d?d.id:null; })(qs.get('div')) || store.get('div') || (CONFIG.divisions?CONFIG.divisions[0].id:null)
   };
   // ?d1=2,1,3,2,1 pre-fills the earlier levels (one per test, in order)
@@ -551,6 +554,20 @@
   function autoNote(t){ var r=state.results[state.mode][t.id]; if(!t.auto||!r) return '';
     if(t.auto.variants&&!autoVariant(t)) return 'Pick which version you did';
     var l=autoLevel(t,r); return l===null ? (/e\.g\./.test(t.unit||'') ? 'Type it like '+t.unit.replace(/^.*e\.g\.\s*/,'') : 'Type a number') : 'Level '+l+' picked'; }
+  // Derived results (e.g. row total = splits + fixed rest). Fills the box unless the athlete typed their own value.
+  function testById(id){return TESTS.filter(function(x){return x.id===id})[0]}
+  function fmtTime(sec){sec=Math.round(sec*10)/10;var m=Math.floor(sec/60),r=sec-m*60,rs=(r<10?'0':'')+(r%1?r.toFixed(1):String(Math.round(r)));return m+':'+rs}
+  function deriveAll(){ var changed=[];
+    (CONFIG.derive||[]).forEach(function(d){ var res=state.results[state.mode], drv=state.derived[state.mode], to=testById(d.to);
+      if(res[d.to]&&!drv[d.to]) return;
+      var v=d.from.map(function(id){return parseRes(testById(id),res[id])});
+      if(v.some(function(x){return x===null})) return;
+      var val=fmtTime(v.reduce(function(a,b){return a+b},0)+(d.add||0));
+      if(res[d.to]===val) return;
+      res[d.to]=val; drv[d.to]=true; applyAuto(to); changed.push(d.to);
+      var inp=document.querySelector('#bs [data-r="'+d.to+'"]'); if(inp) inp.value=val; });
+    if(changed.length){store.set('res-'+state.mode,state.results[state.mode]);store.set('drv-'+state.mode,state.derived[state.mode]);}
+    return changed; }
   function applyAuto(t){ var l=autoLevel(t,state.results[state.mode][t.id]); if(l===null) return false;
     state.picks[state.mode][t.id]=l; store.set(state.mode,state.picks[state.mode]); return true; }
   // ---- PDF results sheet (print to PDF) ----
@@ -584,7 +601,7 @@
   function renderTests(){
     var picks=state.picks[state.mode], base=state.picks.baseline, retest=state.mode==='retest';
     $('tests').innerHTML = TESTS.map(function(t){
-      return '<article class="test"><div class="test-head"><h3>'+esc(t.name)+'</h3><span class="weight">Counts <b>×'+t.weight+'</b></span></div>'+
+      return '<article class="test"><div class="test-head"><h3>'+esc(t.name)+'</h3><span class="weight">'+(t.weight?'Counts <b>×'+t.weight+'</b>':(T.notCounted||'Not in total'))+'</span></div>'+
         '<p class="how">'+esc(t.how)+'</p>'+
         (t.auto?(t.auto&&t.auto.variants?'<div class="vars" role="radiogroup" aria-label="'+esc(t.name)+' version"><span>Version</span>'+t.auto.variants.map(function(v){return '<button type="button" role="radio" data-v="'+t.id+'" data-vid="'+v.id+'" aria-checked="'+(state.variant[state.mode][t.id]===v.id)+'">'+esc(v.label)+'</button>'}).join('')+'</div>':'')+(CONFIG.results?'<label class="res">Your result<input type="text" data-r="'+t.id+'" placeholder="'+esc(t.unit||'')+'" value="'+esc(state.results[state.mode][t.id]||'')+'">'+(t.auto?'<span class="res-auto'+(/picked$/.test(autoNote(t))?' ok':'')+'" data-a="'+t.id+'">'+esc(autoNote(t))+'</span>':'')+'</label>':''):'')+
         (retest?'<p class="rowlab">'+esc(T.retestShort)+'</p>':'')+
@@ -656,8 +673,8 @@
     else v.hidden=true;
 
     $('rows').innerHTML = TESTS.map(function(t){var l=p[t.id];
-      var prev=retest&&isLvl(bp[t.id])?' <i>(was '+bp[t.id]*t.weight+')</i>':'';
-      return '<div><span>'+esc(t.row||t.name)+'</span><span><b>'+(isLvl(l)?l*t.weight:'–')+'</b> / '+MAXL*t.weight+prev+'</span></div>';}).join('');
+      var wt=t.weight||1, prev=retest&&isLvl(bp[t.id])?' <i>(was '+bp[t.id]*wt+')</i>':'';
+      return '<div'+(t.weight?'':' class="nc"')+'><span>'+esc(t.row||t.name)+'</span><span><b>'+(isLvl(l)?l*wt:'–')+'</b> / '+MAXL*wt+prev+'</span></div>';}).join('');
     var ghost=retest&&bDone?bp:null;
     $('radar').innerHTML=radar(p,ghost);
     $('legend').innerHTML = ghost?'<span>'+esc(T.retestShort)+'</span><span class="g">'+esc(T.baselineShort)+'</span>':'';
@@ -749,7 +766,10 @@
     renderTests(); render();});});
   $('tests').addEventListener('input',function(e){var r=e.target.closest('[data-r]');if(!r)return;
     state.results[state.mode][r.dataset.r]=r.value.trim(); store.set('res-'+state.mode,state.results[state.mode]);
-    var t=TESTS.filter(function(x){return x.id===r.dataset.r})[0]; if(!t||!t.auto) return;
+    if(state.derived[state.mode][r.dataset.r]){state.derived[state.mode][r.dataset.r]=false; store.set('drv-'+state.mode,state.derived[state.mode]);}
+    deriveAll().forEach(function(id){var tt=testById(id),n=document.querySelector('#bs [data-a="'+id+'"]'),m=autoNote(tt);if(n){n.textContent=m;n.classList.toggle('ok',/picked$/.test(m));}
+      var ll=state.picks[state.mode][id];document.querySelectorAll('#bs .lvl[data-t="'+id+'"]').forEach(function(b){b.setAttribute('aria-checked',String(+b.dataset.l===ll))});});
+    var t=TESTS.filter(function(x){return x.id===r.dataset.r})[0]; if(!t||!t.auto){render();return;}
     var note=document.querySelector('#bs [data-a="'+t.id+'"]'), msg=autoNote(t); if(note){note.textContent=msg; note.classList.toggle('ok',/picked$/.test(msg));}
     if(applyAuto(t)){ var l=state.picks[state.mode][t.id];
       document.querySelectorAll('#bs .lvl[data-t="'+t.id+'"]').forEach(function(b){b.setAttribute('aria-checked',String(+b.dataset.l===l))}); render(); }});

@@ -9,8 +9,7 @@ Built from `beyond-scaled/scorecard-template/` (page settings: `pages.py` → `C
 | `ghl-paste.html` | The same page, ready for a GHL Custom Code element or a jsDelivr loader |
 
 ## What it does
-- Nine scores, each 0–6, total out of 54: Row 250 m, 500 m, 1000 m and total time with rests (four scores), 25.1 AMRAP 15, DT for max load, chest to bar max reps,
-  toes to bar unbroken set, burpee test. Each test has a box for the actual result (time, rounds, kg, reps): typing it picks the level automatically (cuts in `auto` per test in compete-config.js; C2B and T2B ask for the version first).
+- Six scored tests, each 0–6, total out of 36: row total (250 m, 500 m and 1000 m with 3:00 rests; the three splits are entered and shown but not scored, and the total fills in from them + 6:00), 25.1 (Josh's own version, total reps), DT for max load, chest to bar, toes to bar, burpee test. Each test has a box for the actual result (time, rounds, kg, reps): typing it picks the level automatically (cuts in `auto` per test in compete-config.js; C2B and T2B ask for the version first).
 - Radar chart; on the re-test the original test shows in blue (dashed) under the re-test in orange, with per-test "was" scores.
 - **Read-out** under the score card: strengths, biggest gaps and where to focus over the coming weeks, by pillar
   (engine, strength, gymnastics, mixed modal). It's worked out on the phone from the scores, so it's instant, free and private.
@@ -39,9 +38,9 @@ After the original test form is submitted, GHL emails the athlete their scores (
   `https://www.joshreilly.co.uk/competescores?mode=retest&div={{contact.compete_division}}&d1={{contact.compete_levels}}&name={{contact.first_name}}&email={{contact.email}}`
 
 ## Before launch
-- [ ] `[CHECK]` level bands for row, 25.1, DT, chest to bar and toes to bar (first guesses). Men and women have separate bands (Division switch).
+- [x] All level bands agreed with Josh (6 Dec 2026). Men and women have separate bands except 25.1.
 - [x] Burpee bands confirmed (level 3 = 8:30–9:30)
-- [ ] `[CHECK]` women's bands (scaled per test, see `compete-config.js`)
+- [x] Women's bands agreed
 - [ ] `[CHECK]` read-out wording and focus advice
 - [x] `FORM` = GHL Compete Scorecard form link (sfzHsT4TKR2OyQ0gABiT)
 - [x] Privacy policy and terms links in the footer
