@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What's holding you back? The Limiter Quiz · Josh Reilly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1F5BFF;--blue-l:#E8EFFF;--ink:#0B1D48;--muted:#5B6782;--line:#E3E8F3;--bg:#F6F8FD;--green:#18B27A;--amber:#F2A93B;--red:#EF5A57}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:20px 20px 28px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:15px}.brand b{color:var(--blue)}
+.pill{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);background:var(--blue-l);border-radius:99px;padding:6px 10px}
+.screen{display:none;flex:1;flex-direction:column;animation:in .35s ease}
+.screen.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:36px;line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:14px 0 14px}
+h1 em,h2 em{font-style:normal;color:var(--blue)}
+h2{font-size:26px;line-height:1.1;letter-spacing:-.03em;font-weight:800}
+p.lead{font-size:17px;line-height:1.5;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}
+.facts div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 12px}
+.facts b{display:block;font-size:24px;font-weight:800;color:var(--blue);letter-spacing:-.03em}
+.facts span{font-size:12.5px;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
+.btn{display:block;width:100%;border:0;cursor:pointer;background:var(--blue);color:#fff;font:700 17px Inter,sans-serif;padding:17px 20px;border-radius:14px;text-align:center;text-decoration:none;box-shadow:0 10px 24px rgba(31,91,255,.25);transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+.mt{margin-top:auto}
+.quote{border-left:3px solid var(--blue);padding:2px 0 2px 14px;margin:6px 0 24px;color:var(--ink);font-size:15px;line-height:1.5}
+.quote cite{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--blue);margin-top:6px}
+/* quiz */
+.prog{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .35s ease}
+.count{font-size:13px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between}
+.back{background:none;border:0;color:var(--muted);font:600 13px Inter,sans-serif;cursor:pointer}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 22px;margin:22px 0 18px;min-height:190px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 30px rgba(11,29,72,.06)}
+.qtag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);margin-bottom:10px}
+.qtext{font-size:23px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:15px 16px;font:600 16px Inter,sans-serif;color:var(--ink);cursor:pointer;text-align:left;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover{border-color:#B9CBFF}
+.opt:active{transform:scale(.985)}
+.opt.sel{border-color:var(--blue);background:var(--blue-l)}
+.opt .e{font-size:22px;width:28px;text-align:center}
+/* loading */
+.load{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--blue-l);border-top-color:var(--blue);animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* result */
+.hero{background:linear-gradient(160deg,#0B1D48,#11307F);color:#fff;border-radius:22px;padding:24px 22px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgba(110,168,255,.18)}
+.hero .k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#9DBBFF}
+.hero h2{font-size:32px;margin:8px 0 4px}
+.hero .grp{font-size:14px;color:#C9D3E6;font-weight:600}
+.hero p{margin-top:14px;font-size:15.5px;line-height:1.5;color:#E2E8F5}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
+.card h3{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.11em;color:var(--blue);margin-bottom:12px}
+.card p{font-size:15px;line-height:1.55;color:var(--ink)}
+.bars{display:flex;flex-direction:column;gap:11px}
+.bar{display:grid;grid-template-columns:132px 1fr 36px;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.bar .t{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;border-radius:99px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bar small{font-size:12px;color:var(--muted);text-align:right}
+.drills{list-style:none;counter-reset:d;display:flex;flex-direction:column;gap:12px}
+.drills li{counter-increment:d;display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:15px;line-height:1.45}
+.drills li:before{content:counter(d);width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.drills b{display:block}
+.drills span{color:var(--muted);font-size:14px}
+.dose{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.dose span{font-size:12.5px;font-weight:700;background:var(--blue-l);color:var(--blue);border-radius:99px;padding:6px 10px}
+.cta{background:var(--blue);color:#fff;border-radius:20px;padding:22px}
+.cta h3{color:#fff;font-size:21px;text-transform:none;letter-spacing:-.02em;font-weight:800;margin-bottom:8px}
+.cta p{color:#DCE6FF;font-size:15px;line-height:1.5;margin-bottom:16px}
+.cta .btn{background:#fff;color:var(--ink);box-shadow:none}
+.about{display:flex;gap:14px;align-items:center}
+.about .av{flex:none;width:54px;height:54px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.again{display:block;text-align:center;margin:18px 0 0;color:var(--muted);font-size:14px;font-weight:600;background:none;border:0;cursor:pointer;width:100%}
+.ghlform{background:#fff;border-radius:18px;border:1px solid var(--line);min-height:520px;overflow:hidden}
+</style></head><body>
+<div class="wrap">
+<header><div class="brand">BEYOND <b>SCALED</b></div><div class="pill">Limiter Quiz</div></header>
+
+<section class="screen on" id="s-intro">
+  <div class="pill" style="align-self:flex-start">1 minute · 13 quick questions</div>
+  <h1><span id="hi"></span><span id="w">What's</span> <em>really</em> holding your training back?</h1>
+  <p class="lead">Most people train everything and fix nothing. Answer 13 quick statements honestly. You'll get your one limiter and the 3 drills to start fixing it this week.</p>
+  <div class="facts"><div><b>13</b><span>statements. Tap the answer that fits</span></div><div><b>1</b><span>clear limiter at the end</span></div><div><b>3</b><span>drills to start fixing it</span></div></div>
+  <div class="quote">“The last time I tested a max set, I got to 48 and fell off the bar. That one number told me it was my grip. So that's what I trained. Not everything. That one thing.”<cite>Josh</cite></div>
+  <div class="mt"><button class="btn" id="start">Find my limiter →</button><div class="note">Free. Takes about a minute.</div></div>
+</section>
+
+<section class="screen" id="s-quiz">
+  <div class="prog"><i id="pbar"></i></div>
+  <div class="count"><button class="back" id="back">← Back</button><span id="qnum"></span></div>
+  <div class="qcard"><div class="qtag" id="qtag"></div><div class="qtext" id="qtext"></div></div>
+  <div class="opts" id="opts"></div>
+</section>
+
+<section class="screen" id="s-tie">
+  <div class="qcard"><div class="qtag">Last one</div><div class="qtext">A few of these came out level. If you could fix just one, which costs you most?</div></div>
+  <div class="opts" id="tieopts"></div>
+</section>
+
+<section class="screen" id="s-cap">
+  <div class="prog"><i style="width:100%"></i></div>
+  <div class="pill" style="align-self:flex-start;margin-top:8px">✓ Your result is ready</div>
+  <h2 style="margin:14px 0 8px">It's <span id="cart">a</span> <em id="ctrack"></em> limiter.</h2>
+  <p class="lead" style="margin-bottom:16px">Where shall I send your 3 drills? Pop your details in and you'll see your full result straight away.</p>
+  <div class="ghlform" id="capform"></div>
+  <p class="note">I'll only use these to send you your drills and my emails. Unsubscribe any time.</p>
+</section>
+
+<section class="screen" id="s-load"><div class="load"><div class="spin"></div><h2>Working out your limiter…</h2></div></section>
+
+<section class="screen" id="s-res">
+  <div class="hero"><div class="k">Your number one limiter</div><h2 id="rname"></h2><div class="grp" id="rgrp"></div><p id="rwhat"></p></div>
+  <div class="card"><h3>Why it matters</h3><p id="rwhy"></p></div>
+  <div class="card"><h3>Fix this first</h3><ul class="drills" id="rdrills"></ul><div class="dose"><span>10 minutes</span><span>3 times a week</span><span>for 2 weeks</span><span>then retake the quiz</span></div></div>
+  <div class="cta"><h3>Want me to look at this with you?</h3><p>A quiz can point you in the right direction. On a free RoadMap call, I'll look at your training properly, find what's sitting underneath this, and tell you exactly what I'd do next, whether that's coaching with me or not.</p><a class="btn" id="book" href="https://joshreilly.co.uk/rmc-booking-page-page">Book your free RoadMap call →</a></div>
+  <div class="card" style="margin-top:14px"><div class="about"><div class="av">JR</div><p style="font-size:14px;color:var(--muted)"><b style="color:var(--ink)">Josh Reilly.</b> Coaching since 2016 and 250+ clients. I was a PT for 4 years before I could do a pull-up, so I know what it's like to train hard and not see it.</p></div></div>
+  <button class="again" id="again">Retake the quiz</button>
+</section>
+</div>
+<script>
+const CATS={
+ gskill:{n:'Gymnastics skill',g:'Gymnastics',what:"You've got more strength than your skills show. Some movements just haven't clicked yet, so you scale or avoid them.",why:"Skill work feels slow, so most people skip it and hope it comes. It doesn't. Every workout with that movement in it costs you time, and the gap gets wider each year.",d:[['Practise it fresh','5–8 minutes before training, not at the end when you are tired.'],['Break it into its parts','Drill the position that goes wrong, not the whole movement.'],['Film one set a week','Compare it with last week, so you can see what is changing.']]},
+ gstr:{n:'Gymnastics strength',g:'Gymnastics',what:"You can do a rep or two, but your body position falls apart as soon as you need more.",why:"Without the strength to hold positions, every extra rep becomes a fight and an injury risk. Skill can't stick on top of a body that can't hold the shape.",d:[['Hollow and arch holds','4 × 20 seconds each, perfect shape, before you go longer.'],['Slow negatives','3 × 3 of your hardest movement, 5 seconds down.'],['Strict before fast','Earn strict reps before you add speed or swing.']]},
+ push:{n:'Pushing strength',g:'Gymnastics',what:"Push-ups, dips or handstand work are the first thing to go in a workout.",why:"Pushing shows up everywhere: burpees, presses, handstands, lockouts. When it's weak, it drags down far more than one movement.",d:[['Tempo push-ups','3 × 6, 3 seconds down, chest to the floor.'],['Pike or box handstand holds','4 × 20 seconds, ribs down, arms locked.'],['Strict dips or bench dips','3 × 6–8, full range.']]},
+ pull:{n:'Pulling strength',g:'Gymnastics',what:"Pull-ups, rope climbs or anything on the bar is where you get stuck or have to scale.",why:"Pulling is one of the most common gaps I see. It limits your gymnastics, your grip and your posture, and it doesn't fix itself with more workouts.",d:[['Dead hangs','2 minutes in total, in as few sets as you can.'],['Ring rows or banded pull-ups','3 × 8, pause for one second at the top.'],['Slow negatives','3 × 3 pull-ups, 5 seconds down.']]},
+ short:{n:'Short, fast workouts',g:'Engine',what:"Long sessions are fine, but short, all-out efforts leave you wrecked and slow to recover.",why:"Short workouts reward power and the ability to recover quickly between hard efforts. Without it, you are always going at 80% because you're scared to go at 100%.",d:[['Short sprints','8 × 20 seconds hard on a bike or rower, 1:40 easy.'],['Practise the start','Get your first minute right, not too fast and not too slow.'],['Rest properly','Full recovery between hard efforts while you build this.']]},
+ long:{n:'Longer workouts',g:'Engine',what:"You start fast, then fade badly in anything over 15–20 minutes.",why:"Most people blow up because they don't know their pace, not because they're unfit. Learning to pace is the quickest win in fitness.",d:[['One long, easy session a week','30–40 minutes where you can still talk.'],['Practise pacing','Even splits: the last round should match the first.'],['Break early, not late','Plan your rest before you need it.']]},
+ aero:{n:'Aerobic engine',g:'Engine',what:"Your breathing goes before your muscles do, and long runs, rows or bikes feel miserable.",why:"Your engine is what lets you recover between movements and between sessions. Build it and everything else in your training gets easier.",d:[['Zone 2 work','2 × 30 minutes a week, nose-breathing pace.'],['Mix it up','Run, row, bike or ski, whichever you will actually do.'],['Track one number','Same effort, more distance each week.']]},
+ bw:{n:'Bodyweight endurance',g:'Engine',what:"Workouts with lots of burpees, squats or lunges are where you fall behind.",why:"High-rep bodyweight work is about efficiency and muscular endurance. Small changes in how you move save huge amounts of energy.",d:[['Set an EMOM','10 minutes: 8 burpees or 15 air squats every minute.'],['Move efficiently','Film a set and look for wasted movement.'],['Build volume slowly','Add 1 rep a minute each week.']]},
+ mixed:{n:'Mixing it all together',g:'Engine',what:"You're decent at each movement on its own, but put them together and you struggle.",why:"Most of the time isn't lost in the movements. It's lost in the transitions and in starting each one already tired. That's very fixable.",d:[['Practise transitions','Treat getting on and off the bar or barbell as part of the workout.'],['Couplets','Two movements, moderate pace, 12 minutes.'],['Start before you feel ready','Shorter rests, smaller sets.']]},
+ heavy:{n:'Heavier lifting',g:'Strength',what:"When the barbell gets heavy, you have to scale, or your lifts have stopped moving.",why:"If heavy weights feel heavy, every workout with a barbell in it costs you more. Raising your top end makes the middle weights feel lighter.",d:[['One heavy lift twice a week','3–5 sets of 3–5 reps, good technique.'],['Pause at the hard bit','Pause squats or pause pulls, 2 seconds.'],['Log it','Add a little weight each week while it moves well.']]},
+ light:{n:'Lighter, faster lifting',g:'Strength',what:"You can lift heavy, but light weights for lots of reps burn you out.",why:"Strength without capacity means you have it for one rep, not twenty. That's a big gap, and it usually closes fast with the right work.",d:[['Touch-and-go sets','5 × 10 at about 50%, smooth and controlled.'],['Breathe at the top','Plan where you take your breaths.'],['Unbroken sets','Find the biggest set you can hold good form for, and build it.']]},
+ fat:{n:'Eating for your body',g:'Physique',what:"You train hard, but your body isn't changing in the mirror, and your eating isn't matching your training.",why:"You can't out-train how you eat. Nutrition is the difference between training hard and seeing it.",d:[['A palm of protein at every meal','No apps, no weighing.'],['Write down what you eat for 7 days','Just notice. Most people spot the problem straight away.'],['Plan your busiest day','Decide on Sunday what you will eat when you are busiest.']]},
+ rel:{n:'Strength for your size',g:'Physique',what:"Moving your own body weight feels harder than it should for how strong you are.",why:"Bodyweight movements are all about strength for your size. That can mean getting stronger, or carrying a little less, and the right answer is different for everyone.",d:[['Strict bodyweight work twice a week','Pull-ups, dips or push-ups.'],['Know your ratio','Body weight vs your strict reps. Track both.'],['Eat for your goal','Not for the scale, but for how you perform.']]}
+};
+const Q=[
+ ['gskill',"There's a movement I've been 'working on' for ages that still hasn't clicked."],
+ ['gstr',"I can do a rep or two of some bodyweight movements, then my position falls apart."],
+ ['push',"Push-ups, dips or handstand work are the first thing to go in a workout."],
+ ['pull',"Pull-ups or anything on the bar is where I get stuck or scale."],
+ ['short',"Short, all-out workouts leave me completely wrecked."],
+ ['long',"I start fast, then fade badly in anything over 15 minutes."],
+ ['aero',"My breathing goes before my muscles do."],
+ ['bw',"Lots of burpees, squats or lunges are where I fall behind."],
+ ['mixed',"I'm fine at each movement on its own, but put them together and I struggle."],
+ ['heavy',"When the barbell gets heavy, I have to scale, or my lifts have stopped moving."],
+ ['light',"I can lift heavy, but light weights for lots of reps burn me out fast."],
+ ['fat',"I train hard, but my body hasn't really changed in the mirror."],
+ ['rel',"For my size, moving my own body weight feels harder than it should."]
+];
+const OPTS=[[2,'🙋','That\'s so me'],[1,'🤏','A bit'],[0,'🙅','Not me']];
+const $=id=>document.getElementById(id);
+let i=0,ans=[];
+const name=new URLSearchParams(location.search).get('name');
+if(name&&/^[\p{L} '\-]{1,30}$/u.test(name)&&!/\{\{/.test(name)){$('hi').textContent=name.trim()+', ';$('w').textContent="what's"}
+function show(s){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$(s).classList.add('on');window.scrollTo(0,0)}
+function render(){
+ const [c,t]=Q[i];$('pbar').style.width=(i/Q.length*100)+'%';$('qnum').textContent=(i+1)+' of '+Q.length;
+ $('qtag').textContent=CATS[c].g;$('qtext').textContent=t;
+ $('back').style.visibility=i?'visible':'hidden';
+ const o=$('opts');o.innerHTML='';
+ OPTS.forEach(([v,e,l])=>{const b=document.createElement('button');b.className='opt'+(ans[i]===v?' sel':'');b.innerHTML='<span class="e">'+e+'</span>'+l;
+  b.onclick=()=>{ans[i]=v;b.classList.add('sel');setTimeout(()=>{i++;i<Q.length?render():finish()},220)};o.appendChild(b)});
+}
+const ORDER=Object.keys(CATS);
+function finish(){
+ $('pbar').style.width='100%';
+ const sc={};Q.forEach(([c],j)=>sc[c]=ans[j]||0);
+ const best=Math.max(...Object.values(sc));
+ const tied=ORDER.filter(k=>sc[k]===best);
+ if(best===0)return result(null);
+ if(tied.length===1)return result(tied[0]);
+ show('s-tie');const o=$('tieopts');o.innerHTML='';
+ tied.forEach(k=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="e">👉</span>'+CATS[k].n;b.onclick=()=>result(k);o.appendChild(b)});
+}
+const FORM='WftLYfBrx1sv0luREjr8',PIXEL='__PIXEL_ID__';
+function result(k){
+ try{localStorage.setItem('fyl',JSON.stringify({k:k,t:Date.now()}))}catch(e){}
+ if(!/^__/.test(FORM)){
+  $('ctrack').textContent=k?CATS[k].g:'hidden';$('cart').textContent=(k&&CATS[k].g==='Engine')?'an':'a';
+  const q=new URLSearchParams({quiz_limiter:k?CATS[k].n:'None flagged',quiz_track:k?CATS[k].g:'None'});
+  if(name)q.set('first_name',name.trim());
+  $('capform').innerHTML='<iframe src="https://api.leadconnectorhq.com/widget/form/'+FORM+'?'+q+'" style="width:100%;height:100%;min-height:520px;border:none" id="inline-'+FORM+'" data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="JAN27: Limiter Quiz form" data-height="520" data-layout-iframe-id="inline-'+FORM+'" data-form-id="'+FORM+'" title="Where shall I send your 3 drills?"></iframe>';
+  const sc=document.createElement('script');sc.src='https://link.msgsndr.com/js/form_embed.js';document.body.appendChild(sc);
+  return show('s-cap');
+ }
+ reveal(k);
+}
+function reveal(k){
+ show('s-load');
+ if(k&&CATS[k]){const top=CATS[k];
+  $('rname').textContent=top.n;$('rgrp').textContent=top.g+' limiter';$('rwhat').textContent=top.what;$('rwhy').textContent=top.why;
+  $('rdrills').innerHTML=top.d.map(([a,b])=>'<li><div><b>'+a+'</b><span>'+b+'</span></div></li>').join('');
+  try{const u=new URL($('book').href);u.searchParams.set('limiter',k);$('book').href=u}catch(e){}
+ }else{
+  $('rname').textContent='No clear limiter yet';$('rgrp').textContent='';$('rwhat').textContent="You didn't flag anything. That usually means your limiter is hiding, and a proper test is the only way to find it. That's exactly what my RoadMap call is for.";
+  $('rwhy').textContent="When nothing stands out, people usually keep training everything and wonder why nothing moves.";
+  $('rdrills').innerHTML='<li><div><b>Book a free RoadMap call</b><span>We\'ll find the one thing together.</span></div></li>';
+ }
+ setTimeout(()=>show('s-res'),1400);
+}
+// back from the form redirect: show the saved result and count the lead
+(function(){
+ const p=new URLSearchParams(location.search);if(!p.has('done'))return;
+ if(window.top!==window){try{window.top.location.href=location.href;return}catch(e){}}
+ let r=null;try{r=JSON.parse(localStorage.getItem('fyl'))}catch(e){}
+ if(r&&('k' in r)){
+  if(!/^__/.test(PIXEL)&&!sessionStorage.getItem('fylLead')){
+   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+   fbq('init',PIXEL);fbq('track','PageView');fbq('track','Lead',{content_name:'Limiter Quiz',content_category:r.k?CATS[r.k].g:'None'});
+   sessionStorage.setItem('fylLead','1');
+  }
+  reveal(r.k);
+ }
+})();
+$('start').onclick=()=>{i=0;ans=[];show('s-quiz');render()};
+$('back').onclick=()=>{if(i>0){i--;render()}};
+$('again').onclick=()=>{show('s-intro')};
+</script>
+</body></html>
