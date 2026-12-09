@@ -204,6 +204,9 @@ function reveal(k){
  }
  setTimeout(()=>show('s-res'),1400);
 }
+// link from an email: ?result=<limiter name> shows that result
+(function(){const v=new URLSearchParams(location.search).get('result');if(!v)return;
+ const k=Object.keys(CATS).find(x=>CATS[x].n.toLowerCase()===v.trim().toLowerCase());if(k)reveal(k);})();
 // back from the form redirect: show the saved result and count the lead
 (function(){
  const p=new URLSearchParams(location.search);if(!p.has('done'))return;
