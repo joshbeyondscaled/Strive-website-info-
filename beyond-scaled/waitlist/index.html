@@ -258,6 +258,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .rv blockquote{margin:0;border:0;padding:0;font-size:15.5px;font-weight:500;line-height:1.55;color:var(--ink);max-width:none}
 @media(max-width:900px){.rvtrack{grid-auto-columns:calc((100% - 20px)/2)}}
 @media(max-width:600px){.rvtrack{grid-auto-columns:86%}.rvnav{display:none}}
+/* cold-traffic layout (9 Dec) */
+.hero2{background:radial-gradient(900px 500px at 85% 0%,#D6E4FF 0%,transparent 65%),radial-gradient(700px 400px at 0% 100%,#FFF4D6 0%,transparent 60%),#fff;padding:clamp(28px,5vw,64px) 0 clamp(48px,6vw,80px)}
+.hero2 h1{max-width:900px;font-size:clamp(34px,5.6vw,62px)}
+.hero2 .lead{max-width:720px}
+.hv{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(24px,3vw,36px)}
+.hv .video.portrait{justify-self:start;margin:0}
+.hv .side .checks{margin-top:0}
+.hv .side{padding-top:8px}
+.small{font-size:14.5px;color:var(--muted);margin-top:12px}
+.ctaband{padding:clamp(36px,5vw,56px) 0}
+.ctabox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;background:var(--navy);color:#fff;border-radius:24px;padding:clamp(24px,3.5vw,40px)}
+.ctabox h3{font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.02em;max-width:620px}
+.ctabox p{color:#C9D3E6;margin-top:6px;max-width:620px;font-size:16px}
+.btn.big{min-height:58px;font-size:18px;padding:0 30px}
+.close .guar{margin-top:26px;background:#fff}
+@media(max-width:900px){.close .join-grid{display:flex;flex-direction:column}.close .jl{display:contents}.close .jh{order:1}.close .jl+div{order:2;width:100%}.close .next{order:3;margin-top:8px}.close .guar{order:4;margin-top:0}}
+@media(max-width:900px){.hv{grid-template-columns:minmax(0,1fr)}.hv .video.portrait{justify-self:center;max-width:280px;margin:0 auto}.hv .side .btn{width:100%;justify-content:center}}
 .video video{object-fit:cover;background:#0B1D48}
 .vposter{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;cursor:pointer;background:#0B1D48;display:block}
 .vposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -272,88 +289,46 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </head>
 <body>
 
-<header class="top"><div class="wrap"><img src="https://cdn.jsdelivr.net/gh/joshbeyondscaled/Strive-website-info-@claude/jan27-waitlist/beyond-scaled/waitlist/img/logo.png" alt="Beyond Scaled"><div class="topr"><div class="cd" id="cd" aria-live="polite"><span class="cdl">January starts in</span><span class="cdn"><b id="cdd">--</b><small>days</small><b id="cdh">--</b><small>hrs</small><b id="cdm">--</b><small>mins</small></span></div><a class="btn" href="#join">Join the waitlist</a></div></div></header>
+<header class="top"><div class="wrap"><img src="https://cdn.jsdelivr.net/gh/joshbeyondscaled/Strive-website-info-@claude/jan27-waitlist/beyond-scaled/waitlist/img/logo.png" alt="Beyond Scaled"><a class="btn" href="#join">Get your spot</a></div></header>
 
-<!-- 1. MAIN IDEA -->
-<section class="hero band"><div class="wrap hero-grid">
-  <div>
-    <div class="spots"><i></i>January 1-2-1 coaching · 5 spots</div>
-    <h1>You put the work in. <em>Let’s make it show.</em></h1>
-    <p class="lead">I’m Josh, and I coach people who train hard but aren’t seeing it in the mirror or in their numbers. This January I’m taking on 5 athletes for 8 weeks of 1-2-1 coaching. We’ll spend the first 4 weeks finding out exactly what’s been holding you back, and the next 4 fixing it, with your own numbers to show it’s working.</p>
-    <div class="ctas"><a class="btn" href="#join">Join the January waitlist →</a><span class="note">8 weeks for the price of 4</span></div>
-  </div>
-  <div class="video portrait" id="video">
+<!-- 1. HOOK + VIDEO + SIGN-UP -->
+<section class="hero hero2"><div class="wrap">
+  <div class="kicker">1-2-1 coaching with Josh Reilly</div>
+  <h1>Training hard, but not seeing it in the mirror <em>or in your numbers?</em></h1>
+  <p class="lead">Give me 8 weeks. We’ll find the one thing that’s been holding you back, fix it first, and you’ll see the difference in your own numbers. It all starts with a free RoadMap call.</p>
+  <div class="hv">
+    <div class="video portrait" id="video">
     <button type="button" class="vposter" data-src="https://share.descript.com/embed/Tx0RDbZM2a6" aria-label="Play the video from Josh"><img src="https://cdn.jsdelivr.net/gh/joshbeyondscaled/Strive-website-info-@claude/jan27-waitlist/beyond-scaled/waitlist/img/thumb.jpg" alt="Josh Reilly: training hard but not seeing it? Watch the 1:40 video"><span class="vplay"></span></button>
   </div>
-</div></section>
-
-<!-- 2. CURIOSITY: IS THIS YOU? -->
-<section class="band"><div class="wrap">
-  <div class="kicker">Sound familiar?</div>
-  <h2>Which of these <em>sounds like you?</em></h2>
-  <div class="faults">
-    <div class="fault"><div class="area">Physique</div><h3>You train four or five times a week, but you still don’t look like someone who trains.</h3></div>
-    <div class="fault"><div class="area">Fitness</div><h3>You struggle running up the stairs, never mind doing 10 minutes on the rower.</h3></div>
-    <div class="fault"><div class="area">Accountability</div><h3>You’ve been lifting the same weights for about two years, following the same plan because it’s easy to do.</h3></div>
-    <div class="fault"><div class="area">Mobility</div><h3>You’ve saved loads of mobility videos, and you’re still stiff every time you squat, because you never actually spend time stretching.</h3></div>
-    <div class="fault"><div class="area">Fuel</div><h3>Your energy is all over the place, and you’re not fuelling properly for your sessions.</h3></div>
-    <div class="fault"><div class="area">Focus</div><h3>You want to get stronger, learn a new skill, get fitter and lose 5kg, all at once, whilst excelling in your career.</h3></div>
+    <div class="side">
+      <a class="btn big" href="#join">Get your spot →</a>
+      <p class="small">Join the waitlist, then book your free RoadMap call. It takes 30 seconds and doesn’t commit you to anything.</p>
+      <ul class="checks" style="margin-top:30px">
+        <li><span><b>Find out what’s really holding you back.</b> We test you properly in the first 4 weeks, so we’re not guessing.</span></li>
+        <li><span><b>Fix that first.</b> A plan built around you and your week, with me coaching you 1-2-1.</span></li>
+        <li><span><b>See it in your numbers.</b> We do the same tests again in week 8, side by side.</span></li>
+      </ul>
+    </div>
   </div>
-  <p class="curious" style="margin-top:48px">If a couple of those made you wince, I want you to know it’s not because you’re lazy. Most people I coach were putting in loads of effort. <em>They just didn’t know where to put it, and nobody had shown them.</em></p>
-  <div class="feat narrow"><div class="shot"><img src="https://cdn.jsdelivr.net/gh/joshbeyondscaled/Strive-website-info-@claude/jan27-waitlist/beyond-scaled/waitlist/img/wasif.jpg" alt="Wasif Zia training in the gym"></div><div class="body"><div class="kicker">Real result</div><div class="who">Wasif Zia</div><div class="tags"><i class="ph">Physique</i><i>Habits</i></div><div class="stars" aria-label="5 stars">★★★★★</div><p class="fq cq">“Before, I had to push myself to go. Now I have to push myself to rest. You’re not just a trainer, you’re a great mentor and a friend.”</p><div class="ba"><span>Before: on and off at the gym, overweight, with lower back pain.</span><b>After: 105kg to 89kg, back pain gone, and from half a km to running 8km.</b></div></div></div>
 </div></section>
 
-<!-- 3. AGITATE: COMMON FAULTS -->
+
 <section class="band light"><div class="wrap">
-  <div class="kicker">What I see every week</div>
-  <h2>The things I see <em>over and over again</em></h2>
-  <p class="lead">When someone new starts with me, I usually spot the same few problems in the first week. Working harder doesn’t fix any of them, which is exactly why people stay stuck for so long.</p>
-  <div class="faults">
-    <div class="fault"><div class="area">Lifting</div><h3>Your technique falls apart when you’re tired</h3><p>It looks fine when you’re fresh, but as soon as you’re tired your position goes and your back or arms take over.</p><div class="fix"><b>What we do:</b> get your positions right first, then add load when you’re tired.</div></div>
-    <div class="fault"><div class="area">Skills</div><h3>Muscling every bodyweight rep</h3><p>Without core control, your grip and shoulders give up long before your lungs do.</p><div class="fix"><b>What we do:</b> build the core control first, then the rhythm comes.</div></div>
-    <div class="fault"><div class="area">Mobility</div><h3>Your squat isn’t a strength problem</h3><p>It’s usually tight ankles, hips or upper back, so your position goes every time you go deep.</p><div class="fix"><b>What we do:</b> screen it on day 0, then 10 minutes a day on your gap.</div></div>
-    <div class="fault"><div class="area">Workouts</div><h3>Going out too fast, then dying halfway</h3><p>If every session is a sprint, you never find out what you’re actually capable of.</p><div class="fix"><b>What we do:</b> test your pacing, so you know what to aim for.</div></div>
-    <div class="fault"><div class="area">Nutrition</div><h3>Under-fuelled, or eating it all back</h3><p>Too little in the week and too much at the weekend leaves you flat in training and looking the same in the mirror.</p><div class="fix"><b>What we do:</b> a simple food log and a plan you can actually stick to.</div></div>
-    <div class="fault"><div class="area">Mindset</div><h3>Ten goals and no plan</h3><p>When you chase everything at once, nothing gets enough attention to actually move.</p><div class="fix"><b>What we do:</b> pick the one thing that matters most and measure it.</div></div>
-  </div>
-  <div class="feat narrow"><div class="shot"><img src="https://cdn.jsdelivr.net/gh/joshbeyondscaled/Strive-website-info-@claude/jan27-waitlist/beyond-scaled/waitlist/img/charlotte.jpg" alt="Charlotte Leathard and her teammate on the podium"></div><div class="body"><div class="kicker">Real result</div><div class="who">Charlotte Leathard</div><div class="tags"><i class="ph">Physique</i><i>Performance</i></div><div class="stars" aria-label="5 stars">★★★★★</div><p class="fq cq">“He will plan a specific program, ensure your form is correct and hold you accountable to your sessions. The only regret I have is not getting a PT when I first started going to the gym (20 years ago).”</p><div class="ba"><span>Before: training hard on her own, but feeling “fluffy” and not seeing results.</span><b>After: 13kg lost, under 20% body fat, her first ever pull-ups and a podium at her first competition.</b></div></div></div>
-</div></section>
-
-<!-- 4. NEGATIVE STAKES -->
-<section class="band"><div class="wrap">
-  <div class="stakes">
-    <div>
-      <div class="kicker">The cost of waiting</div>
-      <h2>What happens if <em>nothing changes?</em></h2>
-      <p style="margin-top:16px">I’ve seen it so many times. Someone trains hard all year, starts a diet in January that’s gone by February, and ends up in exactly the same place the following Christmas. Feeling wrecked after a session isn’t the same as making progress.</p>
-    </div>
-    <div class="split">
-      <div><b>If you carry on as you are</b><span>The same weights on the bar, the same body in the mirror, and the same frustration this time next year.</span></div>
-      <div class="good"><b>If we fix the one thing</b><span>By March your numbers are going up, your body’s starting to show the work, and you’ve got a plan you actually trust.</span></div>
-    </div>
-  </div>
-  <div class="feat"><div class="shot"><img src="https://cdn.jsdelivr.net/gh/joshbeyondscaled/Strive-website-info-@claude/jan27-waitlist/beyond-scaled/waitlist/img/michelle.jpg" alt="Michelle Whalley holding a handstand"></div><div class="body"><div class="kicker">Real result</div><div class="who">Michelle Whalley</div><div class="tags"><i class="ph">Physique</i><i>Performance</i></div><div class="stars" aria-label="5 stars">★★★★★</div><p class="fq cq">“I’ve lost over 6kg so far… I’ve worn shorts for the very first time. And felt ok! I think I’ve grown in confidence.”</p><div class="ba"><span>Before: wanted to lose weight and feel confident.</span><b>After: over 6kg down, 1st place at a competition, and loving cooking again.</b></div></div></div>
-</div></section>
-
-<!-- 5. GUIDE: JOSH + WHY DIFFERENT -->
-<section class="band" style="padding-top:0"><div class="wrap about">
-  <img src="https://cdn.jsdelivr.net/gh/joshbeyondscaled/Strive-website-info-@claude/jan27-waitlist/beyond-scaled/waitlist/img/about.jpg" alt="Josh Reilly">
-  <div>
-    <div class="kicker">Your coach</div>
-    <h2>I’ve been exactly where you are.</h2>
-    <p>I was a PT for 4 years and couldn’t do a pull-up. I started in bodybuilding and powerlifting: strong on a barbell and stiff everywhere else. What changed it wasn’t more intensity. It was fixing my positions, eating properly and getting stronger where I was weak. That’s how I coach: find the one thing, fix it first, measure it.</p>
-    <blockquote>“A programme tells you what to do. Coaching makes sure it happens.”</blockquote>
-    <ul class="creds">
-      <li><b>10 years</b><span>coaching, since 2016</span></li>
-      <li><b>250+</b><span>clients coached</span></li>
-      <li><b>500+</b><span>gym members coached and helped</span></li>
-      <li><b>BSc + PG Dip</b><span>sport science, strength and conditioning</span></li>
-    </ul>
-    <p class="quals">Level 3 PT · BSc Sport, Exercise and Nutritional Sciences · Postgraduate Diploma in Strength and Conditioning · plus British Weightlifting, CrossFit Gymnastics, Pain Performance Specialist and Sleep Specialist courses.</p>
+  <div class="kicker">What I do and how</div>
+  <h2>Here’s how <em>the 8 weeks work</em></h2>
+  <p class="lead">Most people who come to me are already training hard. They just haven’t been shown where to put the effort. So I don’t hand you a programme and hope. I test you, find the one thing that’s holding you back, and coach you through fixing it.</p>
+  <div class="steps">
+    <div class="step"><div class="when">Day 0</div><h3>Mobility screen</h3><p>15 minutes at home. You film a few positions so I see what your body lets you do.</p></div>
+    <div class="step"><div class="when">Weeks 1–2</div><h3>Testing</h3><p>8 sessions across strength, lifting, bodyweight skills, fitness and 3 benchmark workouts. Every one filmed and watched.</p></div>
+    <div class="step"><div class="when">Week 3</div><h3>Your limiter</h3><p>A call where I name the one thing holding you back, and give you a quick-win drill.</p></div>
+    <div class="step"><div class="when">Week 4</div><h3>Your plan</h3><p>Your Scorecard and Blueprint, talked through in a recorded video.</p></div>
+    <div class="arrow">then</div>
+    <div class="step build" style="grid-column:1/-1"><div class="when">Weeks 5–8 · The Build Block</div><h3>Fix your biggest limiter, then retest in week 8.</h3><p>3–4 sessions a week built around you, plus 15 minutes 3× a week aimed straight at your limiter. A nutrition consultation on every call (weeks 1, 3, 5 and 7), built from your food log.</p></div>
   </div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+
+<section class="band" style="padding-top:clamp(40px,5vw,64px)"><div class="wrap">
   <div class="kicker">Why this is different</div>
   <h2>Why it works <em>differently with me</em></h2>
   <div class="diff">
@@ -370,21 +345,92 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </div></section>
 
-<!-- 6. PLAN -->
-<section class="band light"><div class="wrap">
-  <div class="kicker">The plan</div>
-  <h2>Here’s how <em>the 8 weeks work</em></h2>
-  <div class="steps">
-    <div class="step"><div class="when">Day 0</div><h3>Mobility screen</h3><p>15 minutes at home. You film a few positions so I see what your body lets you do.</p></div>
-    <div class="step"><div class="when">Weeks 1–2</div><h3>Testing</h3><p>8 sessions across strength, lifting, bodyweight skills, fitness and 3 benchmark workouts. Every one filmed and watched.</p></div>
-    <div class="step"><div class="when">Week 3</div><h3>Your limiter</h3><p>A call where I name the one thing holding you back, and give you a quick-win drill.</p></div>
-    <div class="step"><div class="when">Week 4</div><h3>Your plan</h3><p>Your Scorecard and Blueprint, talked through in a recorded video.</p></div>
-    <div class="arrow">then</div>
-    <div class="step build" style="grid-column:1/-1"><div class="when">Weeks 5–8 · The Build Block</div><h3>Fix your biggest limiter, then retest in week 8.</h3><p>3–4 sessions a week built around you, plus 15 minutes 3× a week aimed straight at your limiter. A nutrition consultation on every call (weeks 1, 3, 5 and 7), built from your food log.</p></div>
+
+<!-- TESTIMONIAL 1 -->
+<section class="band" style="padding-top:0;padding-bottom:0"><div class="wrap">
+  <div class="feat narrow"><div class="shot"><img src="https://cdn.jsdelivr.net/gh/joshbeyondscaled/Strive-website-info-@claude/jan27-waitlist/beyond-scaled/waitlist/img/wasif.jpg" alt="Wasif Zia training in the gym"></div><div class="body"><div class="kicker">Real result</div><div class="who">Wasif Zia</div><div class="tags"><i class="ph">Physique</i><i>Habits</i></div><div class="stars" aria-label="5 stars">★★★★★</div><p class="fq cq">“Before, I had to push myself to go. Now I have to push myself to rest. You’re not just a trainer, you’re a great mentor and a friend.”</p><div class="ba"><span>Before: on and off at the gym, overweight, with lower back pain.</span><b>After: 105kg to 89kg, back pain gone, and from half a km to running 8km.</b></div></div></div>
+</div></section>
+
+<section class="ctaband"><div class="wrap"><div class="ctabox"><div><h3>Want me to find what’s holding you back?</h3><p>Join the waitlist and book your free RoadMap call. We’ll look at where you are and where you want to be.</p></div><a class="btn white big" href="#join">Get your spot →</a></div></div></section>
+
+<!-- WHO I AM -->
+<section class="band light"><div class="wrap about">
+  <img src="https://cdn.jsdelivr.net/gh/joshbeyondscaled/Strive-website-info-@claude/jan27-waitlist/beyond-scaled/waitlist/img/about.jpg" alt="Josh Reilly">
+  <div>
+    <div class="kicker">Your coach</div>
+    <h2>I’ve been exactly where you are.</h2>
+    <p>I was a PT for 4 years and couldn’t do a pull-up. I started in bodybuilding and powerlifting: strong on a barbell and stiff everywhere else. What changed it wasn’t more intensity. It was fixing my positions, eating properly and getting stronger where I was weak. That’s how I coach: find the one thing, fix it first, measure it.</p>
+    <blockquote>“A programme tells you what to do. Coaching makes sure it happens.”</blockquote>
+    <ul class="creds">
+      <li><b>10 years</b><span>coaching, since 2016</span></li>
+      <li><b>250+</b><span>clients coached</span></li>
+      <li><b>500+</b><span>gym members coached and helped</span></li>
+      <li><b>BSc + PG Dip</b><span>sport science, strength and conditioning</span></li>
+    </ul>
+    <p class="quals">Level 3 PT · BSc Sport, Exercise and Nutritional Sciences · Postgraduate Diploma in Strength and Conditioning · plus British Weightlifting, CrossFit Gymnastics, Pain Performance Specialist and Sleep Specialist courses.</p>
   </div>
 </div></section>
 
-<!-- 7. BENEFITS: PHYSIQUE + PERFORMANCE -->
+
+<!-- TESTIMONIAL 2: CHARLOTTE -->
+<section class="band" style="padding-bottom:0"><div class="wrap">
+  <div class="feat narrow"><div class="shot"><img src="https://cdn.jsdelivr.net/gh/joshbeyondscaled/Strive-website-info-@claude/jan27-waitlist/beyond-scaled/waitlist/img/charlotte.jpg" alt="Charlotte Leathard and her teammate on the podium"></div><div class="body"><div class="kicker">Real result</div><div class="who">Charlotte Leathard</div><div class="tags"><i class="ph">Physique</i><i>Performance</i></div><div class="stars" aria-label="5 stars">★★★★★</div><p class="fq cq">“He will plan a specific program, ensure your form is correct and hold you accountable to your sessions. The only regret I have is not getting a PT when I first started going to the gym (20 years ago).”</p><div class="ba"><span>Before: training hard on her own, but feeling “fluffy” and not seeing results.</span><b>After: 13kg lost, under 20% body fat, her first ever pull-ups and a podium at her first competition.</b></div></div></div>
+</div></section>
+
+<section class="ctaband"><div class="wrap"><div class="ctabox"><div><h3>Ready to stop guessing?</h3><p>The RoadMap call is free. You’ll leave knowing your next step, whether that’s coaching with me or not.</p></div><a class="btn white big" href="#join">Get your spot →</a></div></div></section>
+
+<!-- FULL DETAILS FOR THE SCROLLERS -->
+<section class="band" style="padding-bottom:0"><div class="wrap center"><div class="kicker">The full details</div><h2>Still reading? <em>Here’s everything.</em></h2><p class="lead" style="margin-left:auto;margin-right:auto">Who it’s for, what we work on, what it costs and what other people have said about it.</p></div></section>
+
+<section class="band"><div class="wrap">
+  <div class="kicker">Sound familiar?</div>
+  <h2>Which of these <em>sounds like you?</em></h2>
+  <div class="faults">
+    <div class="fault"><div class="area">Physique</div><h3>You train four or five times a week, but you still don’t look like someone who trains.</h3></div>
+    <div class="fault"><div class="area">Fitness</div><h3>You struggle running up the stairs, never mind doing 10 minutes on the rower.</h3></div>
+    <div class="fault"><div class="area">Accountability</div><h3>You’ve been lifting the same weights for about two years, following the same plan because it’s easy to do.</h3></div>
+    <div class="fault"><div class="area">Mobility</div><h3>You’ve saved loads of mobility videos, and you’re still stiff every time you squat, because you never actually spend time stretching.</h3></div>
+    <div class="fault"><div class="area">Fuel</div><h3>Your energy is all over the place, and you’re not fuelling properly for your sessions.</h3></div>
+    <div class="fault"><div class="area">Focus</div><h3>You want to get stronger, learn a new skill, get fitter and lose 5kg, all at once, whilst excelling in your career.</h3></div>
+  </div>
+  <p class="curious" style="margin-top:48px">If a couple of those made you wince, I want you to know it’s not because you’re lazy. Most people I coach were putting in loads of effort. <em>They just didn’t know where to put it, and nobody had shown them.</em></p>
+</div></section>
+
+
+<section class="band light"><div class="wrap">
+  <div class="kicker">What I see every week</div>
+  <h2>The things I see <em>over and over again</em></h2>
+  <p class="lead">When someone new starts with me, I usually spot the same few problems in the first week. Working harder doesn’t fix any of them, which is exactly why people stay stuck for so long.</p>
+  <div class="faults">
+    <div class="fault"><div class="area">Lifting</div><h3>Your technique falls apart when you’re tired</h3><p>It looks fine when you’re fresh, but as soon as you’re tired your position goes and your back or arms take over.</p><div class="fix"><b>What we do:</b> get your positions right first, then add load when you’re tired.</div></div>
+    <div class="fault"><div class="area">Skills</div><h3>Muscling every bodyweight rep</h3><p>Without core control, your grip and shoulders give up long before your lungs do.</p><div class="fix"><b>What we do:</b> build the core control first, then the rhythm comes.</div></div>
+    <div class="fault"><div class="area">Mobility</div><h3>Your squat isn’t a strength problem</h3><p>It’s usually tight ankles, hips or upper back, so your position goes every time you go deep.</p><div class="fix"><b>What we do:</b> screen it on day 0, then 10 minutes a day on your gap.</div></div>
+    <div class="fault"><div class="area">Workouts</div><h3>Going out too fast, then dying halfway</h3><p>If every session is a sprint, you never find out what you’re actually capable of.</p><div class="fix"><b>What we do:</b> test your pacing, so you know what to aim for.</div></div>
+    <div class="fault"><div class="area">Nutrition</div><h3>Under-fuelled, or eating it all back</h3><p>Too little in the week and too much at the weekend leaves you flat in training and looking the same in the mirror.</p><div class="fix"><b>What we do:</b> a simple food log and a plan you can actually stick to.</div></div>
+    <div class="fault"><div class="area">Mindset</div><h3>Ten goals and no plan</h3><p>When you chase everything at once, nothing gets enough attention to actually move.</p><div class="fix"><b>What we do:</b> pick the one thing that matters most and measure it.</div></div>
+  </div>
+</div></section>
+
+
+<section class="band" style="padding-bottom:0"><div class="wrap">
+  <div class="stakes">
+    <div>
+      <div class="kicker">The cost of waiting</div>
+      <h2>What happens if <em>nothing changes?</em></h2>
+      <p style="margin-top:16px">I’ve seen it so many times. Someone trains hard all year, starts a diet in January that’s gone by February, and ends up in exactly the same place the following Christmas. Feeling wrecked after a session isn’t the same as making progress.</p>
+    </div>
+    <div class="split">
+      <div><b>If you carry on as you are</b><span>The same weights on the bar, the same body in the mirror, and the same frustration this time next year.</span></div>
+      <div class="good"><b>If we fix the one thing</b><span>By March your numbers are going up, your body’s starting to show the work, and you’ve got a plan you actually trust.</span></div>
+    </div>
+  </div>
+</div></section>
+
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="feat narrow"><div class="shot"><img src="https://cdn.jsdelivr.net/gh/joshbeyondscaled/Strive-website-info-@claude/jan27-waitlist/beyond-scaled/waitlist/img/michelle.jpg" alt="Michelle Whalley holding a handstand"></div><div class="body"><div class="kicker">Real result</div><div class="who">Michelle Whalley</div><div class="tags"><i class="ph">Physique</i><i>Performance</i></div><div class="stars" aria-label="5 stars">★★★★★</div><p class="fq cq">“I’ve lost over 6kg so far… I’ve worn shorts for the very first time. And felt ok! I think I’ve grown in confidence.”</p><div class="ba"><span>Before: wanted to lose weight and feel confident.</span><b>After: over 6kg down, 1st place at a competition, and loving cooking again.</b></div></div></div>
+</div></section>
+
 <section class="band"><div class="wrap">
   <div class="kicker">What changes</div>
   <h2>You don’t have to choose between <em>looking good and performing well</em></h2>
@@ -395,7 +441,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </div></section>
 
-<!-- 8. VISION + PROOF -->
+
 <section class="band light"><div class="wrap">
   <div class="vision">
     <div class="kicker">Picture March</div>
@@ -407,6 +453,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="pc"><div class="shot"><img src="https://cdn.jsdelivr.net/gh/joshbeyondscaled/Strive-website-info-@claude/jan27-waitlist/beyond-scaled/waitlist/img/jess.jpg" alt="Jess Brindle at her first competition"></div><div class="body"><div class="who">Jess Brindle</div><div class="tags"><i>Mindset</i><i>Competing</i></div><p class="cq">“12 months ago I’d have laughed at competing. So giving it my best shot is a massive win for me.”</p><div class="ba"><span>Nervous before her first competition.</span><b>Did better than she thought, and surprised herself.</b></div></div></div>
   </div>
 </div></section>
+
 
 <section class="band reviews"><div class="wrap">
   <div class="rvtop"><div><div class="kicker">In their own words</div><h2>What my clients say</h2></div><div class="rvnav"><button type="button" class="rvb" data-d="-1" aria-label="Previous reviews">‹</button><button type="button" class="rvb" data-d="1" aria-label="More reviews">›</button></div></div>
@@ -429,7 +476,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </div></section>
 
-<section class="band" style="padding-top:0;padding-bottom:0"></section>
+
 <section class="band"><div class="wrap">
   <div class="offer">
     <div>
@@ -463,30 +510,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </ul>
     <div class="vtotal"><span>Normally <s>£398</s></span><b>January: 2 × £99 for all of it</b></div>
   </div>
-  <div class="guar">
-    <div class="seal">✓</div>
-    <div><div class="kicker">My guarantee</div>
-    <h3>Your limiter improves, or your third month is on me.</h3>
-    <p>If your week 8 retest doesn’t show improvement on your #1 limiter, and you’ve done the sessions, I’ll coach you through your third month for free. That’s the month after your 8 weeks, so you don’t pay the £199 until it’s fixed. You take the numbers seriously, and so do I.</p></div>
-  </div>
 </div></section>
 
-<section class="band join" id="join"><div class="wrap join-grid">
-  <div>
-    <div class="kicker">January waitlist</div>
-    <h2>Want one of the <em>5 January spots?</em></h2>
-    <p class="lead">Pop your details in below to join the waitlist. Waitlist athletes hear first and get first pick of the spots, and joining doesn’t commit you to anything.</p>
-    <ol class="next">
-      <li><span>1</span><div><h3>Join the waitlist</h3><p>Takes 30 seconds.</p></div></li>
-      <li><span>2</span><div><h3>Book your free RoadMap call</h3><p>Pick a time straight after you join. We look at where you are and where you want to be.</p></div></li>
-      <li><span>3</span><div><h3>You decide</h3><p>Whether coaching with me is right for you or not, you leave knowing your next step.</p></div></li>
-    </ol>
-  </div>
-  <div>
-    <!-- GHL: native form "JAN27: Waitlist form" goes here; on submit it redirects to the RoadMap booking page -->
-    <div class="ghlform"><iframe src="https://api.leadconnectorhq.com/widget/form/aO52fGmO6mZVDb35SMJ2" style="width:100%;height:100%;border:none;border-radius:22px" id="inline-aO52fGmO6mZVDb35SMJ2" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="JAN27: Waitlist form" data-height="640" data-layout-iframe-id="inline-aO52fGmO6mZVDb35SMJ2" data-form-id="aO52fGmO6mZVDb35SMJ2" title="JAN27: Waitlist form"></iframe><script src="https://link.msgsndr.com/js/form_embed.js"></script></div>
-  </div>
-</div></section>
 
 <section class="band"><div class="wrap">
   <div class="center"><div class="kicker">Questions</div><h2>Before you join</h2></div>
@@ -500,20 +525,38 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </div></section>
 
-<a class="btn mcta" id="mcta" href="#join">Join the January waitlist →</a>
+
+<section class="band join close" id="join"><div class="wrap join-grid">
+  <div class="jl">
+    <div class="jh"><div class="kicker">Your next step</div>
+    <h2>So, what have you <em>got to lose?</em></h2>
+    <p class="lead">Joining the waitlist is free and the RoadMap call is free. If you then start coaching and your limiter hasn’t improved by week 8, your third month is on me. The only thing you really lose by waiting is another few months of the same.</p></div>
+    <ol class="next">
+      <li><span>1</span><div><h3>Join the waitlist</h3><p>Takes 30 seconds.</p></div></li>
+      <li><span>2</span><div><h3>Book your free RoadMap call</h3><p>Pick a time straight after you join. We look at where you are and where you want to be.</p></div></li>
+      <li><span>3</span><div><h3>You decide</h3><p>Whether coaching with me is right for you or not, you leave knowing your next step.</p></div></li>
+    </ol>
+
+    <div class="guar">
+    <div class="seal">✓</div>
+    <div><div class="kicker">My guarantee</div>
+    <h3>Your limiter improves, or your third month is on me.</h3>
+    <p>If your week 8 retest doesn’t show improvement on your #1 limiter, and you’ve done the sessions, I’ll coach you through your third month for free. That’s the month after your 8 weeks, so you don’t pay the £199 until it’s fixed. You take the numbers seriously, and so do I.</p></div>
+  </div>
+  </div>
+  <div>
+    <!-- GHL: native form "JAN27: Waitlist form" goes here; on submit it redirects to the RoadMap booking page -->
+    <div class="ghlform"><iframe src="https://api.leadconnectorhq.com/widget/form/aO52fGmO6mZVDb35SMJ2" style="width:100%;height:100%;border:none;border-radius:22px" id="inline-aO52fGmO6mZVDb35SMJ2" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="JAN27: Waitlist form" data-height="640" data-layout-iframe-id="inline-aO52fGmO6mZVDb35SMJ2" data-form-id="aO52fGmO6mZVDb35SMJ2" title="JAN27: Waitlist form"></iframe><script src="https://link.msgsndr.com/js/form_embed.js"></script></div>
+  </div>
+</div></section>
+
+
+<a class="btn mcta" id="mcta" href="#join">Get your spot →</a>
+
 <footer><div class="wrap"><span>© Beyond Scaled · Josh Reilly Coaching</span><span>@joshreillyfitness</span></div></footer>
 
 <script>
 {
-  const cd=document.getElementById('cd');
-  const target=new Date(2027,0,1,0,0,0);
-  const tick=()=>{const ms=target-new Date();
-    if(ms<=0){cd.innerHTML='<span class="cdl" style="display:inline">January coaching is open</span>';return false}
-    const m=Math.floor(ms/60000);
-    document.getElementById('cdd').textContent=Math.floor(m/1440);
-    document.getElementById('cdh').textContent=Math.floor(m%1440/60);
-    document.getElementById('cdm').textContent=m%60;return true};
-  if(tick()){const t=setInterval(()=>{if(!tick())clearInterval(t)},30000)}
   const mc=document.getElementById('mcta'),jn=document.getElementById('join'),hero=document.querySelector('.hero');
   const io2=new IntersectionObserver(es=>{const vis={};for(const e of es)vis[e.target===jn?'j':'h']=e.isIntersecting;
     if('j' in vis)mc.dataset.j=vis.j?1:'';if('h' in vis)mc.dataset.h=vis.h?1:'';
