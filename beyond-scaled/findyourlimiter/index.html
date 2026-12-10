@@ -82,12 +82,12 @@ p.lead{font-size:17px;line-height:1.5;color:var(--muted)}
 <header><div class="brand">BEYOND <b>SCALED</b></div><div class="pill">Limiter Quiz</div></header>
 
 <section class="screen on" id="s-intro">
-  <div class="pill" style="align-self:flex-start">1 minute · 13 quick questions</div>
+  <div class="pill" style="align-self:flex-start">2 minutes · 15 quick questions</div>
   <h1><span id="hi"></span><span id="w">What's</span> <em>really</em> holding your training back?</h1>
-  <p class="lead">Most people train everything and fix nothing. Answer 13 quick statements honestly. You'll get your one limiter and the 3 drills to start fixing it this week.</p>
-  <div class="facts"><div><b>13</b><span>statements. Tap the answer that fits</span></div><div><b>1</b><span>clear limiter at the end</span></div><div><b>3</b><span>drills to start fixing it</span></div></div>
+  <p class="lead">Most people train everything and fix nothing. Answer 15 quick statements honestly. You'll get your one limiter and the 3 drills to start fixing it this week.</p>
+  <div class="facts"><div><b>15</b><span>statements. Tap the answer that fits</span></div><div><b>1</b><span>clear limiter at the end</span></div><div><b>3</b><span>drills to start fixing it</span></div></div>
   <div class="quote">“The last time I tested a max set, I got to 48 and fell off the bar. That one number told me it was my grip. So that's what I trained. Not everything. That one thing.”<cite>Josh</cite></div>
-  <div class="mt"><button class="btn" id="start">Find my limiter →</button><div class="note">Free. Takes about a minute.</div></div>
+  <div class="mt"><button class="btn" id="start">Find my limiter →</button><div class="note">Free. Takes under 2 minutes.</div></div>
 </section>
 
 <section class="screen" id="s-quiz">
@@ -151,17 +151,32 @@ const Q=[
  ['heavy',"When the barbell gets heavy, I have to scale, or my lifts have stopped moving."],
  ['light',"I can lift heavy, but light weights for lots of reps burn me out fast."],
  ['fat',"I train hard, but my body hasn't really changed in the mirror."],
- ['rel',"For my size, moving my own body weight feels harder than it should."]
+ ['rel',"For my size, moving my own body weight feels harder than it should."],
+ ['qexp',"I've trained for over a year, or I've done a competition."],
+ ['qpay',"I'm ready to invest in coaching to get there."]
 ];
+const QUAL={qexp:1,qpay:1};
 const OPTS=[[2,'🙋','That\'s so me'],[1,'🤏','A bit'],[0,'🙅','Not me']];
 const $=id=>document.getElementById(id);
+const FORM='WftLYfBrx1sv0luREjr8',PIXEL='2013906709201772';
+// ad tracking: keep the UTMs from the ad link for the form's hidden fields
+const UTM={};(function(){const p=new URLSearchParams(location.search);let saved={};try{saved=JSON.parse(sessionStorage.getItem('fylUtm')||'{}')}catch(e){}
+ ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(k=>{const v=p.get(k)||saved[k];if(v)UTM[k]=v.slice(0,150)});
+ try{sessionStorage.setItem('fylUtm',JSON.stringify(UTM))}catch(e){}})();
+const PX=!/^__/.test(PIXEL)&&window.top===window;
+if(PX){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+ fbq('init',PIXEL);fbq('track','PageView');
+ if(!new URLSearchParams(location.search).has('done'))fbq('track','ViewContent',{content_name:'Limiter Quiz'});}
+function px(type,ev,data){if(PX)try{fbq(type,ev,data||{})}catch(e){}}
+function qualifier(){const j=c=>ans[Q.findIndex(x=>x[0]===c)]||0;const e=j('qexp'),m=j('qpay');
+ return (e===0||m===0)?'Unqualified':(e===2&&m===2)?'Qualified':'Nurture'}
 let i=0,ans=[];
 const name=new URLSearchParams(location.search).get('name');
 if(name&&/^[\p{L} '\-]{1,30}$/u.test(name)&&!/\{\{/.test(name)){$('hi').textContent=name.trim()+', ';$('w').textContent="what's"}
 function show(s){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$(s).classList.add('on');window.scrollTo(0,0)}
 function render(){
  const [c,t]=Q[i];$('pbar').style.width=(i/Q.length*100)+'%';$('qnum').textContent=(i+1)+' of '+Q.length;
- $('qtag').textContent=CATS[c].g;$('qtext').textContent=t;
+ $('qtag').textContent=QUAL[c]?'About you':CATS[c].g;$('qtext').textContent=t;
  $('back').style.visibility=i?'visible':'hidden';
  const o=$('opts');o.innerHTML='';
  OPTS.forEach(([v,e,l])=>{const b=document.createElement('button');b.className='opt'+(ans[i]===v?' sel':'');b.innerHTML='<span class="e">'+e+'</span>'+l;
@@ -170,7 +185,7 @@ function render(){
 const ORDER=Object.keys(CATS);
 function finish(){
  $('pbar').style.width='100%';
- const sc={};Q.forEach(([c],j)=>sc[c]=ans[j]||0);
+ const sc={};Q.forEach(([c],j)=>{if(!QUAL[c])sc[c]=ans[j]||0});
  const best=Math.max(...Object.values(sc));
  const tied=ORDER.filter(k=>sc[k]===best);
  if(best===0)return result(null);
@@ -178,12 +193,12 @@ function finish(){
  show('s-tie');const o=$('tieopts');o.innerHTML='';
  tied.forEach(k=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="e">👉</span>'+CATS[k].n;b.onclick=()=>result(k);o.appendChild(b)});
 }
-const FORM='WftLYfBrx1sv0luREjr8',PIXEL='__PIXEL_ID__';
 function result(k){
  try{localStorage.setItem('fyl',JSON.stringify({k:k,t:Date.now()}))}catch(e){}
+ const qual=qualifier();px('trackCustom','QuizComplete',{content_category:k?CATS[k].g:'None',qualifier:qual});
  if(!/^__/.test(FORM)){
   $('ctrack').textContent=k?CATS[k].g:'hidden';$('cart').textContent=(k&&CATS[k].g==='Engine')?'an':'a';
-  const q=new URLSearchParams({quiz_limiter:k?CATS[k].n:'None flagged',quiz_track:k?CATS[k].g:'None'});
+  const q=new URLSearchParams(Object.assign({quiz_limiter:k?CATS[k].n:'None flagged',quiz_track:k?CATS[k].g:'None',quiz_qualifier:qual},UTM));
   if(name)q.set('first_name',name.trim());
   $('capform').innerHTML='<iframe src="https://api.leadconnectorhq.com/widget/form/'+FORM+'?'+q+'" style="width:100%;height:100%;min-height:520px;border:none" id="inline-'+FORM+'" data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="JAN27: Limiter Quiz form" data-height="520" data-layout-iframe-id="inline-'+FORM+'" data-form-id="'+FORM+'" title="Where shall I send your 3 drills?"></iframe>';
   const sc=document.createElement('script');sc.src='https://link.msgsndr.com/js/form_embed.js';document.body.appendChild(sc);
@@ -213,15 +228,14 @@ function reveal(k){
  if(window.top!==window){try{window.top.location.href=location.href;return}catch(e){}}
  let r=null;try{r=JSON.parse(localStorage.getItem('fyl'))}catch(e){}
  if(r&&('k' in r)){
-  if(!/^__/.test(PIXEL)&&!sessionStorage.getItem('fylLead')){
-   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-   fbq('init',PIXEL);fbq('track','PageView');fbq('track','Lead',{content_name:'Limiter Quiz',content_category:r.k?CATS[r.k].g:'None'});
+  if(PX&&!sessionStorage.getItem('fylLead')){
+   px('track','Lead',{content_name:'Limiter Quiz',content_category:r.k?CATS[r.k].g:'None'});
    sessionStorage.setItem('fylLead','1');
   }
   reveal(r.k);
  }
 })();
-$('start').onclick=()=>{i=0;ans=[];show('s-quiz');render()};
+$('start').onclick=()=>{i=0;ans=[];px('trackCustom','QuizStart');show('s-quiz');render()};
 $('back').onclick=()=>{if(i>0){i--;render()}};
 $('again').onclick=()=>{show('s-intro')};
 </script>
