@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book your check-in | Josh Reilly Fitness</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://stcdn.leadconnectorhq.com/funnel/icon/favicon.ico">
+<style>
+  :root { --navy:#0B1430; --navy-2:#111D42; --line:#22305C; --cobalt:#305CFF; --white:#fff; --muted:#A9B3CF; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; padding:0; background:var(--navy); color:var(--white);
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:36px 20px 60px; }
+  .logo { display:block; width:240px; max-width:70%; height:auto; margin:0 auto 34px; }
+  h1 { font-size:30px; line-height:1.2; margin:0 0 10px; text-align:center; letter-spacing:-0.01em; }
+  .lead { color:var(--muted); text-align:center; font-size:16px; line-height:1.55; margin:0 auto 28px; max-width:520px; }
+  .step { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 12px; }
+  .options { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-bottom:28px; }
+  .opt { background:var(--navy-2); border:2px solid var(--line); border-radius:14px; padding:18px 16px; color:var(--white);
+    text-align:left; cursor:pointer; font:inherit; transition:border-color .15s, transform .15s; }
+  .opt:hover { border-color:#3a4a80; transform:translateY(-1px); }
+  .opt[aria-pressed="true"] { border-color:var(--cobalt); box-shadow:0 0 0 3px rgba(48,92,255,.25); }
+  .opt .t { display:block; font-weight:700; font-size:16px; margin-bottom:6px; }
+  .opt .d { display:block; color:var(--muted); font-size:14px; line-height:1.45; }
+  .panel { display:none; }
+  .panel.on { display:block; }
+  .note { background:rgba(48,92,255,.12); border-left:3px solid var(--cobalt); border-radius:8px; padding:12px 14px;
+    color:#DCE3FF; font-size:14px; line-height:1.5; margin:0 0 14px; }
+  .cal { background:var(--white); border-radius:14px; overflow:hidden; min-height:420px; }
+  .cal iframe { width:100%; border:none; overflow:hidden; display:block; min-height:640px; }
+  .foot { text-align:center; color:var(--muted); font-size:13px; margin-top:34px; line-height:1.6; }
+  .foot a { color:var(--muted); }
+  @media (max-width:640px) {
+    .wrap { padding:26px 14px 48px; }
+    h1 { font-size:25px; }
+    .options { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="https://cdn.jsdelivr.net/gh/joshbeyondscaled/Strive-website-info-@claude/checkin-booking/beyond-scaled/bookyourreview/logo.png" alt="Josh Reilly Fitness">
+
+  <h1>Book your check-in</h1>
+  <p class="lead">Check-ins are 30 minutes. If we need longer, just book a second one straight after.</p>
+
+  <p class="step">1. How do you want to meet?</p>
+  <div class="options" role="group" aria-label="Check-in type">
+    <button class="opt" type="button" data-panel="hh" aria-pressed="false">
+      <span class="t">Highfield Hybrid</span>
+      <span class="d">In person at the gym, Lea Lane, Preston PR4 0RL.</span>
+    </button>
+    <button class="opt" type="button" data-panel="al" aria-pressed="false">
+      <span class="t">Somewhere we agree</span>
+      <span class="d">In person at a place we've agreed together.</span>
+    </button>
+    <button class="opt" type="button" data-panel="ph" aria-pressed="false">
+      <span class="t">Phone call</span>
+      <span class="d">I'll ring you. Includes Wednesday slots.</span>
+    </button>
+  </div>
+
+  <div class="panel" id="panel-hh">
+    <p class="step">2. Pick a time</p>
+    <div class="cal" data-src="https://api.leadconnectorhq.com/widget/booking/h3ity5vf2XPdKCzWd9al" data-id="h3ity5vf2XPdKCzWd9al_bookyourreview"></div>
+  </div>
+  <div class="panel" id="panel-al">
+    <p class="step">2. Pick a time</p>
+    <p class="note">Only book this once we've agreed where to meet, and pop the place in the location box when you book.</p>
+    <div class="cal" data-src="https://api.leadconnectorhq.com/widget/booking/VK4FEt4tp4YabV9PesgA" data-id="VK4FEt4tp4YabV9PesgA_bookyourreview"></div>
+  </div>
+  <div class="panel" id="panel-ph">
+    <p class="step">2. Pick a time</p>
+    <p class="note">Make sure the mobile number you enter is the one you want me to ring.</p>
+    <div class="cal" data-src="https://api.leadconnectorhq.com/widget/booking/XxO5V8dMTcFqFV1srhus" data-id="XxO5V8dMTcFqFV1srhus_bookyourreview"></div>
+  </div>
+
+  <p class="foot">Need to change a booking? Use the link in your confirmation email or text.<br>
+    <a href="/privacy-policy">Privacy policy</a> · <a href="/terms">Terms</a></p>
+</div>
+
+<script>
+(function () {
+  var loadedEmbed = false;
+  function loadEmbedScript() {
+    if (loadedEmbed) return; loadedEmbed = true;
+    var s = document.createElement('script');
+    s.src = 'https://link.msgsndr.com/js/form_embed.js';
+    document.body.appendChild(s);
+  }
+  function show(key) {
+    var btns = document.querySelectorAll('.opt');
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-panel') === key ? 'true' : 'false');
+    var panels = document.querySelectorAll('.panel');
+    for (var j = 0; j < panels.length; j++) panels[j].classList.toggle('on', panels[j].id === 'panel-' + key);
+    var panel = document.getElementById('panel-' + key);
+    var holder = panel.querySelector('.cal');
+    if (!holder.querySelector('iframe')) {
+      var f = document.createElement('iframe');
+      f.src = holder.getAttribute('data-src');
+      f.id = holder.getAttribute('data-id');
+      f.setAttribute('scrolling', 'no');
+      f.title = 'Book a check-in';
+      holder.appendChild(f);
+      loadEmbedScript();
+    }
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  var opts = document.querySelectorAll('.opt');
+  for (var k = 0; k < opts.length; k++) opts[k].addEventListener('click', function () { show(this.getAttribute('data-panel')); });
+})();
+</script>
+</body>
+</html>
