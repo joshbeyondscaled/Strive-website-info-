@@ -9,7 +9,7 @@ Built from `beyond-scaled/scorecard-template/` (page settings: `pages.py` → `C
 | `ghl-paste.html` | The same page, ready for a GHL Custom Code element or a jsDelivr loader |
 
 ## What it does
-- Six scored tests, each 0–6, total out of 36: row total (250 m, 500 m and 1000 m with 3:00 rests; the three splits are entered and shown but not scored, and the total fills in from them + 6:00), 25.1 (Josh's own version, total reps), DT for max load, chest to bar, toes to bar, burpee test. Each test has a box for the actual result (time, rounds, kg, reps): typing it picks the level automatically (cuts in `auto` per test in compete-config.js; C2B and T2B ask for the version first).
+- Six scored tests, each 0–6, total out of 36: row total (250 m, 500 m and 1000 m with 3:00 rests; the three splits are entered and shown but not scored, and the total fills in from them + 6:00), 25.1 (Josh's own version, total reps), DT for max load, chest to bar, double unders (total of 5 unbroken sets, 1:00 rest), burpee test. Each test has a box for the actual result (time, rounds, kg, reps): typing it picks the level automatically (cuts in `auto` per test in compete-config.js; C2B asks for the version first).
 - Radar chart; on the re-test the original test shows in blue (dashed) under the re-test in orange, with per-test "was" scores.
 - **Read-out** under the score card: strengths, biggest gaps and where to focus over the coming weeks, by pillar
   (engine, strength, gymnastics, mixed modal). It's worked out on the phone from the scores, so it's instant, free and private.
