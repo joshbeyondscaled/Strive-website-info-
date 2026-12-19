@@ -556,7 +556,7 @@
   // Auto level: parse the typed result and pick the level from t.auto (cuts per division).
   function parseRes(t,txt){ if(!txt) return null; var a=t.auto, x=String(txt).trim().replace(',','.');
     if(a.type==='time'){ var m=x.match(/^(\d+)\s*[:.]\s*(\d{1,2}(?:\.\d+)?)$/);
-      if(m && !(x.indexOf(':')<0 && m[2].length!==2)) return +m[1]*60 + +m[2];
+      if(m && !(x.indexOf(':')<0 && (m[2].length!==2 || +m[1]>30))) return +m[1]*60 + +m[2];
       var n=parseFloat(x); if(isNaN(n)) return null; return n<=30 ? n*60 : n; }
     var k=x.match(/\d+(?:\.\d+)?/); return k?parseFloat(k[0]):null; }
   function autoVariant(t){ var a=t.auto; if(!a||!a.variants) return null; var v=state.variant[state.mode][t.id];
