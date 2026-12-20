@@ -43,6 +43,11 @@ p.lead{font-size:17px;line-height:1.5;color:var(--muted)}
 .opt:active{transform:scale(.985)}
 .opt.sel{border-color:var(--blue);background:var(--blue-l)}
 .opt .e{font-size:22px;width:28px;text-align:center}
+.qwhy{font-size:14px;line-height:1.45;color:var(--muted);margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.qwhy b{color:var(--ink);font-weight:700}
+.freeres{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:4px 0 16px}
+.freeres p{font-size:15px;line-height:1.5}
+.freeres p+p{margin-top:10px;color:var(--muted)}
 /* loading */
 .load{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
 .spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--blue-l);border-top-color:var(--blue);animation:sp 0.9s linear infinite}
@@ -84,10 +89,10 @@ p.lead{font-size:17px;line-height:1.5;color:var(--muted)}
 <header><div class="brand">BEYOND <b>SCALED</b></div><div class="pill">Limiter Quiz</div></header>
 
 <section class="screen on" id="s-intro">
-  <div class="pill" style="align-self:flex-start">2 minutes · 15 quick questions</div>
+  <div class="pill" style="align-self:flex-start">2 minutes · 7 questions</div>
   <h1><span id="hi"></span><span id="w">What's</span> <em>really</em> holding your training back?</h1>
-  <p class="lead">Most people train everything and fix nothing. Answer 15 quick statements honestly. You'll get your one limiter and 3 coaching tips to start fixing it this week.</p>
-  <div class="facts"><div><b>15</b><span>statements. Tap the answer that fits</span></div><div><b>1</b><span>clear limiter at the end</span></div><div><b>3</b><span>coaching tips to start fixing it</span></div></div>
+  <p class="lead">Most people train everything and fix nothing. Answer 7 questions the way I'd assess you in the gym. You'll get your one limiter and 3 coaching tips to start fixing it this week.</p>
+  <div class="facts"><div><b>7</b><span>questions I ask every new client</span></div><div><b>1</b><span>clear limiter at the end</span></div><div><b>3</b><span>coaching tips to start fixing it</span></div></div>
   <div class="quote">“The last time I tested a max set, I got to 48 and fell off the bar. That one number told me it was my grip. So that's what I trained. Not everything. That one thing.”<cite>Josh</cite></div>
   <div class="mt"><button class="btn" id="start">Find my limiter →</button><div class="note">Free. Takes under 2 minutes.</div></div>
 </section>
@@ -95,7 +100,7 @@ p.lead{font-size:17px;line-height:1.5;color:var(--muted)}
 <section class="screen" id="s-quiz">
   <div class="prog"><i id="pbar"></i></div>
   <div class="count"><button class="back" id="back">← Back</button><span id="qnum"></span></div>
-  <div class="qcard"><div class="qtag" id="qtag"></div><div class="qtext" id="qtext"></div></div>
+  <div class="qcard"><div class="qtag" id="qtag"></div><div class="qtext" id="qtext"></div><div class="qwhy" id="qwhy"></div></div>
   <div class="opts" id="opts"></div>
 </section>
 
@@ -107,8 +112,9 @@ p.lead{font-size:17px;line-height:1.5;color:var(--muted)}
 <section class="screen" id="s-cap">
   <div class="prog"><i style="width:100%"></i></div>
   <div class="pill" style="align-self:flex-start;margin-top:8px">✓ Your result is ready</div>
-  <h2 style="margin:14px 0 8px">It's <span id="cart">a</span> <em id="ctrack"></em> limiter.</h2>
-  <p class="lead" style="margin-bottom:16px">Where shall I send your 3 coaching tips? Pop your details in and you'll see your full result straight away.</p>
+  <h2 style="margin:14px 0 12px">Your limiter is <em id="cname"></em>.</h2>
+  <div class="freeres"><p id="cwhat"></p><p id="cwhy"></p></div>
+  <p class="lead" style="margin-bottom:16px">Where shall I send your 3 coaching tips? Pop your name and email in and you'll see the full result straight away.</p>
   <div class="ghlform" id="capform"></div>
   <p class="note">I'll only use these to send you your tips and my emails. Unsubscribe any time.</p>
 </section>
@@ -140,25 +146,24 @@ const CATS={
  fat:{n:'Eating for your body',g:'Physique',what:"You train hard, but your body isn't changing in the mirror, and your eating isn't matching your training.",why:"You can't out-train how you eat. Nutrition is the difference between training hard and seeing it.",d:[["Have a palm of protein at every meal", "Meat, fish, eggs, Greek yoghurt or tofu. No apps, no weighing.", "Protein keeps you full and protects your muscle, and it's what most people are short of."], ["Write down what you eat for 7 days", "Don't change anything yet: just write it down.", "Most people spot their problem within 3 days (usually evenings or weekends)."], ["Plan your hardest day", "On Sunday, decide what you'll eat on your busiest day.", "Bad choices happen when you're busy and hungry, not because you lack willpower."]]},
  rel:{n:'Strength for your size',g:'Physique',what:"Moving your own body weight feels harder than it should for how strong you are.",why:"Bodyweight movements are all about strength for your size. That can mean getting stronger, or carrying a little less, and the right answer is different for everyone.",d:[["Practise strict bodyweight work twice a week", "3 sets of your hardest strict move (pull-up, dip or push-up), stopping 1–2 reps before failure.", "Bodyweight strength is a skill of its own, and barbell strength doesn't fully carry over."], ["Track your weight and your reps together", "Once a week, write down your morning body weight and your max strict reps.", "It tells you whether to focus on getting stronger or on carrying a little less."], ["Eat to perform, not to shrink", "Have a palm of protein at every meal, and eat your carbs around training.", "Crash diets kill strength. Small changes keep you strong while you get lighter."]]}
 };
+// v2: 7 number-based questions. Each option adds points to a limiter; the highest wins.
+// The last question sets the qualifier (same Qualified / Nurture / Unqualified values as v1, so GHL tags stay the same).
 const Q=[
- ['gskill',"There's a movement I've been 'working on' for ages that still hasn't clicked."],
- ['gstr',"I can do a rep or two of some bodyweight movements, then my position falls apart."],
- ['push',"Push-ups, dips or handstand work are the first thing to go in a workout."],
- ['pull',"Pull-ups or anything on the bar is where I get stuck or scale."],
- ['short',"Short, all-out workouts leave me completely wrecked."],
- ['long',"I start fast, then fade badly in anything over 15 minutes."],
- ['aero',"My breathing goes before my muscles do."],
- ['bw',"Lots of burpees, squats or lunges are where I fall behind."],
- ['mixed',"I'm fine at each movement on its own, but put them together and I struggle."],
- ['heavy',"When the barbell gets heavy, I have to scale, or my lifts have stopped moving."],
- ['light',"I can lift heavy, but light weights for lots of reps burn me out fast."],
- ['fat',"I train hard, but my body hasn't really changed in the mirror."],
- ['rel',"For my size, moving my own body weight feels harder than it should."],
- ['qexp',"I've trained for over a year, or I've done a competition."],
- ['qpay',"I'm ready to invest in coaching to get there."]
+ {tag:'Gymnastics',t:"How many strict pull-ups can you do right now?",why:"Pulling strength is the most common gap I see. One number tells me more than a whole workout does.",
+  o:[["0",{pull:3}],["1 to 3",{pull:2}],["4 to 8",{gskill:1}],["9 or more",{}]]},
+ {tag:'Gymnastics',t:"Which movement do you scale most often in workouts?",why:"The movement you keep scaling is usually the one you keep \u201cworking on\u201d without a plan.",
+  o:[["Kipping pull-ups or toes-to-bar",{gskill:2}],["Chest-to-bar or muscle-ups",{gstr:2}],["Handstand push-ups or handstand walks",{push:2}],["None, I do them as written",{}]]},
+ {tag:'Strength',t:"When did your best squat, deadlift or clean last go up?",why:"If your lifts aren't moving, more workouts won't move them. Lifting needs its own progression.",
+  o:[["In the last 3 months",{}],["In the last year",{heavy:1}],["Over a year ago, or I can't remember",{heavy:3}]]},
+ {tag:'Engine',t:"In a 20-minute workout, how does your last round compare with your first?",why:"Most people fade because they don't know their pace, not because they're unfit.",
+  o:[["About the same pace",{}],["A bit slower after 10 minutes",{long:1}],["I go out hard and die",{long:3}]]},
+ {tag:'Engine',t:"On a steady 30-minute row, run or bike, what goes first?",why:"Your engine is what lets you recover between movements. When breathing goes first, that's the gap.",
+  o:[["Nothing, I could hold a conversation",{}],["My legs",{bw:2}],["My breathing",{aero:3}]]},
+ {tag:'Physique',t:"Over the last 6 months, how much has your body changed in the mirror?",why:"If you train hard and nothing changes, the training usually isn't the problem. The food is.",
+  o:[["Clearly changed",{}],["A little",{fat:1}],["Not really, even though I train hard",{fat:3}]]},
+ {tag:'About you',t:"Which best describes you?",why:"So I know what to send you next.",qual:1,
+  o:[["I've trained for under a year",'Unqualified'],["I've trained for over a year and I'm happy to work it out myself",'Nurture'],["I've trained for over a year and I'm ready to invest in coaching to fix it",'Qualified']]}
 ];
-const QUAL={qexp:1,qpay:1};
-const OPTS=[[2,'🙋','That\'s so me'],[1,'🤏','A bit'],[0,'🙅','Not me']];
 const $=id=>document.getElementById(id);
 const FORM='WftLYfBrx1sv0luREjr8',PIXEL='2013906709201772';
 // ad tracking: keep the UTMs from the ad link for the form's hidden fields
@@ -170,26 +175,27 @@ if(PX){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
  fbq('init',PIXEL);fbq('track','PageView');
  if(!new URLSearchParams(location.search).has('done'))fbq('track','ViewContent',{content_name:'Limiter Quiz'});}
 function px(type,ev,data){if(PX)try{fbq(type,ev,data||{})}catch(e){}}
-function qualifier(){const j=c=>ans[Q.findIndex(x=>x[0]===c)]||0;const e=j('qexp'),m=j('qpay');
- return (e===0||m===0)?'Unqualified':(e===2&&m===2)?'Qualified':'Nurture'}
+function qualifier(){const j=Q.findIndex(x=>x.qual);const a=ans[j];return a==null?'Unqualified':Q[j].o[a][1]}
 let i=0,ans=[];
 const name=new URLSearchParams(location.search).get('name');
 if(name&&/^[\p{L} '\-]{1,30}$/u.test(name)&&!/\{\{/.test(name)){$('hi').textContent=name.trim()+', ';$('w').textContent="what's"}
 function show(s){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$(s).classList.add('on');window.scrollTo(0,0)}
 function render(){
- const [c,t]=Q[i];$('pbar').style.width=(i/Q.length*100)+'%';$('qnum').textContent=(i+1)+' of '+Q.length;
- $('qtag').textContent=QUAL[c]?'About you':CATS[c].g;$('qtext').textContent=t;
+ const q=Q[i];$('pbar').style.width=(i/Q.length*100)+'%';$('qnum').textContent=(i+1)+' of '+Q.length;
+ $('qtag').textContent=q.tag;$('qtext').textContent=q.t;
+ $('qwhy').innerHTML='<b>Why I ask:</b> ';$('qwhy').appendChild(document.createTextNode(q.why));
  $('back').style.visibility=i?'visible':'hidden';
  const o=$('opts');o.innerHTML='';
- OPTS.forEach(([v,e,l])=>{const b=document.createElement('button');b.className='opt'+(ans[i]===v?' sel':'');b.innerHTML='<span class="e">'+e+'</span>'+l;
+ q.o.forEach(([l],v)=>{const b=document.createElement('button');b.className='opt'+(ans[i]===v?' sel':'');b.textContent=l;
   b.onclick=()=>{ans[i]=v;b.classList.add('sel');setTimeout(()=>{i++;i<Q.length?render():finish()},220)};o.appendChild(b)});
 }
 const ORDER=Object.keys(CATS);
 function finish(){
  $('pbar').style.width='100%';
- const sc={};Q.forEach(([c],j)=>{if(!QUAL[c])sc[c]=ans[j]||0});
+ const sc={};Q.forEach((q,j)=>{if(q.qual||ans[j]==null)return;const pts=q.o[ans[j]][1];for(const c in pts)sc[c]=(sc[c]||0)+pts[c]});
+ if(!Object.keys(sc).length)return result(null);
  const best=Math.max(...Object.values(sc));
- const tied=ORDER.filter(k=>sc[k]===best);
+ const tied=ORDER.filter(k=>(sc[k]||0)===best);
  if(best===0)return result(null);
  if(tied.length===1)return result(tied[0]);
  show('s-tie');const o=$('tieopts');o.innerHTML='';
@@ -199,7 +205,9 @@ function result(k){
  try{localStorage.setItem('fyl',JSON.stringify({k:k,t:Date.now()}))}catch(e){}
  const qual=qualifier();px('trackCustom','QuizComplete',{content_category:k?CATS[k].g:'None',qualifier:qual});
  if(!/^__/.test(FORM)){
-  $('ctrack').textContent=k?CATS[k].g:'hidden';$('cart').textContent=(k&&CATS[k].g==='Engine')?'an':'a';
+  $('cname').textContent=k?CATS[k].n:'hiding';
+  $('cwhat').textContent=k?CATS[k].what:"Nothing stood out, which usually means your limiter is hiding. A proper test is the only way to find it.";
+  $('cwhy').textContent=k?CATS[k].why:'';
   const q=new URLSearchParams(Object.assign({quiz_limiter:k?CATS[k].n:'None flagged',quiz_track:k?CATS[k].g:'None',quiz_qualifier:qual},UTM));
   if(name)q.set('first_name',name.trim());
   $('capform').innerHTML='<iframe src="https://api.leadconnectorhq.com/widget/form/'+FORM+'?'+q+'" style="width:100%;height:100%;min-height:520px;border:none" id="inline-'+FORM+'" data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="JAN27: Limiter Quiz form" data-height="520" data-layout-iframe-id="inline-'+FORM+'" data-form-id="'+FORM+'" title="Where shall I send your 3 coaching tips?"></iframe>';
