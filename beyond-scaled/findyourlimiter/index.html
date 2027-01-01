@@ -49,18 +49,6 @@ p.lead{font-size:17px;line-height:1.55;color:var(--muted)}
 .opt.sel{border-color:var(--ink);background:var(--blue-l)}
 .opt .e{font-size:22px;width:28px;text-align:center}
 .qwhy{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:10px}
-.freeres{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:4px 0 14px}
-.freeres p{font-size:15px;line-height:1.5}
-.freeres p+p{margin-top:10px;color:var(--muted)}
-.teaser{background:var(--deep);color:#fff;border-radius:20px 20px 20px 0;padding:20px;margin:0 0 16px;position:relative;overflow:hidden}
-.teaser .k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--yel)}
-.teaser h3{font:700 22px/1.15 Adventor,"Century Gothic",sans-serif;letter-spacing:-.04em;margin:6px 0 12px}
-.teaser ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.4;color:#DCE8EC}
-.teaser li{padding-left:22px;position:relative}.teaser li:before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;background:var(--green);border-radius:0 0 0 11px}
-.peek{margin-top:14px;background:rgba(255,255,255,.07);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5}
-.peek div{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:4px 0}
-.peek b{color:var(--yel)}
-.peek .blur{filter:blur(4px);user-select:none;opacity:.8}
 .load{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
 .spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--blue-l);border-top-color:var(--green);animation:sp 0.9s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -108,10 +96,10 @@ p.lead{font-size:17px;line-height:1.55;color:var(--muted)}
   <div class="pill" style="align-self:flex-start">2 minutes · 7 questions</div>
   <h1><span id="hi"></span><span id="w">You</span> train hard. So what's <em>really</em> holding you back?</h1>
   <div class="hooks"><span>Over a year in and still scaling?</span><span>Training hard, but not looking like you train?</span></div>
-  <p class="lead">It's rarely everything. It's usually one thing. Answer 7 quick questions, the way I'd assess you in the gym, and I'll show you yours. Then you get a free 14-day plan built around your answers.</p>
+  <p class="lead">It's rarely everything. It's usually one thing. Answer 7 quick questions, the way I'd assess you in the gym, and I'll show you yours, with a free 14-day plan built around your answers.</p>
   <div class="facts"><div><b>7</b><span>questions I ask every new client</span></div><div><b>1</b><span>limiter: the thing to fix first</span></div><div><b>14</b><span>day plan, built around your answers</span></div></div>
   <div class="quote">“The last time I tested a max set, I got to 48 and fell off the bar. That one number told me it was my grip. So that's what I trained. Not everything. That one thing.”<cite>Josh</cite></div>
-  <div class="mt"><button class="btn" id="start">Find my limiter →</button><div class="note">Free. Takes under 2 minutes.</div></div>
+  <div class="mt"><button class="btn" id="start">Find my limiter →</button><div class="note">Free. Takes under 2 minutes. Just pop your email in at the end to see your result.</div></div>
 </section>
 
 <section class="screen" id="s-quiz">
@@ -129,14 +117,10 @@ p.lead{font-size:17px;line-height:1.55;color:var(--muted)}
 <section class="screen" id="s-cap">
   <div class="prog"><i style="width:100%"></i></div>
   <div class="pill" style="align-self:flex-start;margin-top:8px">✓ Your result is ready</div>
-  <h2 style="margin:14px 0 12px">Your limiter is <em id="cname"></em>.</h2>
-  <div class="freeres"><p id="cwhat"></p><p id="cwhy"></p></div>
-  <div class="teaser" id="cteaser"><div class="k">Your free 14-day plan is ready</div><h3 id="cplanh">Your 14-day plan</h3>
-   <ul><li>A Day 1 test, so you know your starting number</li><li>My 3 coaching tips for this, set out day by day</li><li>10 to 15 minutes a day, alongside your normal training</li><li>A Day 14 retest, so you can see it working</li></ul>
-   <div class="peek" id="cpeek"></div></div>
-  <p class="lead" style="margin-bottom:16px">Where shall I send it? Pop your details in and your plan opens straight away. I'll email you the link too, so it's there when you train.</p>
+  <h2 style="margin:14px 0 10px">Where shall I send it?</h2>
+  <p class="lead" id="clead" style="margin-bottom:14px"></p>
   <div class="ghlform" id="capform"></div>
-  <p class="note">I'll only use these to send your plan and my emails. Unsubscribe any time.</p>
+  <p class="note">I'll only use these to send your result, your plan and my emails. Unsubscribe any time.</p>
 </section>
 
 <section class="screen" id="s-load"><div class="load"><div class="spin"></div><h2>Working out your limiter…</h2></div></section>
@@ -275,16 +259,10 @@ function result(k){
  try{localStorage.setItem('fyl',JSON.stringify({k:k,t:Date.now()}))}catch(e){}
  const qual=qualifier();px('trackCustom','QuizComplete',{content_category:k?CATS[k].g:'None',qualifier:qual});
  if(!/^__/.test(FORM)){
-  $('cname').textContent=k?CATS[k].n:'hiding';
-  $('cwhat').textContent=k?CATS[k].what:"Nothing stood out, which usually means your limiter is hiding. A proper test is the only way to find it.";
-  $('cwhy').textContent=k?CATS[k].why:'';
-  const pd=k&&planDays(k);
-  if(pd){$('cteaser').style.display='';$('cplanh').textContent='Your 14-day '+CATS[k].n.toLowerCase()+' plan';
-   $('cpeek').innerHTML=pd.slice(0,4).map((d,j)=>'<div'+(j?' class="blur"':'')+'><b>'+d[0]+'</b><span>'+esc(d[1])+'</span></div>').join('');}
-  else $('cteaser').style.display='none';
+  $('clead').textContent=k&&planDays(k)?"Pop your details in and your limiter opens straight away, with why it's holding you back, 3 coaching tips and your 14-day plan. I'll email you the link too.":"Pop your details in and your result opens straight away, with what I'd do next. I'll email it to you too.";
   const q=new URLSearchParams(Object.assign({quiz_limiter:k?CATS[k].n:'None flagged',quiz_track:k?CATS[k].g:'None',quiz_qualifier:qual},UTM));
   if(name)q.set('first_name',name.trim());
-  $('capform').innerHTML='<iframe src="https://api.leadconnectorhq.com/widget/form/'+FORM+'?'+q+'" style="width:100%;height:100%;min-height:520px;border:none" id="inline-'+FORM+'" data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="JAN27: Limiter Quiz form" data-height="520" data-layout-iframe-id="inline-'+FORM+'" data-form-id="'+FORM+'" title="Where shall I send your 14-day plan?"></iframe>';
+  $('capform').innerHTML='<iframe src="https://api.leadconnectorhq.com/widget/form/'+FORM+'?'+q+'" style="width:100%;height:100%;min-height:520px;border:none" id="inline-'+FORM+'" data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="JAN27: Limiter Quiz form" data-height="520" data-layout-iframe-id="inline-'+FORM+'" data-form-id="'+FORM+'" title="Where shall I send your result?"></iframe>';
   const sc=document.createElement('script');sc.src='https://link.msgsndr.com/js/form_embed.js';document.body.appendChild(sc);
   return show('s-cap');
  }
